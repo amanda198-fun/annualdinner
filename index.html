@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synxhub Annual Dinner 2027</title>
+<meta name="claude:search" content="An immersive scrolling invitation website for the Synxhub Annual Dinner 2027, styled like a 1990s Hong Kong film: rainy neon streets, fluorescent green and red light, film grain and flickering neon Chinese headings. Guests scroll through the invitation, event details and a receipt-style RSVP slip. Also known as an e-invite, event microsite or digital invitation card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Special+Elite&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060A;--red:#FF3B30;--teal:#22D3A0;--amber:#E8A95C;--cream:#E8D9B6;--ink:#2A2420;--zh:"Noto Serif SC","Noto Serif TC","Songti TC",serif;--it:"Cormorant Garamond",Georgia,serif;--tw:"Special Elite","Courier New",monospace;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--bg);color:var(--cream);font:300 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+section{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;scroll-snap-align:start;isolation:isolate}
+.bg{position:absolute;inset:-4%;background:center/cover no-repeat;z-index:-2;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,6,10,.35) 0%,rgba(5,6,10,.78) 80%),linear-gradient(rgba(5,6,10,.25),rgba(5,6,10,.55))}
+@keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.5%,-1%,0)}}
+.neon{font-family:var(--zh);font-weight:900;color:var(--red);line-height:1.05;margin:0;letter-spacing:.06em;text-shadow:0 0 6px rgba(255,59,48,.9),0 0 22px rgba(255,59,48,.65),0 0 60px rgba(255,59,48,.45),0 0 110px rgba(255,59,48,.25);animation:flick 7s infinite}
+@keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
+.tw{font-family:var(--tw);color:var(--amber);letter-spacing:.28em;font-size:13px;text-transform:uppercase}
+.it{font-family:var(--it);font-style:italic;color:var(--teal);text-shadow:0 0 14px rgba(34,211,160,.35)}
+.rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s ease}
+.rv.on{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.35s}.d3{transition-delay:.55s}.d4{transition-delay:.75s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#grain{position:fixed;inset:-50%;pointer-events:none;z-index:51;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-3%)}75%{transform:translate(-3%,-6%)}100%{transform:translate(4%,5%)}}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.75)}
+#np{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:14px;z-index:60;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 24px);font:12px var(--tw);letter-spacing:.12em;color:var(--teal);background:rgba(5,6,10,.7);border:1px solid rgba(34,211,160,.45);backdrop-filter:blur(6px);box-shadow:0 0 14px rgba(34,211,160,.15)}
+#np button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:15px}
+#np .t{padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cream)}
+#np .t b{font-weight:400;color:var(--teal)}
+#np.on{border-color:var(--teal);box-shadow:0 0 18px rgba(34,211,160,.45)}
+#np.on .eq i{animation:eq .9s ease-in-out infinite alternate}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px;vertical-align:-1px}
+.eq i{width:2px;height:4px;background:var(--teal)}.eq i:nth-child(2){animation-delay:.3s!important}.eq i:nth-child(3){animation-delay:.6s!important}
+@keyframes eq{to{height:12px}}
+#np button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<div id="np" role="group" aria-label="Music">
+  <button id="pp" type="button" aria-pressed="false" aria-label="Play music">▶</button>
+  <span class="t"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="tt">Slow Jam</b> · <span id="ta">Kevin MacLeod</span></span>
+</div>
+<audio id="bgm" loop preload="none"></audio>
+
+<!-- HERO -->
+<style>
+
+.stack{display:grid;justify-items:center;text-align:center;gap:14px;padding:80px 20px}
+.logo{width:clamp(72px,9vw,104px);height:auto;filter:drop-shadow(0 0 4px rgba(240,120,30,.9)) drop-shadow(0 0 16px rgba(240,120,30,.55)) drop-shadow(0 0 40px rgba(240,120,30,.3));animation:flick 9s 2s infinite}
+#hero h1{font-size:clamp(64px,15vw,168px)}
+#hero .it{font-size:clamp(26px,4.5vw,42px);margin-top:-6px}
+#greet{min-height:1.4em;font-family:var(--it);font-style:italic;font-size:22px;color:var(--cream)}
+.open{margin-top:22px;font:15px var(--tw);letter-spacing:.3em;color:var(--teal);background:rgba(5,6,10,.45);border:1.5px solid var(--teal);padding:16px 34px;min-height:52px;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(34,211,160,.35),inset 0 0 14px rgba(34,211,160,.15);transition:.3s;animation:pulse 3.2s ease-in-out infinite}
+.open:hover{background:var(--teal);color:var(--bg);box-shadow:0 0 30px rgba(34,211,160,.8)}
+@keyframes pulse{50%{box-shadow:0 0 26px rgba(34,211,160,.6),inset 0 0 18px rgba(34,211,160,.25)}}
+.cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;font:11px var(--tw);letter-spacing:.3em;color:rgba(232,217,182,.55);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+</style>
+<section id="hero">
+  <div class="cam st"><div class="bg"></div><div class="bg sb"></div></div>
+  <div class="cam hl"><div class="bg"></div><div class="bg sb"></div></div>
+  <div class="stack s-hero">
+    <img class="logo rv" src="sx-mark.png" alt="Synxhub" width="480" height="350">
+    <div class="tw rv d1">Synxhub</div>
+    <p id="greet" class="rv d1"></p>
+    <h1 class="neon rv d2">週年晚宴</h1>
+    <div class="it rv d3">Annual Dinner · 2027</div>
+    <div class="tw rv d3">· 28 January 2027 ·</div>
+    <button class="open rv d4" type="button">打開 · OPEN</button>
+  </div>
+  <div class="stack s-inv" id="invite" aria-hidden="true">
+    <div class="tw"><span class="k">· A private evening ·</span></div>
+    <h2 class="neon" aria-label="入席"><span class="ch">入</span><span class="ch">席</span></h2>
+    <div class="it caps" id="caps" aria-label="You are invited">You are invited</div>
+    <p class="body" id="body">You're invited to Synxhub's Annual Dinner — one night of good food and better company.</p>
+  </div>
+  <div class="cue" aria-hidden="true">SCROLL ↓</div>
+</section>
+
+<!-- INVITATION (lives inside the hero) -->
+<style>
+#hero .cam{position:absolute;inset:0;z-index:-2;overflow:hidden}
+#hero .cam .bg{z-index:0}
+#hero .st .bg{background-image:url(hero.jpg)}#hero .st .sb{background-image:url(hero-b1.jpg);opacity:0}
+#hero .hl .bg{background-image:url(banquet.jpg)}#hero .hl .sb{background-image:url(banquet-b1.jpg)}
+#hero .hl{opacity:0;transform:scale(1.12)}
+#hero .sb{transition:opacity 1.2s ease}
+#hero.entered .st{transform:scale(1.2);opacity:0;transition:transform 2.8s cubic-bezier(.45,0,.2,1),opacity 1.6s .55s ease}
+#hero.entered .st .sb{opacity:1;transition:opacity 1s .15s ease}
+#hero.entered .hl{opacity:1;transform:none;transition:opacity 1.6s .55s ease,transform 3.2s .3s cubic-bezier(.2,.6,.2,1)}
+#hero.entered .hl .sb{opacity:0;transition:opacity 1.4s 1.5s ease}
+#hero .s-hero{transition:transform .9s ease-in,filter .9s ease-in,opacity .8s ease-in}
+#hero.entered .s-hero{transform:scale(1.06);filter:blur(6px);opacity:0;pointer-events:none}
+#hero .s-inv{position:absolute;inset:0;align-content:center;pointer-events:none}
+#hero.entered .s-inv{pointer-events:auto}
+#hero .cue{opacity:0;transition:opacity 1s 4.5s}
+#hero.entered .cue{opacity:1}
+#hero .sb::after{display:none}
+.open{font-family:var(--tw)}
+</style>
+
+<style>
+#invite h2{font-size:clamp(80px,18vw,190px);animation:none}
+#invite .it.caps{letter-spacing:.3em;font-size:clamp(18px,2.6vw,26px);text-transform:uppercase}
+#invite p.body{max-width:34ch;font-family:var(--it);font-style:italic;font-size:clamp(21px,2.6vw,28px);line-height:1.45;color:var(--cream);margin:12px 0 0}
+#invite .k,#invite .ch,#invite .lt,#invite .wd{display:inline-block;opacity:0}
+#invite .lt.sp{width:.35em}
+#invite.play .k{animation:kin 1.4s .25s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes kin{from{opacity:0;letter-spacing:1em}to{opacity:1;letter-spacing:.28em}}
+#invite.play .ch{animation:ignite 1.8s linear forwards,flick 7s 3.5s infinite}
+#invite.play .ch:nth-child(2){animation-delay:.35s,4.6s}
+@keyframes ignite{0%{opacity:0;text-shadow:none}6%{opacity:.5}9%{opacity:0}20%{opacity:.75}23%{opacity:.08}36%{opacity:.9;text-shadow:0 0 4px rgba(255,59,48,.6)}39%{opacity:.3}52%,100%{opacity:1;text-shadow:0 0 6px rgba(255,59,48,.9),0 0 22px rgba(255,59,48,.65),0 0 60px rgba(255,59,48,.45),0 0 110px rgba(255,59,48,.25)}}
+#invite.play .lt{animation:tin .08s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none;text-shadow:0 0 14px rgba(34,211,160,.6)}}
+#invite.play .wd{animation:win .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes win{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+</style>
+
+
+<!-- DETAILS -->
+<style>
+#details .bg{background-image:url(details.jpg)}
+.det{display:grid;grid-template-columns:auto minmax(0,620px);gap:28px;align-items:stretch;padding:80px 20px;width:100%;justify-content:center}
+.signs{display:grid;gap:14px;align-content:space-between}
+.sign{width:62px;padding:12px 0;border:2px solid currentColor;border-radius:6px;display:grid;justify-items:center;font:900 26px/1.15 var(--zh);background:rgba(5,6,10,.55);box-shadow:0 0 12px currentColor,inset 0 0 10px currentColor;text-shadow:0 0 8px currentColor;animation:flick 5s infinite}
+.sign:nth-child(2){animation-delay:1.3s;animation-duration:6.5s}.sign:nth-child(3){animation-delay:2.1s;animation-duration:8s}.sign:nth-child(4){animation-delay:.6s;animation-duration:5.6s}
+.card{background:rgba(5,6,10,.72);backdrop-filter:blur(6px);border:1px solid rgba(232,169,92,.22);padding:10px 36px}
+.row{padding:20px 0;border-bottom:1px solid rgba(232,169,92,.22)}.row:last-child{border:0}
+.row .tw{font-size:12px}
+.row b{display:block;font:400 clamp(20px,2.4vw,25px)/1.3 var(--sans);color:var(--cream);margin:6px 0 4px}
+.row span{font-size:15px;color:rgba(232,217,182,.7)}
+@media(max-width:640px){.det{grid-template-columns:1fr}.signs{grid-auto-flow:column;justify-content:center;gap:12px}.card{padding:6px 22px}}
+</style>
+<section id="details">
+  <div class="bg"></div>
+  <div class="det">
+    <div class="signs rv">
+      <div class="sign" style="color:#FF2E6E">日<br>期</div>
+      <div class="sign" style="color:var(--teal)">時<br>間</div>
+      <div class="sign" style="color:var(--amber)">地<br>點</div>
+      <div class="sign" style="color:var(--red)">衣<br>着</div>
+    </div>
+    <div class="card rv d1">
+      <div class="row"><div class="tw">Date · 日期</div><b>Wednesday, 28 January 2027</b><span>A week before Chinese New Year</span></div>
+      <div class="row"><div class="tw">Time · 時間</div><b>6:30 PM – 10:00 PM</b><span>Cocktails · Dinner · Programme</span></div>
+      <div class="row"><div class="tw">Venue · 地點</div><b>To be confirmed</b><span>Details to follow</span></div>
+      <div class="row"><div class="tw">Dress code · 衣着</div><b>Wong Kar-wai Cinematic Universe</b><span>Modern cheongsam · slip dress · blazer · bold colour blocking · movie-star</span><a href="#look" style="display:table;margin-top:10px;font:12px var(--tw);letter-spacing:.2em;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(34,211,160,.5)">SEE THE LOOKS ↓</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- DRESS CODE LOOKBOOK -->
+<style>
+#look .bg{background-image:url(mood.jpg);background-position:62% center}
+#look .bg::after{background:linear-gradient(rgba(5,6,10,.78),rgba(5,6,10,.9))}
+#look{place-items:center;padding:72px 0 96px}
+.lk{width:100%;max-width:1240px;display:grid;gap:22px;justify-items:center;text-align:center}
+#look h2{font-size:clamp(64px,10vw,120px)}
+#look .it{font-size:clamp(20px,2.4vw,28px);margin-top:-4px}
+.lk .sub{font-family:var(--it);font-style:italic;font-size:19px;color:rgba(232,217,182,.8);margin:0;max-width:40ch;padding:0 20px}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%;padding:8px clamp(16px,4vw,40px) 4px}
+.look{margin:0;text-align:start;background:rgba(5,6,10,.55);border:1px solid rgba(232,169,92,.25);transition:transform .4s ease,border-color .4s}
+.look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.6)}
+.look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.03)}
+.look figcaption{padding:14px 16px 16px}
+.look .tw{font-size:12px;display:block}
+.look b{display:block;font:900 22px/1.2 var(--zh);color:var(--red);text-shadow:0 0 10px rgba(255,59,48,.5);margin:6px 0 4px}
+.look span.tip{font-size:14px;color:rgba(232,217,182,.78)}
+.lk .foot{font-family:var(--tw);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+.navb{display:none;gap:10px}
+.navb button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid rgba(34,211,160,.5);color:var(--teal);font-size:18px}
+@media(max-width:900px){.rail{gap:12px}.look figcaption{padding:10px 12px 12px}.look b{font-size:18px}.look span.tip{font-size:13px}}
+@media(max-width:600px){
+ .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:8px 20px 6px;scrollbar-width:none}
+ .rail::-webkit-scrollbar{display:none}
+ .look{flex:0 0 min(70%,280px);scroll-snap-align:center}
+ .look img{max-height:52svh}
+ .navb{display:flex}
+}
+</style>
+<section id="look">
+  <div class="bg"></div>
+  <div class="lk">
+    <h2 class="neon rv">衣着</h2>
+    <div class="it rv d1">Dress code · Wong Kar-wai Cinematic Universe</div>
+    <p class="sub rv d1">Come dressed as the lead in your own 90s Hong Kong film. Pick a look, or mix them.</p>
+    <div class="rail rv d2" id="rail" tabindex="0" aria-label="Dress code looks">
+      <figure class="look"><img src="look-1.jpg" alt="Modern cheongsam with a cropped blazer" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 01</span><b>旗袍 Modern cheongsam</b><span class="tip">High collar, clean lines. Try it with a cropped blazer.</span></figcaption></figure>
+      <figure class="look"><img src="look-2.jpg" alt="Satin slip dress" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 02</span><b>吊帶裙 Slip dress</b><span class="tip">Satin or silk, simple jewellery, easy confidence.</span></figcaption></figure>
+      <figure class="look"><img src="look-3.jpg" alt="Oversized blazer and wide trousers" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 03</span><b>西裝 Blazer</b><span class="tip">Oversized, sharp shoulders, open collar.</span></figcaption></figure>
+      <figure class="look"><img src="look-4.jpg" alt="Bold colour-blocked outfit" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 04</span><b>撞色 Colour blocking</b><span class="tip">Two or three bold colours. Go big.</span></figcaption></figure>
+    </div>
+    <div class="navb" aria-label="Browse looks"><button type="button" id="lkp" aria-label="Previous look">‹</button><button type="button" id="lkn" aria-label="Next look">›</button></div>
+    <div class="foot rv d3">Movie-star energy encouraged</div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<style>
+#rsvp{background:#000;padding:80px 16px 100px}
+#rsvp .stack{padding:0;gap:10px;width:100%}
+#rsvp h2{font-size:clamp(64px,11vw,110px)}
+.slip{position:relative;width:min(100%,520px);margin-top:30px;background:var(--cream);color:var(--ink);padding:34px 36px 50px;text-align:start;font:14px var(--tw);box-shadow:0 30px 80px rgba(0,0,0,.8);transform:rotate(-.6deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
+.slip .hd{font-size:12px;letter-spacing:.18em;border-bottom:1.5px dashed var(--ink);padding-bottom:12px;margin-bottom:18px}
+.stamp{position:absolute;top:70px;right:22px;border:3px solid #C8102E;color:#C8102E;padding:6px 12px;font-size:17px;letter-spacing:.16em;transform:rotate(-12deg);opacity:.8;mix-blend-mode:multiply}
+.slip label{display:block;font-size:12px;letter-spacing:.14em;margin:16px 0 4px}
+.slip input[type=text],.slip textarea{width:100%;font:16px var(--tw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;border-radius:0}
+.slip textarea{resize:vertical;min-height:58px;background:repeating-linear-gradient(transparent 0 28px,rgba(42,36,32,.6) 28px 29px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts label{margin:0;border:1px solid var(--ink);display:grid;place-items:center;min-height:46px;cursor:pointer;letter-spacing:.1em;font-size:13px;transition:.2s}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts input:checked+label{background:var(--ink);color:var(--cream)}
+.opts input:focus-visible+label{outline:2px solid #C8102E;outline-offset:2px}
+.go{margin-top:28px;width:100%;min-height:54px;background:#05060A;color:var(--teal);border:1.5px solid var(--teal);font:15px var(--tw);letter-spacing:.22em;cursor:pointer;text-shadow:0 0 8px rgba(34,211,160,.8);box-shadow:0 0 16px rgba(34,211,160,.45);animation:flick 4.5s infinite}
+.go:hover{background:var(--teal);color:#05060A;text-shadow:none}
+.err{color:#C8102E;font-size:12px;min-height:1.2em;margin-top:10px}
+.note{font:12px var(--tw);color:rgba(232,217,182,.45);letter-spacing:.12em;margin-top:22px}
+</style>
+<section id="rsvp">
+  <div class="stack">
+    <h2 class="neon rv">回執</h2>
+    <div class="tw rv d1">Please respond by 15 January 2027</div>
+    <form class="slip rv d2" id="f" novalidate>
+      <div class="stamp" aria-hidden="true">CONFIRMED</div>
+      <div class="hd"><img src="sx-ink.png" alt="" width="26" height="19" style="vertical-align:-4px;margin-right:8px;opacity:.85">SYNXHUB · ANNUAL DINNER 2027</div>
+      <label for="nm">NAME · 姓名 *</label>
+      <input type="text" id="nm" name="nm" autocomplete="name" required>
+      <label>ATTENDING · 出席 *</label>
+      <div class="opts" role="radiogroup">
+        <input type="radio" name="at" id="at-y" value="yes"><label for="at-y">YES · 出席</label>
+        <input type="radio" name="at" id="at-n" value="no"><label for="at-n">NO · 恕未能</label>
+      </div>
+      <label for="dt">DIETARY · ALLERGIES · 飲食要求</label>
+      <textarea id="dt" name="dt" rows="2"></textarea>
+      <label for="ct">PHONE OR EMAIL · 聯絡 *</label>
+      <input type="text" id="ct" name="ct" autocomplete="email" required>
+      <button class="go" type="submit">確認 · CONFIRM RSVP</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+        <div class="note">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com" style="color:inherit">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></div>
+  </div>
+</section>
+
+<!-- CONFIRMATION -->
+<style>
+#thanks{display:none}
+#thanks.show{display:grid}
+#thanks .bg{background-image:url(thanks.jpg)}
+#thanks h2{font-size:clamp(90px,19vw,200px)}
+#thanks .it{font-size:clamp(28px,4vw,42px)}
+#thanks .tw{font-size:14px}
+</style>
+<section id="thanks" aria-live="polite">
+  <div class="bg"></div>
+  <div class="stack">
+    <h2 class="neon rv">多謝</h2>
+    <div class="it rv d1">We'll see you there.</div>
+    <div class="tw rv d2">28 January 2027 · 6:30 PM · [Venue]</div>
+  </div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+// guest name from #Name (e.g. #Amanda or #Mei-Ling)
+const greet=()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ').trim();const ok=h&&!['invite','details','look','rsvp','thanks','hero'].includes(h)&&/^[\p{L} .']{1,40}$/u.test(h);$('#greet').textContent=ok?`致 ${h} · For ${h}`:''};
+greet();addEventListener('hashchange',greet);
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.25});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// invitation intro: split letters / words, play once
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const caps=$('#caps'),body=$('#body'),inv=$('#invite');
+const T0=1.75;
+caps.innerHTML=[...caps.textContent].map((c,i)=>`<span class="lt${c===' '?' sp':''}" style="animation-delay:${(T0+i*.065).toFixed(2)}s" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
+const words=body.textContent.split(' ');const T1=T0+caps.textContent.length*.065+.25;
+body.innerHTML=words.map((w,i)=>`<span class="wd" style="animation-delay:${(T1+i*.07).toFixed(2)}s">${w}</span>`).join(' ');
+if(reduceM)inv.querySelectorAll('.k,.ch,.lt,.wd').forEach(el=>el.style.opacity=1);
+let played=false;const playInvite=()=>{if(played)return;played=true;inv.classList.add('play')};
+
+// OPEN: the street dissolves into the banquet hall in place, then 入席 lights up.
+// No scroll lock: if a guest scrolls instead of tapping, the invitation simply appears.
+const hero=$('#hero');let entered=false;
+function enter(quick){
+  if(entered)return;entered=true;
+  hero.classList.add('entered');inv.setAttribute('aria-hidden','false');
+  if(reduceM||quick){playInvite();return}
+  setTimeout(()=>{playInvite();swell()},1100);
+}
+$('.open').addEventListener('click',()=>enter(false));
+// always start on the OPEN screen, even if the browser tries to restore an old scroll position
+let acted=false;
+['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{acted=true},{passive:true,capture:true}));
+try{history.scrollRestoration='manual'}catch(e){}
+const toTop=()=>{if(!acted&&!entered)scrollTo(0,0)};
+toTop();addEventListener('DOMContentLoaded',toTop);addEventListener('load',()=>{toTop();setTimeout(toTop,250);setTimeout(toTop,800)});
+// a guest who scrolls down instead of tapping still gets the invitation
+addEventListener('scroll',()=>{if(!entered&&acted&&scrollY>40)enter(true)},{passive:true});
+
+// rain
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,drops=[];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';const n=Math.round(innerWidth*innerHeight/9000);drops=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,l:(8+Math.random()*22)*d,v:(9+Math.random()*12)*d,a:.06+Math.random()*.16}))};
+const draw=()=>{cx.clearRect(0,0,W,H);cx.lineWidth=1;for(const p of drops){cx.strokeStyle=`rgba(200,230,215,${p.a})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.l*.18,p.y+p.l);cx.stroke();p.y+=p.v;p.x-=p.v*.18;if(p.y>H){p.y=-p.l;p.x=Math.random()*W*1.1}}requestAnimationFrame(draw)};
+if(!reduce){size();addEventListener('resize',size);draw()}
+
+// sound: music track only
+const TRACKS=[{f:'slow-jam.mp3',t:'Slow Jam',a:'Kevin MacLeod'}];
+let ti=0,ac,musG,soundOn=false,userMuted=false;
+const bgm=$('#bgm'),np=$('#np'),pp=$('#pp'),tt=$('#tt');
+bgm.src=TRACKS[0].f;
+function initAudio(){
+  if(ac)return;
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  musG=ac.createGain();musG.gain.value=0;ac.createMediaElementSource(bgm).connect(musG).connect(ac.destination);
+}
+function setSound(on){
+  try{
+    initAudio();ac.resume();soundOn=on;
+    np.classList.toggle('on',on);pp.setAttribute('aria-pressed',on);pp.textContent=on?'❚❚':'▶';pp.setAttribute('aria-label',on?'Pause music':'Play music');
+    const t=ac.currentTime;
+    if(on){bgm.play().catch(()=>{});musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,t);musG.gain.linearRampToValueAtTime(.85,t+3)}
+    else{musG.gain.setTargetAtTime(0,t,.3);setTimeout(()=>{if(!soundOn)bgm.pause()},1200)}
+  }catch(e){tt.textContent='Sound unavailable'}
+}
+pp.addEventListener('click',()=>{userMuted=soundOn;setSound(!soundOn)});
+// tapping OPEN starts the music (a tap is what browsers need), unless the guest muted it
+$('.open').addEventListener('click',()=>{if(!userMuted&&!soundOn)setSound(true)},true);
+// warm room tone swelling in as you arrive, only when sound is on
+function swell(){}
+
+// dress code rail: prev/next + arrow keys on phones
+const rail=$('#rail');const step=d=>{const c=rail.querySelector('.look');rail.scrollBy({left:d*(c?c.getBoundingClientRect().width+14:300),behavior:'smooth'})};
+$('#lkp').addEventListener('click',()=>step(-1));$('#lkn').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+// RSVP (prototype: validates, then reveals 多謝)
+const RSVP_URL='https://script.google.com/macros/s/AKfycbzFG0bdBN79G53wd3l1vFlIoG-zi2ub4HsPUzu5Uwh0nLfdRaJRgm_BjijqXu9TvDv7iQ/exec';
+let sending=false;
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();if(sending)return;const f=e.target,miss=[],err=$('#err'),go=f.querySelector('.go');
+  if(!f.nm.value.trim())miss.push('name');if(!f.at.value)miss.push('attending');if(!f.ct.value.trim())miss.push('phone or email');
+  if(miss.length){err.textContent='Please fill in: '+miss.join(', ');return}
+  err.textContent='';sending=true;const label=go.textContent;go.textContent='SENDING…';go.disabled=true;
+  const data={name:f.nm.value.trim(),attending:f.at.value==='yes'?'Yes':'No',dietary:f.dt.value.trim()||'None',contact:f.ct.value.trim()};
+  let ok=false;
+  try{
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(RSVP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal});
+    clearTimeout(tm);
+    try{const j=await r.json();ok=!!j.ok}catch(x){ok=r.ok}
+  }catch(x){ok=false}
+  sending=false;go.disabled=false;go.textContent=label;
+  if(!ok){err.textContent="Sorry, your reply didn't go through. Please check your connection and try again.";return}
+  const t=$('#thanks');t.classList.add('show');
+  if(data.attending==='No'){t.querySelector('.it').textContent="We'll miss you — thank you for letting us know.";t.querySelector('.tw').textContent='Synxhub · Annual Dinner 2027'}
+  t.querySelectorAll('.rv').forEach(el=>{el.classList.remove('on');io.observe(el)});
+  requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));f.reset();
+});
+}
+</script>
+</body>
+</html>
