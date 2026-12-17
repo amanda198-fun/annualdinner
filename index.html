@@ -125,9 +125,9 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 @keyframes ignite{0%{opacity:0;text-shadow:none}6%{opacity:.5}9%{opacity:0}20%{opacity:.75}23%{opacity:.08}36%{opacity:.9;text-shadow:0 0 4px rgba(255,59,48,.6)}39%{opacity:.3}52%,100%{opacity:1;text-shadow:0 0 6px rgba(255,59,48,.9),0 0 22px rgba(255,59,48,.65),0 0 60px rgba(255,59,48,.45),0 0 110px rgba(255,59,48,.25)}}
 #invite.play .lt{animation:tin .08s forwards}
 @keyframes tin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none;text-shadow:0 0 14px rgba(34,211,160,.6)}}
-#invite.play .wd{animation:win .9s cubic-bezier(.2,.7,.2,1) forwards}
+#invite.play .wd{animation:win .65s cubic-bezier(.2,.7,.2,1) forwards}
 #invite .rsvpbtn{display:inline-block;opacity:0;margin-top:30px}
-#invite.play .rsvpbtn{animation:win .9s cubic-bezier(.2,.7,.2,1) forwards}
+#invite.play .rsvpbtn{animation:win .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes win{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 </style>
 
@@ -293,11 +293,11 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // invitation intro: split letters / words, play once
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const caps=$('#caps'),body=$('#body'),inv=$('#invite');
-const T0=1.75;
-caps.innerHTML=[...caps.textContent].map((c,i)=>`<span class="lt${c===' '?' sp':''}" style="animation-delay:${(T0+i*.065).toFixed(2)}s" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
-const words=body.textContent.split(' ');const T1=T0+caps.textContent.length*.065+.25;
-body.innerHTML=words.map((w,i)=>`<span class="wd" style="animation-delay:${(T1+i*.07).toFixed(2)}s">${w}</span>`).join(' ');
-const rb=$('#rsvpbtn');rb.style.animationDelay=(T1+words.length*.07+.5).toFixed(2)+'s';
+const T0=1.4;
+caps.innerHTML=[...caps.textContent].map((c,i)=>`<span class="lt${c===' '?' sp':''}" style="animation-delay:${(T0+i*.045).toFixed(2)}s" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
+const words=body.textContent.split(' ');const T1=T0+caps.textContent.length*.045+.15;
+body.innerHTML=words.map((w,i)=>`<span class="wd" style="animation-delay:${(T1+i*.045).toFixed(2)}s">${w}</span>`).join(' ');
+const rb=$('#rsvpbtn');rb.style.animationDelay=(T1+words.length*.045+.35).toFixed(2)+'s';
 rb.addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
 if(reduceM)inv.querySelectorAll('.k,.ch,.lt,.wd,.rsvpbtn').forEach(el=>el.style.opacity=1);
 let played=false;const playInvite=()=>{if(played)return;played=true;inv.classList.add('play')};
