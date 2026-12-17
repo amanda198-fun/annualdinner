@@ -215,7 +215,11 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 #rsvp h2{font-size:clamp(64px,11vw,110px)}
 .slip{position:relative;width:min(100%,520px);margin-top:30px;background:var(--cream);color:var(--ink);padding:34px 36px 50px;text-align:start;font:14px var(--tw);box-shadow:0 30px 80px rgba(0,0,0,.8);transform:rotate(-.6deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
 .slip .hd{font-size:12px;letter-spacing:.18em;border-bottom:1.5px dashed var(--ink);padding-bottom:12px;margin-bottom:18px}
-.stamp{position:absolute;top:70px;right:22px;border:3px solid #C8102E;color:#C8102E;padding:6px 12px;font-size:17px;letter-spacing:.16em;transform:rotate(-12deg);opacity:.8;mix-blend-mode:multiply}
+.stamp{position:absolute;top:70px;right:22px;border:3px solid #C8102E;color:#C8102E;padding:6px 12px;font-size:17px;letter-spacing:.16em;transform:rotate(-12deg);opacity:0;visibility:hidden;mix-blend-mode:multiply;pointer-events:none}
+.stamp.on{visibility:visible;opacity:.8;animation:slam .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-20deg) scale(2.6)}55%{opacity:.9;transform:rotate(-11deg) scale(.94)}75%{transform:rotate(-12.5deg) scale(1.03)}100%{opacity:.8;transform:rotate(-12deg) scale(1)}}
+.slip.thud{animation:thud .3s ease-out .28s}
+@keyframes thud{0%{transform:none}35%{transform:translateY(2px) scale(.997)}100%{transform:none}}
 .slip label{display:block;font-size:12px;letter-spacing:.14em;margin:16px 0 4px}
 .slip input[type=text],.slip textarea{width:100%;font:16px var(--tw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;border-radius:0}
 .slip textarea{resize:vertical;min-height:58px;background:repeating-linear-gradient(transparent 0 28px,rgba(42,36,32,.6) 28px 29px)}
@@ -366,6 +370,7 @@ $('#f').addEventListener('submit',async e=>{
   }catch(x){ok=false}
   sending=false;go.disabled=false;go.textContent=label;
   if(!ok){err.textContent="Sorry, your reply didn't go through. Please check your connection and try again.";return}
+  if(data.attending==='Yes'){const st=f.querySelector('.stamp');st.classList.remove('on');void st.offsetWidth;st.classList.add('on');f.classList.remove('thud');void f.offsetWidth;f.classList.add('thud');await new Promise(r=>setTimeout(r,reduceM?0:1200))}
   const t=$('#thanks');t.classList.add('show');
   if(data.attending==='No'){t.querySelector('.it').textContent="We'll miss you — thank you for letting us know.";t.querySelector('.tw').textContent='Synxhub · Annual Dinner 2027'}
   t.querySelectorAll('.rv').forEach(el=>{el.classList.remove('on');io.observe(el)});
