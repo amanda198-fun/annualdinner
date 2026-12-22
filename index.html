@@ -16,6 +16,11 @@ body{margin:0;background:var(--bg);color:var(--cream);font:300 16px/1.6 var(--sa
 section{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;scroll-snap-align:start;isolation:isolate}
 .bg{position:absolute;inset:-4%;background:center/cover no-repeat;z-index:-2;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,6,10,.35) 0%,rgba(5,6,10,.78) 80%),linear-gradient(rgba(5,6,10,.25),rgba(5,6,10,.55))}
+#lang{position:fixed;top:14px;right:14px;z-index:60;display:flex;border:1px solid rgba(34,211,160,.55);background:rgba(5,6,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 12px rgba(34,211,160,.25)}
+#lang button{all:unset;cursor:pointer;min-width:46px;min-height:38px;padding:0 10px;display:grid;place-items:center;font:13px var(--tw);letter-spacing:.12em;color:rgba(232,217,182,.78);transition:background .25s,color .25s}
+#lang button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+#lang button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[lang=zh-Hans] #greet{font-style:normal;letter-spacing:.06em}
 @keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.5%,-1%,0)}}
 .neon{font-family:var(--zh);font-weight:900;color:var(--red);line-height:1.05;margin:0;letter-spacing:.06em;text-shadow:0 0 6px rgba(255,59,48,.9),0 0 22px rgba(255,59,48,.65),0 0 60px rgba(255,59,48,.45),0 0 110px rgba(255,59,48,.25);animation:flick 7s infinite}
 @keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
@@ -48,6 +53,7 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
 <div class="vig" aria-hidden="true"></div>
+<div id="lang" role="group" aria-label="Language · 语言"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
 <div id="np" role="group" aria-label="Music">
   <button id="pp" type="button" aria-pressed="false" aria-label="Play music">▶</button>
   <span class="t"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="tt">Slow Jam</b> · <span id="ta">Kevin MacLeod</span></span>
@@ -58,7 +64,8 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 <style>
 
 .stack{display:grid;justify-items:center;text-align:center;gap:14px;padding:80px 20px}
-.logo{width:clamp(72px,9vw,104px);height:auto;filter:drop-shadow(0 0 4px rgba(240,120,30,.9)) drop-shadow(0 0 16px rgba(240,120,30,.55)) drop-shadow(0 0 40px rgba(240,120,30,.3));animation:flick 9s 2s infinite}
+.plaque{background:#F2E8D2;padding:14px 22px;border-radius:3px;box-shadow:0 0 0 1px rgba(232,169,92,.55),0 0 0 5px rgba(5,6,10,.45),0 0 0 6px rgba(232,169,92,.3),0 14px 40px rgba(0,0,0,.6);margin-bottom:8px}
+.logo{display:block;width:clamp(190px,24vw,300px);height:auto}
 #hero h1{font-size:clamp(64px,15vw,168px)}
 #hero .it{font-size:clamp(26px,4.5vw,42px);margin-top:-6px}
 #greet{min-height:1.4em;font-family:var(--it);font-style:italic;font-size:22px;color:var(--cream)}
@@ -72,22 +79,21 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
   <div class="cam st"><div class="bg"></div><div class="bg sb"></div></div>
   <div class="cam hl"><div class="bg"></div><div class="bg sb"></div></div>
   <div class="stack s-hero">
-    <img class="logo rv" src="sx-mark.png" alt="Synxhub" width="480" height="350">
-    <div class="tw rv d1">Synxhub</div>
+    <div class="plaque rv"><img class="logo" src="logo-synxhub.png" alt="Synxhub — Platform · Growth · Unity" width="1000" height="191"></div>
     <p id="greet" class="rv d1"></p>
-    <h1 class="neon rv d2">週年晚宴</h1>
-    <div class="it rv d3">Annual Dinner · 2027</div>
-    <div class="tw rv d3">· 28 January 2027 ·</div>
-    <button class="open rv d4" type="button">打開 · OPEN</button>
+    <h1 class="neon rv d2" data-zh="周年晚宴">週年晚宴</h1>
+    <div class="it rv d3" data-zh="二〇二七">Annual Dinner · 2027</div>
+    <div class="tw rv d3" data-zh="· 2027年1月28日 ·">· 28 January 2027 ·</div>
+    <button class="open rv d4" type="button" data-zh="打开">打開 · OPEN</button>
   </div>
   <div class="stack s-inv" id="invite" aria-hidden="true">
-    <div class="tw"><span class="k">· A private evening ·</span></div>
+    <div class="tw"><span class="k" data-zh="· 专属之夜 ·">· A private evening ·</span></div>
     <h2 class="neon" aria-label="入席"><span class="ch">入</span><span class="ch">席</span></h2>
     <div class="it caps" id="caps" aria-label="You are invited">You are invited</div>
     <p class="body" id="body">You're invited to Synxhub's Annual Dinner — one night of good food and better company.</p>
-    <a class="open rsvpbtn" id="rsvpbtn" href="#rsvp">答复 · RSVP</a>
+    <a class="open rsvpbtn" id="rsvpbtn" href="#rsvp" data-zh="立即答复">答复 · RSVP</a>
   </div>
-  <div class="cue" aria-hidden="true">SCROLL ↓</div>
+  <div class="cue" aria-hidden="true" data-zh="向下滑动 ↓">SCROLL ↓</div>
 </section>
 
 <!-- INVITATION (lives inside the hero) -->
@@ -134,12 +140,13 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 
 <!-- DETAILS -->
 <style>
-#details .bg{background-image:url(details.jpg)}
+#details .bg{background-image:url(bg-cct.jpg)}
+#details .bg::after{background:radial-gradient(ellipse at center,rgba(5,6,10,.18) 0%,rgba(5,6,10,.62) 85%)}
 .det{--sw:62px;--gap:28px;--px:36px;position:relative;display:grid;grid-template-columns:var(--sw) minmax(0,620px);column-gap:var(--gap);row-gap:0;padding:80px 20px;width:100%;justify-content:center;align-items:center}
 .item{display:contents}
 .sw{grid-column:1;align-self:center;padding:10px 0;position:relative;z-index:1}
 .sign{width:var(--sw);padding:12px 0;border:2px solid currentColor;border-radius:6px;display:grid;justify-items:center;font:900 26px/1.15 var(--zh);background:rgba(5,6,10,.55);box-shadow:0 0 12px currentColor,inset 0 0 10px currentColor;text-shadow:0 0 8px currentColor;animation:flick 5s infinite}
-.item:nth-child(2) .sign{animation-delay:1.3s;animation-duration:6.5s}.item:nth-child(3) .sign{animation-delay:2.1s;animation-duration:8s}.item:nth-child(4) .sign{animation-delay:.6s;animation-duration:5.6s}
+.item:nth-child(2) .sign{animation-delay:1.3s;animation-duration:6.5s}.item:nth-child(3) .sign{animation-delay:2.1s;animation-duration:8s}.item:nth-child(4) .sign{animation-delay:.6s;animation-duration:5.6s}.item:nth-child(5) .sign{animation-delay:3.1s;animation-duration:7.2s}
 .row{grid-column:2;position:relative;z-index:1;padding:26px var(--px);align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:rgba(5,6,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(232,169,92,.22);border-width:0 1px}
 .row::after{content:"";position:absolute;left:var(--px);right:var(--px);bottom:0;height:1px;background:rgba(232,169,92,.22)}
 .item:first-child .row{border-top-width:1px;padding-top:34px}
@@ -154,27 +161,29 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
   <div class="bg"></div>
   <div class="det">
     <!-- Each .item is one row. Move a whole .item block to change the order; its neon sign moves with it. -->
-    <div class="item"><div class="sw rv"><div class="sign" style="color:#FF2E6E">日<br>期</div></div>
-      <div class="row rv d1"><div class="tw">Date · 日期</div><b>Thursday, 28 January 2027</b><span>A week before Chinese New Year</span></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--teal)">時<br>間</div></div>
-      <div class="row rv d1"><div class="tw">Time · 時間</div><b>6:30 PM – 10:00 PM</b><span>Cocktails · Dinner · Programme</span></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--amber)">地<br>點</div></div>
-      <div class="row rv d1"><div class="tw">Venue · 地點</div><b>To be confirmed</b><span>Details to follow</span></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--red)">衣<br>着</div></div>
-      <div class="row rv d1"><div class="tw">Dress code · 衣着</div><b>Wong Kar-wai Cinematic Universe</b><span>Modern cheongsam · slip dress · blazer · bold colour blocking · movie-star</span><a href="#look" class="seelk">SEE THE LOOKS ↓</a></div></div>
+    <div class="item"><div class="sw rv"><div class="sign" style="color:#FF2E6E" data-zh="日<br>期">日<br>期</div></div>
+      <div class="row rv d1"><div class="tw" data-zh="日期">Date · 日期</div><b data-zh="2027年1月28日（星期四）">Thursday, 28 January 2027</b><span data-zh="农历新年前夕">A week before Chinese New Year</span></div></div>
+    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--teal)" data-zh="时<br>间">時<br>間</div></div>
+      <div class="row rv d1"><div class="tw" data-zh="时间">Time · 時間</div><b data-zh="晚上 6:30 – 10:00">6:30 PM – 10:00 PM</b><span data-zh="鸡尾酒会 · 晚宴 · 节目表演">Cocktails · Dinner · Programme</span></div></div>
+    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--amber)" data-zh="地<br>点">地<br>點</div></div>
+      <div class="row rv d1"><div class="tw" data-zh="地点">Venue · 地點</div><b data-zh="待定">To be confirmed</b><span data-zh="详情稍后公布">Details to follow</span></div></div>
+    <div class="item"><div class="sw rv"><div class="sign" style="color:#B794FF" data-zh="主<br>题">主<br>題</div></div>
+      <div class="row rv d1"><div class="tw" data-zh="主题">Theme · 主題</div><b data-zh="复古港风 · 八九十年代">Retro Hong Kong · 80s–90s</b><span data-zh="霓虹夜色、茶餐厅、粤语金曲">Neon nights, cha chaan tengs and Cantopop classics</span></div></div>
+    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--red)" data-zh="衣<br>着">衣<br>着</div></div>
+      <div class="row rv d1"><div class="tw" data-zh="着装">Dress code · 衣着</div><b data-zh="王家卫电影宇宙">Wong Kar-wai Cinematic Universe</b><span data-zh="旗袍 · 波点裙 · 宽肩西装 · 风衣 · 皮夹克 · 巨星气场">Qipao · polka dots · power blazers · suits &amp; ties · trench coats · movie-star</span><a href="#look" class="seelk" data-zh="查看造型 ↓">SEE THE LOOKS ↓</a></div></div>
   </div>
 </section>
 
 <!-- DRESS CODE LOOKBOOK -->
 <style>
-#look .bg{background-image:url(mood.jpg);background-position:62% center}
-#look .bg::after{background:linear-gradient(rgba(5,6,10,.78),rgba(5,6,10,.9))}
+#look .bg{background-image:url(bg-tailor.jpg);background-position:40% center}
+#look .bg::after{background:linear-gradient(rgba(5,6,10,.5),rgba(5,6,10,.8))}
 #look{place-items:center;padding:72px 0 96px}
 .lk{width:100%;max-width:1240px;display:grid;gap:22px;justify-items:center;text-align:center}
 #look h2{font-size:clamp(64px,10vw,120px)}
 #look .it{font-size:clamp(20px,2.4vw,28px);margin-top:-4px}
 .lk .sub{font-family:var(--it);font-style:italic;font-size:19px;color:rgba(232,217,182,.8);margin:0;max-width:40ch;padding:0 20px}
-.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%;padding:8px clamp(16px,4vw,40px) 4px}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;width:100%;padding:8px clamp(16px,4vw,40px) 4px}
 .look{margin:0;text-align:start;background:rgba(5,6,10,.55);border:1px solid rgba(232,169,92,.25);transition:transform .4s ease,border-color .4s}
 .look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.6)}
 .look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.03)}
@@ -186,28 +195,35 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 .navb{display:none;gap:10px}
 .navb button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid rgba(34,211,160,.5);color:var(--teal);font-size:18px}
 @media(max-width:900px){.rail{gap:12px}.look figcaption{padding:10px 12px 12px}.look b{font-size:18px}.look span.tip{font-size:13px}}
-@media(max-width:600px){
+@media(max-width:1100px){
  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:8px 20px 6px;scrollbar-width:none}
  .rail::-webkit-scrollbar{display:none}
- .look{flex:0 0 min(70%,280px);scroll-snap-align:center}
+ .look{flex:0 0 min(38%,280px);scroll-snap-align:center}
  .look img{max-height:52svh}
  .navb{display:flex}
 }
+@media(max-width:600px){.look{flex-basis:min(70%,280px)}}
 </style>
 <section id="look">
   <div class="bg"></div>
   <div class="lk">
     <h2 class="neon rv">衣着</h2>
-    <div class="it rv d1">Dress code · Wong Kar-wai Cinematic Universe</div>
-    <p class="sub rv d1">Come dressed as the lead in your own 90s Hong Kong film. Pick a look, or mix them.</p>
+    <div class="it rv d1" data-zh="着装 · 王家卫电影宇宙">Dress code · Wong Kar-wai Cinematic Universe</div>
+    <p class="sub rv d1" data-zh="打扮成你自己那部港产片的主角。挑一个造型，或自由混搭。">Come dressed as the lead in your own 80s–90s Hong Kong film. Pick a look, or mix them.</p>
     <div class="rail rv d2" id="rail" tabindex="0" aria-label="Dress code looks">
-      <figure class="look"><img src="look-1.jpg" alt="Modern cheongsam with a cropped blazer" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 01</span><b>旗袍 Modern cheongsam</b><span class="tip">High collar, clean lines. Try it with a cropped blazer.</span></figcaption></figure>
-      <figure class="look"><img src="look-2.jpg" alt="Satin slip dress" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 02</span><b>吊帶裙 Slip dress</b><span class="tip">Satin or silk, simple jewellery, easy confidence.</span></figcaption></figure>
-      <figure class="look"><img src="look-3.jpg" alt="Oversized blazer and wide trousers" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 03</span><b>西裝 Blazer</b><span class="tip">Oversized, sharp shoulders, open collar.</span></figcaption></figure>
-      <figure class="look"><img src="look-4.jpg" alt="Bold colour-blocked outfit" loading="lazy" width="768" height="1024"><figcaption><span class="tw">Look 04</span><b>撞色 Colour blocking</b><span class="tip">Two or three bold colours. Go big.</span></figcaption></figure>
+      <figure class="look"><img src="look-01.jpg" alt="Red fitted qipao on a neon street" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 01">Look 01</span><b data-zh="红色旗袍">旗袍 Red qipao</b><span class="tip" data-zh="高领修身，带点光泽。">High collar, fitted, a little shine.</span></figcaption></figure>
+      <figure class="look"><img src="look-02.jpg" alt="Lime check qipao by a newsstand" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 02">Look 02</span><b data-zh="格纹旗袍">格紋旗袍 Check qipao</b><span class="tip" data-zh="亮色格纹，短袖，俏皮可爱。">Bright check, cap sleeves, playful.</span></figcaption></figure>
+      <figure class="look"><img src="look-03.jpg" alt="Burgundy blouse, pearls and jeans by a red taxi" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 03">Look 03</span><b data-zh="衬衫配珍珠">珍珠襯衫 Blouse &amp; pearls</b><span class="tip" data-zh="酒红衬衫、珍珠项链、高腰牛仔裤。">Burgundy blouse, pearls, high-waist jeans.</span></figcaption></figure>
+      <figure class="look"><img src="look-04.jpg" alt="Red polka-dot wrap dress" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 04">Look 04</span><b data-zh="波点连衣裙">波點裙 Polka-dot dress</b><span class="tip" data-zh="红色波点、收腰、红色高跟鞋。">Red dots, cinched waist, red heels.</span></figcaption></figure>
+      <figure class="look"><img src="look-05.jpg" alt="Camel blazer, red turtleneck and wide trousers" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 05">Look 05</span><b data-zh="宽肩西装外套">西裝外套 Power blazer</b><span class="tip" data-zh="宽肩外套、阔腿裤，点缀一抹红。">Big shoulders, wide trousers, a pop of red.</span></figcaption></figure>
+      <figure class="look"><img src="look-06.jpg" alt="Velvet rose-print dress in a cha chaan teng" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 06">Look 06</span><b data-zh="丝绒玫瑰裙">絲絨玫瑰裙 Velvet roses</b><span class="tip" data-zh="深色丝绒、玫瑰印花，配针织开衫。">Dark velvet, rose print, a cosy cardigan.</span></figcaption></figure>
+      <figure class="look"><img src="look-07.jpg" alt="Navy double-breasted suit with paisley tie" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 07">Look 07</span><b data-zh="西装配领带">西裝領帶 Suit &amp; tie</b><span class="tip" data-zh="双排扣西装，配醒目花纹领带。">Double-breasted, bold paisley tie.</span></figcaption></figure>
+      <figure class="look"><img src="look-08.jpg" alt="Camel trench coat over shirt and tie" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 08">Look 08</span><b data-zh="风衣">風衣 Trench coat</b><span class="tip" data-zh="驼色长风衣，内搭衬衫领带。">Long camel trench over shirt and tie.</span></figcaption></figure>
+      <figure class="look"><img src="look-09.jpg" alt="Black suit with round sunglasses" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 09">Look 09</span><b data-zh="墨镜西装">墨鏡西裝 Suit &amp; shades</b><span class="tip" data-zh="深色西装配圆墨镜，酷劲十足。">Dark suit, round sunglasses, cool.</span></figcaption></figure>
+      <figure class="look"><img src="look-10.jpg" alt="Black leather jacket and white tee" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 10">Look 10</span><b data-zh="皮夹克">皮夾克 Leather jacket</b><span class="tip" data-zh="黑色皮夹克配白T，简单有型。">Black leather, white tee, that's it.</span></figcaption></figure>
     </div>
     <div class="navb" aria-label="Browse looks"><button type="button" id="lkp" aria-label="Previous look">‹</button><button type="button" id="lkn" aria-label="Next look">›</button></div>
-    <div class="foot rv d3">Movie-star energy encouraged</div>
+    <div class="foot rv d3" data-zh="欢迎巨星气场">Movie-star energy encouraged</div>
   </div>
 </section>
 
@@ -217,7 +233,8 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 #rsvp .stack{padding:0;gap:10px;width:100%}
 #rsvp h2{font-size:clamp(64px,11vw,110px)}
 .slip{position:relative;width:min(100%,520px);margin-top:30px;background:var(--cream);color:var(--ink);padding:34px 36px 50px;text-align:start;font:14px var(--tw);box-shadow:0 30px 80px rgba(0,0,0,.8);transform:rotate(-.6deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
-.slip .hd{font-size:12px;letter-spacing:.18em;border-bottom:1.5px dashed var(--ink);padding-bottom:12px;margin-bottom:18px}
+.slip .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.18em;border-bottom:1.5px dashed var(--ink);padding-bottom:12px;margin-bottom:18px}
+.slogo{width:clamp(120px,34vw,160px);height:auto;display:block}
 .stamp{position:absolute;top:70px;right:22px;border:3px solid #C8102E;color:#C8102E;padding:6px 12px;font-size:17px;letter-spacing:.16em;transform:rotate(-12deg);opacity:0;visibility:hidden;mix-blend-mode:multiply;pointer-events:none}
 .stamp.on{visibility:visible;opacity:.8;animation:slam .55s cubic-bezier(.2,.9,.3,1.2) forwards}
 @keyframes slam{0%{opacity:0;transform:rotate(-20deg) scale(2.6)}55%{opacity:.9;transform:rotate(-11deg) scale(.94)}75%{transform:rotate(-12.5deg) scale(1.03)}100%{opacity:.8;transform:rotate(-12deg) scale(1)}}
@@ -239,25 +256,23 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 <section id="rsvp">
   <div class="stack">
     <h2 class="neon rv">答复</h2>
-    <div class="tw rv d1">Please respond by 15 January 2027</div>
+    <div class="tw rv d1" data-zh="请于2027年1月15日前答复">Please respond by 15 January 2027</div>
     <form class="slip rv d2" id="f" novalidate>
       <div class="stamp" aria-hidden="true">CONFIRMED</div>
-      <div class="hd"><img src="sx-ink.png" alt="" width="26" height="19" style="vertical-align:-4px;margin-right:8px;opacity:.85">SYNXHUB · ANNUAL DINNER 2027</div>
-      <label for="nm">NAME · 姓名 *</label>
+      <div class="hd"><img class="slogo" src="logo-synxhub.png" alt="Synxhub" width="1000" height="191"><span data-zh="2027 周年晚宴">ANNUAL DINNER 2027</span></div>
+      <label for="nm" data-zh="姓名 *">NAME · 姓名 *</label>
       <input type="text" id="nm" name="nm" autocomplete="name" required>
-      <label>ATTENDING · 出席 *</label>
+      <label for="co" data-zh="公司 *">COMPANY · 公司 *</label>
+      <input type="text" id="co" name="co" autocomplete="organization" required>
+      <label data-zh="是否出席 *">ATTENDING · 出席 *</label>
       <div class="opts" role="radiogroup">
-        <input type="radio" name="at" id="at-y" value="yes"><label for="at-y">YES · 出席</label>
-        <input type="radio" name="at" id="at-n" value="no"><label for="at-n">NO · 恕未能</label>
+        <input type="radio" name="at" id="at-y" value="yes"><label for="at-y" data-zh="出席">YES · 出席</label>
+        <input type="radio" name="at" id="at-n" value="no"><label for="at-n" data-zh="恕难出席">NO · 恕难出席</label>
       </div>
-      <label for="dt">DIETARY · ALLERGIES · 飲食要求</label>
-      <textarea id="dt" name="dt" rows="2"></textarea>
-      <label for="ct">PHONE OR EMAIL · 聯絡 *</label>
-      <input type="text" id="ct" name="ct" autocomplete="email" required>
-      <button class="go" type="submit">確認 · CONFIRM RSVP</button>
+      <button class="go" type="submit" data-zh="确认答复">確認 · CONFIRM RSVP</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-        <div class="note">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com" style="color:inherit">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></div>
+        <div class="note" data-zh="音乐：“Slow Jam”，作者 Kevin MacLeod（<a href=&quot;https://incompetech.com&quot; style=&quot;color:inherit&quot;>incompetech.com</a>）· 采用 <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot; style=&quot;color:inherit&quot;>CC BY 4.0</a> 许可">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com" style="color:inherit">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></div>
   </div>
 </section>
 
@@ -273,17 +288,18 @@ section{position:relative;min-height:100svh;display:grid;place-items:center;over
 <section id="thanks" aria-live="polite">
   <div class="bg"></div>
   <div class="stack">
-    <h2 class="neon rv">多謝</h2>
+    <h2 class="neon rv" data-zh="多谢">多謝</h2>
     <div class="it rv d1">We'll see you there.</div>
-    <div class="tw rv d2">28 January 2027 · 6:30 PM · [Venue]</div>
+    <div class="tw rv d2">28 January 2027 · 6:30 PM · Venue to be confirmed</div>
   </div>
 </section>
 
 <script>
 {
 const $=s=>document.querySelector(s);
+let lang=(()=>{try{return localStorage.getItem('lang')==='zh'?'zh':'en'}catch(e){return 'en'}})();
 // guest name from #Name (e.g. #Amanda or #Mei-Ling)
-const greet=()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ').trim();const ok=h&&!['invite','details','look','rsvp','thanks','hero'].includes(h)&&/^[\p{L} .']{1,40}$/u.test(h);$('#greet').textContent=ok?`致 ${h} · For ${h}`:''};
+const greet=()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ').trim();const ok=h&&!['invite','details','look','rsvp','thanks','hero'].includes(h)&&/^[\p{L} .']{1,40}$/u.test(h);$('#greet').textContent=ok?(lang==='zh'?`致 ${h}`:`致 ${h} · For ${h}`):''};
 greet();addEventListener('hashchange',greet);
 
 // reveal on scroll
@@ -293,13 +309,38 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // invitation intro: split letters / words, play once
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const caps=$('#caps'),body=$('#body'),inv=$('#invite');
-const T0=.9;
-caps.innerHTML=[...caps.textContent].map((c,i)=>`<span class="lt${c===' '?' sp':''}" style="animation-delay:${(T0+i*.03).toFixed(2)}s" aria-hidden="true">${c===' '?'&nbsp;':c}</span>`).join('');
-const words=body.textContent.split(' ');const T1=T0+caps.textContent.length*.03+.1;
-body.innerHTML=words.map((w,i)=>`<span class="wd" style="animation-delay:${(T1+i*.03).toFixed(2)}s">${w}</span>`).join(' ');
-const rb=$('#rsvpbtn');rb.style.animationDelay=(T1+words.length*.03+.2).toFixed(2)+'s';
+const rb=$('#rsvpbtn');
+const INV={en:{caps:'You are invited',body:"You're invited to Synxhub's Annual Dinner — one night of good food and better company."},
+           zh:{caps:'诚邀莅临',body:'诚邀您出席 Synxhub 周年晚宴——一夜佳肴，良朋相伴。'}};
+function buildInvite(l){
+  const T0=.9,c=INV[l].caps,b=INV[l].body;
+  caps.setAttribute('aria-label',c);
+  caps.innerHTML=[...c].map((ch,i)=>`<span class="lt${ch===' '?' sp':''}" style="animation-delay:${(T0+i*.03).toFixed(2)}s" aria-hidden="true">${ch===' '?'&nbsp;':ch}</span>`).join('');
+  const T1=T0+[...c].length*.03+.1;
+  const toks=l==='zh'?b.match(/[A-Za-z0-9]+|\s+|\S/g):b.split(/(\s+)/);let n=0;
+  body.innerHTML=toks.map(w=>/^\s+$/.test(w)?' ':`<span class="wd" style="animation-delay:${(T1+(n++)*.03).toFixed(2)}s">${w}</span>`).join('');
+  rb.style.animationDelay=(T1+n*.03+.2).toFixed(2)+'s';
+  if(reduceM)inv.querySelectorAll('.k,.ch,.lt,.wd,.rsvpbtn').forEach(el=>el.style.opacity=1);
+}
 rb.addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
-if(reduceM)inv.querySelectorAll('.k,.ch,.lt,.wd,.rsvpbtn').forEach(el=>el.style.opacity=1);
+// every element with data-zh swaps between its English and Simplified Chinese content
+const I18N=[...document.querySelectorAll('[data-zh]')];I18N.forEach(el=>{el.dataset.en=el.innerHTML});
+const TXT={en:{miss:'Please fill in: ',sep:', ',name:'name',company:'company',att:'attending',sending:'SENDING…',fail:"Sorry, your reply didn't go through. Please check your connection and try again.",yes:'CONFIRMED',no:'NOTED',
+               thxYes:["We'll see you there.",'28 January 2027 · 6:30 PM · Venue to be confirmed'],thxNo:["We'll miss you — thank you for letting us know.",'Synxhub · Annual Dinner 2027'],title:'Synxhub Annual Dinner 2027'},
+           zh:{miss:'请填写：',sep:'、',name:'姓名',company:'公司',att:'是否出席',sending:'发送中…',fail:'抱歉，答复未能送出，请检查网络后再试一次。',yes:'已确认',no:'已收悉',
+               thxYes:['到时见！','2027年1月28日 · 晚上6:30 · 地点待定'],thxNo:['很遗憾您未能出席，感谢告知。','Synxhub · 2027 周年晚宴'],title:'Synxhub 2027 周年晚宴'}};
+let answer='Yes';
+function setThanks(){const t=$('#thanks'),m=TXT[lang][answer==='No'?'thxNo':'thxYes'];t.querySelector('.it').textContent=m[0];t.querySelector('.tw').textContent=m[1]}
+function setLang(l){
+  lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=TXT[l].title;
+  I18N.forEach(el=>{el.innerHTML=l==='zh'?el.dataset.zh:el.dataset.en});
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  const st=$('.stamp');if(st.classList.contains('on'))st.textContent=TXT[l][answer==='No'?'no':'yes'];
+  $('#err').textContent='';buildInvite(l);greet();setThanks();
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l!==lang)setLang(b.dataset.l)}));
+setLang(lang);
 let played=false;const playInvite=()=>{if(played)return;played=true;inv.classList.add('play')};
 
 // OPEN: the street dissolves into the banquet hall in place, then 入席 lights up.
@@ -361,11 +402,14 @@ rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();
 const RSVP_URL='https://script.google.com/macros/s/AKfycbzFG0bdBN79G53wd3l1vFlIoG-zi2ub4HsPUzu5Uwh0nLfdRaJRgm_BjijqXu9TvDv7iQ/exec';
 let sending=false;
 $('#f').addEventListener('submit',async e=>{
-  e.preventDefault();if(sending)return;const f=e.target,miss=[],err=$('#err'),go=f.querySelector('.go');
-  if(!f.nm.value.trim())miss.push('name');if(!f.at.value)miss.push('attending');if(!f.ct.value.trim())miss.push('phone or email');
-  if(miss.length){err.textContent='Please fill in: '+miss.join(', ');return}
-  err.textContent='';sending=true;const label=go.textContent;go.textContent='SENDING…';go.disabled=true;
-  const data={name:f.nm.value.trim(),attending:f.at.value==='yes'?'Yes':'No',dietary:f.dt.value.trim()||'None',contact:f.ct.value.trim()};
+  e.preventDefault();if(sending)return;const f=e.target,L=TXT[lang],miss=[],err=$('#err'),go=f.querySelector('.go');
+  if(!f.nm.value.trim())miss.push(L.name);if(!f.co.value.trim())miss.push(L.company);if(!f.at.value)miss.push(L.att);
+  if(miss.length){err.textContent=L.miss+miss.join(L.sep);return}
+  err.textContent='';sending=true;const label=go.innerHTML;go.textContent=L.sending;go.disabled=true;
+  answer=f.at.value==='yes'?'Yes':'No';
+  // The Sheet's Apps Script writes the fields name, attending, dietary, contact into columns B–E.
+  // Columns are now headed Name, Company, Attending, so Company travels in "attending" and Yes/No in "dietary".
+  const data={name:f.nm.value.trim(),attending:f.co.value.trim(),dietary:answer,contact:''};
   let ok=false;
   try{
     const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
@@ -373,11 +417,10 @@ $('#f').addEventListener('submit',async e=>{
     clearTimeout(tm);
     try{const j=await r.json();ok=!!j.ok}catch(x){ok=r.ok}
   }catch(x){ok=false}
-  sending=false;go.disabled=false;go.textContent=label;
-  if(!ok){err.textContent="Sorry, your reply didn't go through. Please check your connection and try again.";return}
-  {const st=f.querySelector('.stamp');st.textContent=data.attending==='Yes'?'CONFIRMED':'NOTED';st.classList.remove('on');void st.offsetWidth;st.classList.add('on');f.classList.remove('thud');void f.offsetWidth;f.classList.add('thud');await new Promise(r=>setTimeout(r,reduceM?0:1200))}
-  const t=$('#thanks');t.classList.add('show');
-  if(data.attending==='No'){t.querySelector('.it').textContent="We'll miss you — thank you for letting us know.";t.querySelector('.tw').textContent='Synxhub · Annual Dinner 2027'}
+  sending=false;go.disabled=false;go.innerHTML=label;
+  if(!ok){err.textContent=TXT[lang].fail;return}
+  {const st=f.querySelector('.stamp');st.textContent=TXT[lang][answer==='Yes'?'yes':'no'];st.classList.remove('on');void st.offsetWidth;st.classList.add('on');f.classList.remove('thud');void f.offsetWidth;f.classList.add('thud');await new Promise(r=>setTimeout(r,reduceM?0:1200))}
+  const t=$('#thanks');setThanks();t.classList.add('show');
   t.querySelectorAll('.rv').forEach(el=>{el.classList.remove('on');io.observe(el)});
   requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));f.reset();
 });
