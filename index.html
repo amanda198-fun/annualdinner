@@ -73,7 +73,7 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 #greet:empty{display:none}
 #greet{min-height:1.4em;font-family:var(--it);font-style:italic;font-size:22px;color:var(--cream)}
 .open{margin-top:22px;font:15px var(--tw);letter-spacing:.3em;color:var(--teal);background:rgba(5,6,10,.45);border:1.5px solid var(--teal);padding:16px 34px;min-height:52px;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(34,211,160,.35),inset 0 0 14px rgba(34,211,160,.15);transition:.3s;animation:pulse 3.2s ease-in-out infinite}
-.open:hover{background:var(--teal);color:var(--bg);box-shadow:0 0 30px rgba(34,211,160,.8)}
+@media (hover:hover){.open:hover{background:var(--teal);color:var(--bg);box-shadow:0 0 30px rgba(34,211,160,.8)}}
 @keyframes pulse{50%{box-shadow:0 0 26px rgba(34,211,160,.6),inset 0 0 18px rgba(34,211,160,.25)}}
 .cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;font:11px var(--tw);letter-spacing:.3em;color:rgba(232,217,182,.55);animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
@@ -200,7 +200,7 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 @media (hover:hover){.marq:hover .track{animation-play-state:paused}}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
 .look{all:unset;box-sizing:border-box;flex:0 0 auto;width:clamp(140px,17vw,230px);cursor:zoom-in;border:1px solid rgba(232,169,92,.25);background:rgba(5,6,10,.55);transition:transform .35s ease,border-color .35s}
-.look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.75)}
+@media (hover:hover){.look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.75)}}
 .look:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.03)}
 .lk .foot{font-family:var(--tw);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-top:8px}
@@ -257,7 +257,7 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 .opts input:checked+label{background:var(--ink);color:var(--cream)}
 .opts input:focus-visible+label{outline:2px solid #C8102E;outline-offset:2px}
 .go{margin-top:28px;width:100%;min-height:54px;background:#05060A;color:var(--teal);border:1.5px solid var(--teal);font:15px var(--tw);letter-spacing:.22em;cursor:pointer;text-shadow:0 0 8px rgba(34,211,160,.8);box-shadow:0 0 16px rgba(34,211,160,.45);animation:flick 4.5s infinite}
-.go:hover{background:var(--teal);color:#05060A;text-shadow:none}
+@media (hover:hover){.go:hover{background:var(--teal);color:#05060A;text-shadow:none}}
 .err{color:#C8102E;font-size:12px;min-height:1.2em;margin-top:10px}
 .note{font:12px var(--tw);color:rgba(232,217,182,.45);letter-spacing:.12em;margin-top:22px}
 </style>
