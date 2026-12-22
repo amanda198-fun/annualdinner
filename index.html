@@ -53,6 +53,7 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
 <div class="vig" aria-hidden="true"></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Dress code look"><img alt=""><button type="button" class="lbp" aria-label="Previous look">‹</button><button type="button" class="lbn" aria-label="Next look">›</button><button type="button" class="lbx" aria-label="Close">✕</button></div>
 <div id="lang" role="group" aria-label="Language · 语言"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
 <div id="np" role="group" aria-label="Music">
   <button id="pp" type="button" aria-pressed="false" aria-label="Play music">▶</button>
@@ -184,24 +185,31 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 #look h2{font-size:clamp(64px,10vw,120px)}
 #look .it{font-size:clamp(20px,2.4vw,28px);margin-top:-4px}
 .lk .sub{font-family:var(--it);font-style:italic;font-size:19px;color:rgba(232,217,182,.8);margin:0;max-width:40ch;padding:0 20px}
-.grp{width:100%;max-width:1240px;margin-top:10px}
-.gh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,4vw,40px);margin-bottom:6px}
+.grp{width:100%;margin-top:12px}
+.gh{text-align:center;margin-bottom:4px}
 .gh span{font:14px var(--tw);letter-spacing:.3em;color:var(--teal);text-transform:uppercase;text-shadow:0 0 10px rgba(34,211,160,.45)}
-.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;width:100%;padding:8px clamp(16px,4vw,40px) 6px;scrollbar-width:none;scroll-padding:0 clamp(16px,4vw,40px)}
-.rail::-webkit-scrollbar{display:none}
-.look{flex:0 0 calc((100% - 4*18px)/5.25);scroll-snap-align:start;margin:0;text-align:start;background:rgba(5,6,10,.55);border:1px solid rgba(232,169,92,.25);transition:transform .4s ease,border-color .4s}
-.look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.6)}
+.marq{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.track{display:flex;gap:14px;width:max-content;padding:10px 0;animation:marq var(--dur,42s) linear infinite}
+.marq[data-dir=r] .track{animation-direction:reverse}
+.marq.paused .track{animation-play-state:paused}
+@media (hover:hover){.marq:hover .track{animation-play-state:paused}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+.look{all:unset;box-sizing:border-box;flex:0 0 auto;width:clamp(140px,17vw,230px);cursor:zoom-in;border:1px solid rgba(232,169,92,.25);background:rgba(5,6,10,.55);transition:transform .35s ease,border-color .35s}
+.look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.75)}
+.look:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.03)}
-.look figcaption{padding:14px 16px 16px}
-.look .tw{font-size:12px;display:block}
-.look b{display:block;font:900 20px/1.2 var(--zh);color:var(--red);text-shadow:0 0 10px rgba(255,59,48,.5);margin:6px 0 4px}
-.look span.tip{font-size:14px;color:rgba(232,217,182,.78)}
-.lk .foot{font-family:var(--tw);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-top:6px}
-.navb{display:flex;gap:10px}
-.navb button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid rgba(34,211,160,.5);color:var(--teal);font-size:18px;background:rgba(5,6,10,.5)}
-.navb button:hover{background:rgba(34,211,160,.15)}.navb button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-@media(max-width:1100px){.rail{gap:14px}.look{flex-basis:min(38%,280px);scroll-snap-align:center}.look img{max-height:52svh}.look figcaption{padding:10px 12px 12px}.look b{font-size:18px}.look span.tip{font-size:13px}}
-@media(max-width:600px){.look{flex-basis:min(70%,280px)}}
+.lk .foot{font-family:var(--tw);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-top:8px}
+.lk .hint{font:12px var(--tw);letter-spacing:.2em;color:rgba(232,217,182,.55);margin-top:-4px}
+@media (prefers-reduced-motion:reduce){.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.track [aria-hidden=true]{display:none}}
+#lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:60px 64px;background:rgba(5,6,10,.93);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lbin .25s ease}
+#lb[hidden]{display:none}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+#lb img{display:block;max-width:min(100%,600px);max-height:84svh;width:auto;height:auto;object-fit:contain;border:1px solid rgba(232,169,92,.45);box-shadow:0 0 50px rgba(0,0,0,.85)}
+#lb button{all:unset;cursor:pointer;position:absolute;min-width:48px;min-height:48px;display:grid;place-items:center;border:1px solid rgba(34,211,160,.6);color:var(--teal);background:rgba(5,6,10,.6);font-size:22px;box-shadow:0 0 12px rgba(34,211,160,.3)}
+#lb button:hover{background:rgba(34,211,160,.18)}#lb button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#lb .lbx{top:14px;right:14px;font-size:18px}
+#lb .lbp{left:14px;top:50%;translate:0 -50%}#lb .lbn{right:14px;top:50%;translate:0 -50%}
+@media(max-width:600px){#lb{padding:64px 12px 84px}#lb .lbp,#lb .lbn{top:auto;bottom:18px;translate:none}#lb .lbp{left:calc(50% - 60px)}#lb .lbn{right:calc(50% - 60px)}}
 </style>
 <section id="look">
   <div class="bg"></div>
@@ -210,31 +218,14 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
     <div class="it rv d1" data-zh="着装 · 王家卫电影宇宙">Dress code · Wong Kar-wai Cinematic Universe</div>
     <p class="sub rv d1" data-zh="打扮成你自己那部港产片的主角。挑一个造型，或自由混搭。">Come dressed as the lead in your own 80s–90s Hong Kong film. Pick a look, or mix them.</p>
     <div class="grp rv d2">
-      <div class="gh"><span data-zh="女士">For her · 女士</span><div class="navb"><button type="button" class="pv" aria-label="Previous look">‹</button><button type="button" class="nx" aria-label="Next look">›</button></div></div>
-      <div class="rail" tabindex="0" aria-label="Dress code looks for her">
-        <figure class="look"><img src="look-01.jpg" alt="Red fitted qipao on a neon street" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 01">Look 01</span><b data-zh="红色旗袍">旗袍 Red qipao</b><span class="tip" data-zh="高领修身，带点光泽。">High collar, fitted, a little shine.</span></figcaption></figure>
-        <figure class="look"><img src="look-02.jpg" alt="Lime check qipao by a newsstand" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 02">Look 02</span><b data-zh="格纹旗袍">格紋旗袍 Check qipao</b><span class="tip" data-zh="亮色格纹，短袖，俏皮可爱。">Bright check, cap sleeves, playful.</span></figcaption></figure>
-        <figure class="look"><img src="look-03.jpg" alt="Burgundy blouse, pearls and jeans by a red taxi" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 03">Look 03</span><b data-zh="衬衫配珍珠">珍珠襯衫 Blouse &amp; pearls</b><span class="tip" data-zh="酒红衬衫、珍珠项链、高腰牛仔裤。">Burgundy blouse, pearls, high-waist jeans.</span></figcaption></figure>
-        <figure class="look"><img src="look-04.jpg" alt="Red polka-dot wrap dress" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 04">Look 04</span><b data-zh="波点连衣裙">波點裙 Polka-dot dress</b><span class="tip" data-zh="红色波点、收腰、红色高跟鞋。">Red dots, cinched waist, red heels.</span></figcaption></figure>
-        <figure class="look"><img src="look-05.jpg" alt="Camel blazer, red turtleneck and wide trousers" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 05">Look 05</span><b data-zh="宽肩西装外套">西裝外套 Power blazer</b><span class="tip" data-zh="宽肩外套、阔腿裤，点缀一抹红。">Big shoulders, wide trousers, a pop of red.</span></figcaption></figure>
-        <figure class="look"><img src="look-06.jpg" alt="Velvet rose-print dress in a cha chaan teng" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 06">Look 06</span><b data-zh="丝绒玫瑰裙">絲絨玫瑰裙 Velvet roses</b><span class="tip" data-zh="深色丝绒、玫瑰印花，配针织开衫。">Dark velvet, rose print, a cosy cardigan.</span></figcaption></figure>
-      </div>
+      <div class="gh"><span data-zh="女士">For her · 女士</span></div>
+      <div class="marq" data-dir="l"><div class="track"><button class="look" type="button" data-i="0" aria-label="Red fitted qipao on a neon street"><img src="look-01.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-label="Lime check qipao by a newsstand"><img src="look-02.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-label="Burgundy blouse, pearls and jeans by a red taxi"><img src="look-03.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-label="Red polka-dot wrap dress"><img src="look-04.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-label="Camel blazer, red turtleneck and wide trousers"><img src="look-05.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-label="Velvet rose-print dress in a cha chaan teng"><img src="look-06.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Red fitted qipao on a neon street"><img src="look-01.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Lime check qipao by a newsstand"><img src="look-02.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Burgundy blouse, pearls and jeans by a red taxi"><img src="look-03.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Red polka-dot wrap dress"><img src="look-04.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-hidden="true" tabindex="-1" aria-label="Camel blazer, red turtleneck and wide trousers"><img src="look-05.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-hidden="true" tabindex="-1" aria-label="Velvet rose-print dress in a cha chaan teng"><img src="look-06.jpg" alt="" loading="lazy" width="600" height="800"></button></div></div>
     </div>
     <div class="grp rv d2">
-      <div class="gh"><span data-zh="男士">For him · 男士</span><div class="navb"><button type="button" class="pv" aria-label="Previous look">‹</button><button type="button" class="nx" aria-label="Next look">›</button></div></div>
-      <div class="rail" tabindex="0" aria-label="Dress code looks for him">
-        <figure class="look"><img src="look-07.jpg" alt="Navy double-breasted suit with paisley tie" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 01">Look 01</span><b data-zh="西装配领带">西裝領帶 Suit &amp; tie</b><span class="tip" data-zh="双排扣西装，配醒目花纹领带。">Double-breasted, bold paisley tie.</span></figcaption></figure>
-        <figure class="look"><img src="look-11.jpg" alt="Burgundy mandarin-collar Tang jacket" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 02">Look 02</span><b data-zh="唐装">唐裝 Tang jacket</b><span class="tip" data-zh="立领盘扣，喜庆又有型。">Mandarin collar, knotted buttons, festive.</span></figcaption></figure>
-        <figure class="look"><img src="look-08.jpg" alt="Camel trench coat over shirt and tie" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 03">Look 03</span><b data-zh="风衣">風衣 Trench coat</b><span class="tip" data-zh="驼色长风衣，内搭衬衫领带。">Long camel trench over shirt and tie.</span></figcaption></figure>
-        <figure class="look"><img src="look-12.jpg" alt="Printed short-sleeve shirt and cream pleated trousers" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 04">Look 04</span><b data-zh="花衬衫">花襯衫 Printed shirt</b><span class="tip" data-zh="大胆印花衬衫，扎进打褶西裤。">Bold print, tucked into pleated trousers.</span></figcaption></figure>
-        <figure class="look"><img src="look-09.jpg" alt="Black suit with round sunglasses" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 05">Look 05</span><b data-zh="墨镜西装">墨鏡西裝 Suit &amp; shades</b><span class="tip" data-zh="深色西装配圆墨镜，酷劲十足。">Dark suit, round sunglasses, cool.</span></figcaption></figure>
-        <figure class="look"><img src="look-13.jpg" alt="Denim jacket and jeans with a white tee" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 06">Look 06</span><b data-zh="牛仔套装">牛仔套裝 Double denim</b><span class="tip" data-zh="全身牛仔，配白T与白球鞋。">Denim on denim, white tee, white sneakers.</span></figcaption></figure>
-        <figure class="look"><img src="look-14.jpg" alt="Black turtleneck under a herringbone blazer" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 07">Look 07</span><b data-zh="高领毛衣配西装">高領毛衣 Turtleneck &amp; blazer</b><span class="tip" data-zh="黑色高领毛衣，外搭粗花呢西装。">Black turtleneck under a tweed blazer.</span></figcaption></figure>
-        <figure class="look"><img src="look-10.jpg" alt="Black leather jacket and white tee" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 08">Look 08</span><b data-zh="皮夹克">皮夾克 Leather jacket</b><span class="tip" data-zh="黑色皮夹克配白T，简单有型。">Black leather, white tee, that's it.</span></figcaption></figure>
-        <figure class="look"><img src="look-15.jpg" alt="White shirt, suspenders and bow tie on a retro stage" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 09">Look 09</span><b data-zh="背带配领结">吊帶煲呔 Suspenders &amp; bow tie</b><span class="tip" data-zh="白衬衫、背带，配细领结。">White shirt, suspenders, a skinny bow tie.</span></figcaption></figure>
-        <figure class="look"><img src="look-16.jpg" alt="Cream sweater vest, Oxford shirt and chinos" loading="lazy" width="600" height="800"><figcaption><span class="tw" data-zh="造型 10">Look 10</span><b data-zh="毛衣背心">毛衣背心 Sweater vest</b><span class="tip" data-zh="针织背心、牛津衬衫、打褶卡其裤。">Knit vest, Oxford shirt, pleated chinos.</span></figcaption></figure>
-      </div>
+      <div class="gh"><span data-zh="男士">For him · 男士</span></div>
+      <div class="marq" data-dir="r"><div class="track"><button class="look" type="button" data-i="0" aria-label="Burgundy mandarin-collar Tang jacket"><img src="look-11.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-label="Navy double-breasted suit with paisley tie"><img src="look-07.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-label="Denim jacket and jeans with a white tee"><img src="look-13.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-label="Camel trench coat over shirt and tie"><img src="look-08.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-label="White shirt, suspenders and bow tie on a retro stage"><img src="look-15.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-label="Black leather jacket and white tee"><img src="look-10.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Burgundy mandarin-collar Tang jacket"><img src="look-11.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Navy double-breasted suit with paisley tie"><img src="look-07.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Denim jacket and jeans with a white tee"><img src="look-13.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Camel trench coat over shirt and tie"><img src="look-08.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-hidden="true" tabindex="-1" aria-label="White shirt, suspenders and bow tie on a retro stage"><img src="look-15.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-hidden="true" tabindex="-1" aria-label="Black leather jacket and white tee"><img src="look-10.jpg" alt="" loading="lazy" width="600" height="800"></button></div></div>
     </div>
+    <div class="hint rv d3" data-zh="点击图片查看大图">Tap a photo to see it up close</div>
     <div class="foot rv d3" data-zh="欢迎巨星气场">Movie-star energy encouraged</div>
   </div>
 </section>
@@ -406,11 +397,20 @@ $('.open').addEventListener('click',()=>{if(!userMuted&&!soundOn)setSound(true)}
 // warm room tone swelling in as you arrive, only when sound is on
 function swell(){}
 
-// dress code rows: prev/next buttons + arrow keys
-document.querySelectorAll('.grp').forEach(g=>{const r=g.querySelector('.rail');
-  const step=d=>{const c=r.querySelector('.look');r.scrollBy({left:d*(c?c.getBoundingClientRect().width+14:300),behavior:'smooth'})};
-  g.querySelector('.pv').addEventListener('click',()=>step(-1));g.querySelector('.nx').addEventListener('click',()=>step(1));
-  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});});
+// dress code: rows drift continuously; tap a photo for a still, full-size view
+const marqs=[...document.querySelectorAll('.marq')];
+const setDur=()=>marqs.forEach(m=>{const t=m.querySelector('.track');t.style.setProperty('--dur',Math.max(20,t.scrollWidth/2/38).toFixed(1)+'s')});
+setDur();addEventListener('resize',setDur);addEventListener('load',setDur);
+const lb=$('#lb'),lbImg=lb.querySelector('img');let lbList=[],lbI=0,lbBack=null;
+const lbShow=()=>{const b=lbList[lbI];lbImg.src=b.querySelector('img').src;lbImg.alt=b.getAttribute('aria-label')};
+const lbOpen=(m,i,src)=>{lbList=[...m.querySelectorAll('.look:not([aria-hidden])')];lbI=i;lbBack=src;lbShow();lb.hidden=false;marqs.forEach(x=>x.classList.add('paused'));document.documentElement.style.overflow='hidden';lb.querySelector('.lbx').focus()};
+const lbClose=()=>{lb.hidden=true;marqs.forEach(x=>x.classList.remove('paused'));document.documentElement.style.overflow='';const f=lbBack&&!lbBack.hasAttribute('aria-hidden')?lbBack:null;if(f)f.focus({preventScroll:true})};
+const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
+marqs.forEach(m=>m.addEventListener('click',e=>{const b=e.target.closest('.look');if(b)lbOpen(m,+b.dataset.i,b)}));
+lb.querySelector('.lbx').addEventListener('click',lbClose);lb.querySelector('.lbp').addEventListener('click',()=>lbStep(-1));lb.querySelector('.lbn').addEventListener('click',()=>lbStep(1));
+lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
+let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)lbStep(dx<0?1:-1)},{passive:true});
 // RSVP (prototype: validates, then reveals 多謝)
 const RSVP_URL='https://script.google.com/macros/s/AKfycbzFG0bdBN79G53wd3l1vFlIoG-zi2ub4HsPUzu5Uwh0nLfdRaJRgm_BjijqXu9TvDv7iQ/exec';
 let sending=false;
