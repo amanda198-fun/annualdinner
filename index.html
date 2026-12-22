@@ -252,6 +252,11 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 .slip input[type=text],.slip textarea{width:100%;font:16px var(--tw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;border-radius:0}
 .slip textarea{resize:vertical;min-height:58px;background:repeating-linear-gradient(transparent 0 28px,rgba(42,36,32,.6) 28px 29px)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slip [hidden]{display:none!important}
+.diet{animation:dietin .35s ease}
+@keyframes dietin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#dt{margin-top:14px}
+.slip input::placeholder{color:rgba(26,22,18,.45)}
 .opts label{margin:0;border:1px solid var(--ink);display:grid;place-items:center;min-height:46px;cursor:pointer;letter-spacing:.1em;font-size:13px;transition:.2s}
 .opts input{position:absolute;opacity:0;pointer-events:none}
 .opts input:checked+label{background:var(--ink);color:var(--cream)}
@@ -276,6 +281,14 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
       <div class="opts" role="radiogroup">
         <input type="radio" name="at" id="at-y" value="yes"><label for="at-y" data-zh="出席">YES · 出席</label>
         <input type="radio" name="at" id="at-n" value="no"><label for="at-n" data-zh="恕难出席">NO · 恕难出席</label>
+      </div>
+      <div class="diet" id="diet" hidden>
+        <label data-zh="饮食禁忌 *">DIETARY RESTRICTIONS · 饮食禁忌 *</label>
+        <div class="opts" role="radiogroup">
+          <input type="radio" name="dr" id="dr-n" value="no"><label for="dr-n" data-zh="没有">NO · 没有</label>
+          <input type="radio" name="dr" id="dr-y" value="yes"><label for="dr-y" data-zh="有">YES · 有</label>
+        </div>
+        <input type="text" id="dt" name="dt" hidden placeholder="e.g. vegetarian, no seafood, nut allergy" data-zh-ph="例如：素食、不吃海鲜、坚果过敏" aria-label="Your dietary restrictions">
       </div>
       <button class="go" type="submit" data-zh="确认答复">确认 · CONFIRM RSVP</button>
       <div class="err" id="err" role="alert"></div>
@@ -333,15 +346,16 @@ function buildInvite(l){
 rb.addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
 // every element with data-zh swaps between its English and Simplified Chinese content
 const I18N=[...document.querySelectorAll('[data-zh]')];I18N.forEach(el=>{el.dataset.en=el.innerHTML});
-const TXT={en:{miss:'Please fill in: ',sep:', ',name:'name',company:'company',att:'attending',sending:'SENDING…',fail:"Sorry, your reply didn't go through. Please check your connection and try again.",yes:'CONFIRMED',no:'NOTED',
+const TXT={en:{miss:'Please fill in: ',sep:', ',name:'name',company:'company',att:'attending',diet:'dietary restrictions',dietDetail:'your dietary restrictions',sending:'SENDING…',fail:"Sorry, your reply didn't go through. Please check your connection and try again.",yes:'CONFIRMED',no:'NOTED',
                thxYes:["We'll see you there.",'28 January 2027 · 6:30 PM · Venue to be confirmed'],thxNo:["We'll miss you — thank you for letting us know.",'Synxhub · Annual Dinner 2027'],title:'Synxhub Annual Dinner 2027'},
-           zh:{miss:'请填写：',sep:'、',name:'姓名',company:'公司',att:'是否出席',sending:'发送中…',fail:'抱歉，答复未能送出，请检查网络后再试一次。',yes:'已确认',no:'已收悉',
+           zh:{miss:'请填写：',sep:'、',name:'姓名',company:'公司',att:'是否出席',diet:'饮食禁忌',dietDetail:'具体饮食禁忌',sending:'发送中…',fail:'抱歉，答复未能送出，请检查网络后再试一次。',yes:'已确认',no:'已收悉',
                thxYes:['到时见！','2027年1月28日 · 晚上6:30 · 地点待定'],thxNo:['很遗憾您未能出席，感谢告知。','Synxhub · 2027 周年晚宴'],title:'Synxhub 2027 周年晚宴'}};
 let answer='Yes';
 function setThanks(){const t=$('#thanks'),m=TXT[lang][answer==='No'?'thxNo':'thxYes'];t.querySelector('.it').textContent=m[0];t.querySelector('.tw').textContent=m[1]}
 function setLang(l){
   lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=TXT[l].title;
   I18N.forEach(el=>{el.innerHTML=l==='zh'?el.dataset.zh:el.dataset.en});
+  document.querySelectorAll('[data-zh-ph]').forEach(el=>{el.dataset.enPh??=el.placeholder;el.placeholder=l==='zh'?el.dataset.zhPh:el.dataset.enPh});
   document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
   const st=$('.stamp');if(st.classList.contains('on'))st.textContent=TXT[l][answer==='No'?'no':'yes'];
   $('#err').textContent='';buildInvite(l);greet();setThanks();
@@ -419,15 +433,23 @@ let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passi
 // RSVP (prototype: validates, then reveals 多谢)
 const RSVP_URL='https://script.google.com/macros/s/AKfycbzFG0bdBN79G53wd3l1vFlIoG-zi2ub4HsPUzu5Uwh0nLfdRaJRgm_BjijqXu9TvDv7iQ/exec';
 let sending=false;
+// dietary question appears only for guests who are attending; the text box only if they have restrictions
+{const f=$('#f'),diet=$('#diet'),dt=$('#dt');
+ f.querySelectorAll('input[name=at]').forEach(r=>r.addEventListener('change',()=>{diet.hidden=f.at.value!=='yes'}));
+ f.querySelectorAll('input[name=dr]').forEach(r=>r.addEventListener('change',()=>{dt.hidden=f.dr.value!=='yes';if(!dt.hidden)dt.focus()}));
+ f.addEventListener('input',()=>{$('#err').textContent=''});f.addEventListener('change',()=>{$('#err').textContent=''});}
 $('#f').addEventListener('submit',async e=>{
   e.preventDefault();if(sending)return;const f=e.target,L=TXT[lang],miss=[],err=$('#err'),go=f.querySelector('.go');
   if(!f.nm.value.trim())miss.push(L.name);if(!f.co.value.trim())miss.push(L.company);if(!f.at.value)miss.push(L.att);
+  if(f.at.value==='yes'){if(!f.dr.value)miss.push(L.diet);else if(f.dr.value==='yes'&&!f.dt.value.trim())miss.push(L.dietDetail)}
   if(miss.length){err.textContent=L.miss+miss.join(L.sep);return}
   err.textContent='';sending=true;const label=go.innerHTML;go.textContent=L.sending;go.disabled=true;
   answer=f.at.value==='yes'?'Yes':'No';
   // The Sheet's Apps Script writes the fields name, attending, dietary, contact into columns B–E.
-  // Columns are now headed Name, Company, Attending, so Company travels in "attending" and Yes/No in "dietary".
-  const data={name:f.nm.value.trim(),attending:f.co.value.trim(),dietary:answer,contact:''};
+  // Columns are now headed Name, Company, Attending, Dietary Restrictions, so Company travels in "attending",
+  // Yes/No in "dietary" and the dietary answer in "contact".
+  const diet=answer==='Yes'?(f.dr.value==='yes'?f.dt.value.trim():'None'):'';
+  const data={name:f.nm.value.trim(),attending:f.co.value.trim(),dietary:answer,contact:diet};
   let ok=false;
   try{
     const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
@@ -440,7 +462,7 @@ $('#f').addEventListener('submit',async e=>{
   {const st=f.querySelector('.stamp');st.textContent=TXT[lang][answer==='Yes'?'yes':'no'];st.classList.remove('on');void st.offsetWidth;st.classList.add('on');f.classList.remove('thud');void f.offsetWidth;f.classList.add('thud');await new Promise(r=>setTimeout(r,reduceM?0:1200))}
   const t=$('#thanks');setThanks();t.classList.add('show');
   t.querySelectorAll('.rv').forEach(el=>{el.classList.remove('on');io.observe(el)});
-  requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));f.reset();
+  requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));f.reset();$('#diet').hidden=true;$('#dt').hidden=true;
 });
 }
 </script>
