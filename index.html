@@ -70,7 +70,7 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
 .logo{display:block;width:clamp(160px,min(24vw,32svh),300px);height:auto}
 #hero h1{font-size:clamp(52px,min(15vw,16svh),168px)}
 #hero .it{font-size:clamp(26px,4.5vw,42px);margin-top:-6px}
-#greet:empty{display:none}
+#greet:empty,#hero .it:empty{display:none}
 #greet{min-height:1.4em;font-family:var(--it);font-style:italic;font-size:22px;color:var(--cream)}
 .open{margin-top:22px;font:15px var(--tw);letter-spacing:.3em;color:var(--teal);background:rgba(5,6,10,.45);border:1.5px solid var(--teal);padding:16px 34px;min-height:52px;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(34,211,160,.35),inset 0 0 14px rgba(34,211,160,.15);transition:.3s;animation:pulse 3.2s ease-in-out infinite}
 @media (hover:hover){.open:hover{background:var(--teal);color:var(--bg);box-shadow:0 0 30px rgba(34,211,160,.8)}}
@@ -85,7 +85,7 @@ html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[la
     <div class="plaque rv"><img class="logo" src="logo-synxhub.png" alt="Synxhub — Platform · Growth · Unity" width="1000" height="191"></div>
     <p id="greet" class="rv d1"></p>
     <h1 class="neon rv d2" data-zh="周年晚宴">周年晚宴</h1>
-    <div class="it rv d3" data-zh="2027">Annual Dinner · 2027</div>
+    <div class="it rv d3" data-zh="">Annual Dinner · 2027</div>
     <div class="tw rv d3" data-zh="· 2027年1月28日 ·">· 28 January 2027 ·</div>
     <button class="open rv d4" type="button" data-zh="打开">打开 · OPEN</button>
   </div>
