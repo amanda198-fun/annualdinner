@@ -2,473 +2,617 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Synxhub Annual Dinner 2027</title>
-<meta name="claude:search" content="An immersive scrolling invitation website for the Synxhub Annual Dinner 2027, styled like a 1990s Hong Kong film: rainy neon streets, fluorescent green and red light, film grain and flickering neon Chinese headings. Guests scroll through the invitation, event details and a receipt-style RSVP slip. Also known as an e-invite, event microsite or digital invitation card.">
+<meta name="theme-color" content="#1C0F2E">
+<meta name="claude:search" content="An interactive mobile invitation website for the Synxhub Annual Dinner 2027 in a festive 1990s Hong Kong neon night-market style: a sign that switches on, a red packet that opens to the invite, a live flip-board countdown, a lucky draw scratch card, swipeable dress-code looks and an RSVP that prints a ticket. Also known as an e-invite, event microsite or digital invitation card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Special+Elite&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Oswald:wght@500;600;700&family=Special+Elite&family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#05060A;--red:#FF3B30;--teal:#22D3A0;--amber:#E8A95C;--cream:#E8D9B6;--ink:#2A2420;--zh:"Noto Serif SC","Noto Serif TC","Songti TC",serif;--it:"Cormorant Garamond",Georgia,serif;--tw:"Special Elite","Courier New",monospace;--sans:Inter,system-ui,sans-serif}
+/* Colour balance 60/30/10
+   60% night plum: every background, card and tile
+   30% neon pink: headings, frames, borders, labels
+   10% accents: aqua only on things you tap, yellow only for time (date, countdown, 7 PM), plus the small sign colours
+   Style: 90s Hong Kong print and signage. Square edges, neon outlines, typewriter labels, bold sans headlines. */
+:root{color-scheme:dark;--plum:#1C0F2E;--plum2:#2A1842;--plum3:#140A22;--pink:#FF4FA3;--aqua:#4FF0DC;--yel:#FFD447;--vio:#B98BFF;--org:#FF7A45;--cream:#FFF4E6;--paper:#EFE3C8;--ink:#2A2024;
+--hz:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;--hd:"Oswald","Noto Sans SC","Arial Narrow",sans-serif;--tw:"Special Elite","Courier New",monospace;--it:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity}
-body{margin:0;background:var(--bg);color:var(--cream);font:300 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-section{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;scroll-snap-align:start;isolation:isolate}
-.bg{position:absolute;inset:-4%;background:center/cover no-repeat;z-index:-2;animation:drift 28s ease-in-out infinite alternate;will-change:transform}
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,6,10,.35) 0%,rgba(5,6,10,.78) 80%),linear-gradient(rgba(5,6,10,.25),rgba(5,6,10,.55))}
-#lang{position:fixed;top:14px;right:14px;z-index:60;display:flex;border:1px solid rgba(34,211,160,.55);background:rgba(5,6,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 12px rgba(34,211,160,.25)}
-#lang button{all:unset;cursor:pointer;min-width:46px;min-height:38px;padding:0 10px;display:grid;place-items:center;font:13px var(--tw);letter-spacing:.12em;color:rgba(232,217,182,.78);transition:background .25s,color .25s}
-#lang button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
-#lang button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-html[lang=zh-Hans] .it,html[lang=zh-Hans] .sub,html[lang=zh-Hans] p.body,html[lang=zh-Hans] #greet{font-style:normal;letter-spacing:.06em}
-@keyframes drift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.08) translate3d(-1.5%,-1%,0)}}
-.neon{font-family:var(--zh);font-weight:900;color:var(--red);line-height:1.05;margin:0;letter-spacing:.06em;text-shadow:0 0 6px rgba(255,59,48,.9),0 0 22px rgba(255,59,48,.65),0 0 60px rgba(255,59,48,.45),0 0 110px rgba(255,59,48,.25);animation:flick 7s infinite}
-@keyframes flick{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.35}}
-.tw{font-family:var(--tw);color:var(--amber);letter-spacing:.28em;font-size:13px;text-transform:uppercase}
-.it{font-family:var(--it);font-style:italic;color:var(--teal);text-shadow:0 0 14px rgba(34,211,160,.35)}
-.rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1.4s ease}
-.rv.on{opacity:1;transform:none;filter:none}
-.d1{transition-delay:.15s}.d2{transition-delay:.35s}.d3{transition-delay:.55s}.d4{transition-delay:.75s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
-.fn{grid-column:2;position:relative;z-index:1;margin:16px 0 0;padding:0 var(--px);font-size:13.5px;line-height:1.6;color:rgba(232,217,182,.78);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.85)}
-.fn i{font-style:normal;color:var(--amber);margin-right:3px}.fn b{font-weight:500;color:var(--cream)}
-@media(max-width:640px){.fn{font-size:12.5px;margin-top:14px}}
-</style>
-</head>
-<body>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plum);color:var(--cream);font:300 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+section{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:84px 18px 96px}
+.bg{position:absolute;inset:-4%;background:var(--img) center/cover no-repeat;z-index:-2;animation:drift 30s ease-in-out infinite alternate}
+.veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,15,46,.82),rgba(28,15,46,.94))}
+@keyframes drift{to{transform:scale(1.07) translate3d(-1.2%,-1%,0)}}
+.wrap{width:100%;max-width:620px;display:grid;justify-items:center;text-align:center}
+/* crisp neon: white-hot core, coloured halo, never flickers once lit */
+.neon{color:#fff;text-shadow:0 0 1px #fff,0 0 6px var(--c,var(--pink)),0 0 16px var(--c,var(--pink)),0 0 34px var(--c,var(--pink))}
+.tube{border:2px solid #fff;box-shadow:0 0 4px #fff,0 0 10px var(--c,var(--pink)),0 0 22px var(--c,var(--pink)),inset 0 0 10px var(--c,var(--pink))}
+/* headlines: bold sans in both languages */
+.h{margin:0;font:900 clamp(48px,13vw,92px)/1.05 var(--hz);letter-spacing:.1em;padding-left:.1em}
+.sub2{margin:12px 0 0;font:600 clamp(15px,4.2vw,20px)/1.3 var(--hd);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.tw{font:14px/1.5 var(--tw);letter-spacing:.24em;text-transform:uppercase}
+/* buttons: square neon outlines, typewriter labels */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 30px;background:rgba(28,15,46,.55);border:1.5px solid var(--aqua);color:var(--aqua);font:15px var(--tw);letter-spacing:.26em;text-transform:uppercase;text-shadow:0 0 8px rgba(79,240,220,.6);box-shadow:0 0 14px rgba(79,240,220,.35),inset 0 0 14px rgba(79,240,220,.15);transition:background .25s,color .25s,box-shadow .25s,transform .15s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97);background:var(--aqua);color:var(--plum);text-shadow:none}
+@media (hover:hover){.btn:hover{background:var(--aqua);color:var(--plum);text-shadow:none;box-shadow:0 0 28px rgba(79,240,220,.8)}}
+.ghost{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1px solid var(--aqua);color:var(--aqua);background:rgba(28,15,46,.6);font:12.5px var(--tw);letter-spacing:.16em;text-transform:uppercase;text-align:center;transition:background .2s,color .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+.ghost:active{transform:scale(.97);background:var(--aqua);color:var(--plum)}
+@media (hover:hover){.ghost:hover{background:var(--aqua);color:var(--plum)}}
+:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+html[lang=zh-Hans] .it,html[lang=zh-Hans] .lead,html[lang=zh-Hans] .body,html[lang=zh-Hans] .cdl,html[lang=zh-Hans] .thx{font-family:var(--hz);font-style:normal;letter-spacing:.04em}
+html[lang=zh-Hans] .tw,html[lang=zh-Hans] .btn,html[lang=zh-Hans] .ghost{letter-spacing:.14em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
-<style>
-#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
-#grain{position:fixed;inset:-50%;pointer-events:none;z-index:51;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(4) infinite}
-@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-3%)}75%{transform:translate(-3%,-6%)}100%{transform:translate(4%,5%)}}
-.vig{position:fixed;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.75)}
-#np{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:14px;z-index:60;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 24px);font:12px var(--tw);letter-spacing:.12em;color:var(--teal);background:rgba(5,6,10,.7);border:1px solid rgba(34,211,160,.45);backdrop-filter:blur(6px);box-shadow:0 0 14px rgba(34,211,160,.15)}
-#np button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:15px}
-#np .t{padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cream)}
-#np .t b{font-weight:400;color:var(--teal)}
-#np.on{border-color:var(--teal);box-shadow:0 0 18px rgba(34,211,160,.45)}
-#np.on .eq i{animation:eq .9s ease-in-out infinite alternate}
-.eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;margin-right:6px;vertical-align:-1px}
-.eq i{width:2px;height:4px;background:var(--teal)}.eq i:nth-child(2){animation-delay:.3s!important}.eq i:nth-child(3){animation-delay:.6s!important}
-@keyframes eq{to{height:12px}}
-#np button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-</style>
-<canvas id="fx" aria-hidden="true"></canvas>
-<div id="grain" aria-hidden="true"></div>
-<div class="vig" aria-hidden="true"></div>
-<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Dress code look"><img alt=""><button type="button" class="lbp" aria-label="Previous look">‹</button><button type="button" class="lbn" aria-label="Next look">›</button><button type="button" class="lbx" aria-label="Close">✕</button></div>
-<div id="lang" role="group" aria-label="Language · 语言"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
-<div id="np" role="group" aria-label="Music">
-  <button id="pp" type="button" aria-pressed="false" aria-label="Play music">▶</button>
-  <span class="t"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="tt">Slow Jam</b> · <span id="ta">Kevin MacLeod</span></span>
-</div>
-<audio id="bgm" loop preload="none"></audio>
+/* fixed chrome */
+#grain{position:fixed;inset:-50%;pointer-events:none;z-index:51;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .8s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-5%,4%)}50%{transform:translate(4%,-3%)}75%{transform:translate(-3%,-5%)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+#lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:60;display:flex;border:1px solid rgba(79,240,220,.7);background:rgba(28,15,46,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 12px rgba(79,240,220,.25)}
+#lang button{all:unset;cursor:pointer;min-width:46px;min-height:38px;padding:0 10px;display:grid;place-items:center;font:13px var(--tw);letter-spacing:.12em;color:rgba(255,244,230,.8)}
+#lang button[aria-pressed=true]{background:var(--aqua);color:var(--plum)}
+#np{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;max-width:calc(100vw - 24px);padding-right:12px;font:12px var(--tw);letter-spacing:.1em;color:var(--cream);background:rgba(28,15,46,.8);border:1px solid rgba(79,240,220,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#np button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:14px;color:var(--aqua)}
+#np .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#np .t b{font-weight:400;color:var(--aqua)}
+#np.on{border-color:var(--aqua);box-shadow:0 0 16px rgba(79,240,220,.4)}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px;margin-right:6px;vertical-align:-1px}.eq i{width:2px;height:3px;background:var(--aqua)}
+#np.on .eq i{animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.3s!important}.eq i:nth-child(3){animation-delay:.6s!important}
+@keyframes eq{to{height:11px}}
 
-<!-- HERO -->
-<style>
-
-.stack{display:grid;justify-items:center;text-align:center;gap:14px;padding:80px 20px}
-.plaque{background:rgba(8,6,14,.6);padding:20px 30px;border:2px solid #FF8A1F;border-radius:12px;box-shadow:0 0 4px #FFB15C,0 0 16px rgba(255,138,31,.85),0 0 44px rgba(255,138,31,.4),inset 0 0 10px rgba(255,138,31,.55);margin-bottom:10px}
-.plaque .logo{filter:drop-shadow(0 0 5px rgba(255,255,255,.55)) drop-shadow(0 0 12px rgba(255,255,255,.35)) drop-shadow(0 0 26px rgba(255,170,90,.45))}
-.logo{display:block;width:clamp(160px,min(24vw,32svh),300px);height:auto}
-#hero h1{font-size:clamp(52px,min(15vw,16svh),168px)}
-#hero .it{font-size:clamp(26px,4.5vw,42px);margin-top:-6px}
-#greet:empty,#hero .it:empty{display:none}
-#greet{min-height:1.4em;font-family:var(--it);font-style:italic;font-size:22px;color:var(--cream)}
-.open{margin-top:22px;font:15px var(--tw);letter-spacing:.3em;color:var(--teal);background:rgba(5,6,10,.45);border:1.5px solid var(--teal);padding:16px 34px;min-height:52px;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(34,211,160,.35),inset 0 0 14px rgba(34,211,160,.15);transition:.3s;animation:pulse 3.2s ease-in-out infinite}
-@media (hover:hover){.open:hover{background:var(--teal);color:var(--bg);box-shadow:0 0 30px rgba(34,211,160,.8)}}
-@keyframes pulse{50%{box-shadow:0 0 26px rgba(34,211,160,.6),inset 0 0 18px rgba(34,211,160,.25)}}
-.cue{position:absolute;bottom:22px;left:50%;translate:-50% 0;font:11px var(--tw);letter-spacing:.3em;color:rgba(232,217,182,.55);animation:bob 2.4s ease-in-out infinite}
+/* HERO: the sign switches on, then OPEN brings in the red packet */
+#hero .bg{--img:url(bg-street.jpg)}
+#hero .veil{background:radial-gradient(ellipse 90% 36% at 50% 50%,rgba(28,15,46,.82),transparent 75%),linear-gradient(180deg,rgba(28,15,46,.45),rgba(28,15,46,.3) 30%,rgba(28,15,46,.72) 62%,rgba(28,15,46,.97))}
+#hero{padding:clamp(72px,11svh,96px) 18px clamp(60px,9svh,90px)}
+#hero>.stage{grid-area:1/1;width:100%;display:grid;justify-items:center;text-align:center}
+.s-hero{gap:clamp(6px,1.6svh,14px);transition:opacity .7s ease,transform .8s ease,filter .7s ease}
+#hero.entered .s-hero{opacity:0;transform:scale(1.05);filter:blur(6px);pointer-events:none}
+.plq{--c:var(--pink);padding:clamp(10px,1.8svh,16px) clamp(16px,3svh,24px);border-radius:10px;background:rgba(28,15,46,.85);transition:box-shadow .3s,border-color .3s}
+.logo{display:block;width:clamp(150px,min(40vw,26svh),230px);height:auto;filter:drop-shadow(0 0 5px rgba(255,255,255,.6)) drop-shadow(0 0 12px rgba(255,255,255,.35))}
+.plq.off{border-color:rgba(255,255,255,.25);box-shadow:none}.plq.off .logo{filter:brightness(.45)}
+#greet{margin:6px 0 0;font:600 18px var(--hd);letter-spacing:.12em;color:var(--cream)}#greet:empty{display:none}
+#hero h1{margin:clamp(10px,2svh,20px) 0 0;font:900 clamp(56px,min(16vw,12svh),112px)/1.08 var(--hz);letter-spacing:.08em;padding-left:.08em;white-space:nowrap}
+.ch{display:inline-block;--c:var(--pink);color:rgba(255,220,235,.07);-webkit-text-stroke:1.2px rgba(255,140,190,.4);transition:color .2s}
+.ch.lit{color:#fff;-webkit-text-stroke:0;text-shadow:0 0 1px #fff,0 0 6px var(--c),0 0 16px var(--c),0 0 34px var(--c);animation:ignite .55s linear}
+@keyframes ignite{0%{opacity:.3}12%{opacity:1}22%{opacity:.25}34%{opacity:1}44%{opacity:.6}56%,100%{opacity:1}}
+#hero .it{margin:4px 0 0;font:600 clamp(20px,5.4vw,28px)/1.2 var(--hd);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--cream)}#hero .it:empty{display:none}
+#hero .date{margin:2px 0 0;font:14px var(--tw);letter-spacing:.26em;color:var(--yel);text-shadow:0 0 10px rgba(255,212,71,.5)}
+#hero .open{margin-top:clamp(12px,2.6svh,26px)}
+.open{animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 26px rgba(79,240,220,.65),inset 0 0 18px rgba(79,240,220,.25)}}
+.cue{position:absolute;bottom:clamp(64px,10svh,84px);left:50%;translate:-50% 0;font:11px var(--tw);letter-spacing:.3em;color:rgba(255,244,230,.6);opacity:0;transition:opacity .8s;pointer-events:none}
+#hero.opened .cue{opacity:1;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
-</style>
-<section id="hero">
-  <div class="cam st"><div class="bg"></div><div class="bg sb"></div></div>
-  <div class="cam hl"><div class="bg"></div><div class="bg sb"></div></div>
-  <div class="stack s-hero">
-    <div class="plaque rv"><img class="logo" src="logo-synxhub.png" alt="Synxhub — Platform · Growth · Unity" width="1000" height="191"></div>
-    <p id="greet" class="rv d1"></p>
-    <h1 class="neon rv d2" data-zh="周年晚宴">周年晚宴</h1>
-    <div class="it rv d3" data-zh="">Annual Dinner · 2027</div>
-    <div class="tw rv d3" data-zh="· 2027年1月28日 ·">· 28 January 2027 ·</div>
-    <button class="open rv d4" type="button" data-zh="打开">打开 · OPEN</button>
-  </div>
-  <div class="stack s-inv" id="invite" aria-hidden="true">
-    <div class="tw"><span class="k" data-zh="· 专属之夜 ·">· A private evening ·</span></div>
-    <h2 class="neon" aria-label="入席"><span class="ch">入</span><span class="ch">席</span></h2>
-    <div class="it caps" id="caps" aria-label="You are invited">You are invited</div>
-    <p class="body" id="body">You're invited to Synxhub's Annual Dinner — one night of good food and better company.</p>
-    <a class="open rsvpbtn" id="rsvpbtn" href="#rsvp" data-zh="立即答复">答复 · RSVP</a>
-  </div>
-  <div class="cue" aria-hidden="true" data-zh="向下滑动 ↓">SCROLL ↓</div>
-</section>
 
-<!-- INVITATION (lives inside the hero) -->
-<style>
-#hero .cam{position:absolute;inset:0;z-index:-2;overflow:hidden}
-#hero .cam .bg{z-index:0}
-#hero .st .bg{background-image:url(hero.jpg)}#hero .st .sb{background-image:url(hero-b1.jpg);opacity:0}
-#hero .hl .bg{background-image:url(banquet.jpg)}#hero .hl .sb{background-image:url(banquet-b1.jpg)}
-#hero .hl{opacity:0;transform:scale(1.12)}
-#hero .sb{transition:opacity 1.2s ease}
-#hero.entered .st{transform:scale(1.2);opacity:0;transition:transform 2.8s cubic-bezier(.45,0,.2,1),opacity 1.6s .55s ease}
-#hero.entered .st .sb{opacity:1;transition:opacity 1s .15s ease}
-#hero.entered .hl{opacity:1;transform:none;transition:opacity 1.6s .55s ease,transform 3.2s .3s cubic-bezier(.2,.6,.2,1)}
-#hero.entered .hl .sb{opacity:0;transition:opacity 1.4s 1.5s ease}
-#hero .stack{padding:clamp(56px,9svh,80px) 20px clamp(28px,6svh,80px);gap:clamp(6px,1.5svh,14px)}
-#hero .open{margin-top:clamp(8px,2.2svh,22px)}
-#hero .plaque{padding:clamp(12px,2svh,20px) clamp(18px,3svh,30px);margin-bottom:clamp(2px,1svh,10px)}
-@media (max-height:460px){#hero .stack{gap:4px}#greet{font-size:16px;min-height:0}#hero .it{font-size:18px}#hero .open{min-height:44px;padding:10px 26px}#invite p.body{font-size:17px;margin-top:4px}#invite .rsvpbtn{margin-top:10px}}
-#hero .s-hero{transition:transform .9s ease-in,filter .9s ease-in,opacity .8s ease-in}
-#hero.entered .s-hero{transform:scale(1.06);filter:blur(6px);opacity:0;pointer-events:none}
-#hero .s-inv{position:absolute;inset:0;align-content:center;pointer-events:none}
-#hero.entered .s-inv{pointer-events:auto}
-#hero .cue{opacity:0;transition:opacity 1s 4.5s}
-#hero.entered .cue{opacity:1}
-#hero .sb::after{display:none}
-.open{font-family:var(--tw)}
-</style>
+/* the red packet */
+.s-inv{opacity:0;pointer-events:none;transition:opacity .6s ease .25s}
+#hero.entered .s-inv{opacity:1;pointer-events:auto}
+.env{position:relative;width:min(290px,76vw);aspect-ratio:29/22;margin-top:clamp(112px,19svh,150px);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(-30px);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1) .3s,opacity .4s ease .3s}
+#hero.entered .env{transform:none;opacity:1}
+.env:not(.open){animation:wiggle 3.2s ease-in-out 1.6s infinite}
+@keyframes wiggle{0%,86%,100%{rotate:0deg}89%{rotate:-3deg}92%{rotate:3deg}95%{rotate:-2deg}}
+.env .back,.env .front,.env .flap{position:absolute;left:0;right:0}
+.env .back{inset:0;border-radius:4px;background:linear-gradient(180deg,#D3303A,#A31B24)}
+.env .card{position:absolute;left:6%;right:6%;top:6%;height:92%;border-radius:2px;background:var(--plum);border:2px solid #fff;--c:var(--pink);box-shadow:0 0 6px #fff,0 0 16px var(--pink),0 -6px 30px rgba(0,0,0,.4);padding:clamp(14px,4vw,22px) 10px 0;display:grid;justify-items:center;align-content:start;transition:transform 1s cubic-bezier(.2,.8,.2,1) .45s;z-index:2}
+.env .card small{font:11px var(--tw);letter-spacing:.3em;color:var(--cream);opacity:.85}
+.env .card .zh{display:block;margin-top:8px;font:900 clamp(46px,13.5vw,62px)/1 var(--hz);letter-spacing:.1em;padding-left:.1em}
+.env .card .ey{margin-top:10px;font:600 15px var(--hd);letter-spacing:.26em;padding-left:.26em;color:var(--cream);text-transform:uppercase}
+.env .front{bottom:0;top:0;border-radius:4px;background:linear-gradient(180deg,#E03A44,#AE1F28);clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%);z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.env .flap{top:0;height:54%;background:linear-gradient(180deg,#C42830,#9E1A22);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .55s ease,z-index 0s .3s;border-radius:4px 4px 0 0}
+.env .seal{position:absolute;left:50%;top:44%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE7A8,#D9A44C 60%,#A8772A);display:grid;place-items:center;font:900 20px var(--hz);color:#7A1218;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:5;transition:transform .4s ease,opacity .4s ease}
+.env.open .seal{transform:scale(1.5);opacity:0}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .card{transform:translateY(-62%)}
+.hint{margin-top:22px;font:12px var(--tw);letter-spacing:.28em;color:var(--aqua);transition:opacity .3s}
+.env.open+.hint{opacity:0}
+.body{max-width:32ch;margin:4px 0 0;font:italic 500 clamp(19px,4.8vw,23px)/1.45 var(--it);color:var(--cream);opacity:0;transform:translateY(14px);transition:opacity .7s ease 1.2s,transform .7s ease 1.2s}
+.rsvpbtn{margin-top:22px;opacity:0;transform:translateY(14px);transition:opacity .7s ease 1.45s,transform .7s ease 1.45s,background .25s,color .25s,box-shadow .25s;pointer-events:none}
+#hero.opened .body,#hero.opened .rsvpbtn{opacity:1;transform:none;pointer-events:auto}
 
-<style>
-#invite h2{font-size:clamp(64px,min(18vw,20svh),190px);animation:none}
-#invite .it.caps{letter-spacing:.3em;font-size:clamp(18px,2.6vw,26px);text-transform:uppercase}
-#invite p.body{max-width:34ch;font-family:var(--it);font-style:italic;font-size:clamp(21px,2.6vw,28px);line-height:1.45;color:var(--cream);margin:12px 0 0}
-#invite .k,#invite .ch,#invite .lt,#invite .wd{display:inline-block;opacity:0}
-#invite .lt.sp{width:.35em}
-#invite.play .k{animation:kin 1.4s .25s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes kin{from{opacity:0;letter-spacing:1em}to{opacity:1;letter-spacing:.28em}}
-#invite.play .ch{animation:ignite 1.8s linear forwards,flick 7s 3.5s infinite}
-#invite.play .ch:nth-child(2){animation-delay:.35s,4.6s}
-@keyframes ignite{0%{opacity:0;text-shadow:none}6%{opacity:.5}9%{opacity:0}20%{opacity:.75}23%{opacity:.08}36%{opacity:.9;text-shadow:0 0 4px rgba(255,59,48,.6)}39%{opacity:.3}52%,100%{opacity:1;text-shadow:0 0 6px rgba(255,59,48,.9),0 0 22px rgba(255,59,48,.65),0 0 60px rgba(255,59,48,.45),0 0 110px rgba(255,59,48,.25)}}
-#invite.play .lt{animation:tin .08s forwards}
-@keyframes tin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none;text-shadow:0 0 14px rgba(34,211,160,.6)}}
-#invite.play .wd{animation:win .5s cubic-bezier(.2,.7,.2,1) forwards}
-#invite .rsvpbtn{display:inline-block;opacity:0;margin-top:30px}
-#invite.play .rsvpbtn{animation:win .55s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes win{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-</style>
-
-
-<!-- DETAILS -->
-<style>
-#details .bg{background-image:url(bg-cct.jpg)}
-#details .bg::after{background:radial-gradient(ellipse at center,rgba(5,6,10,.18) 0%,rgba(5,6,10,.62) 85%)}
-.det{--sw:62px;--gap:28px;--px:36px;position:relative;display:grid;grid-template-columns:var(--sw) minmax(0,620px);column-gap:var(--gap);row-gap:0;padding:80px 20px;width:100%;justify-content:center;align-items:center}
+/* DETAILS: neon signs in their own column, rows form one square-edged card */
+#details .bg{--img:url(bg-street.jpg);filter:blur(3px)}
+.cd{display:flex;justify-content:center;gap:clamp(6px,2vw,10px);margin:22px 0 6px}
+.cd .g{text-align:center}.cd .t{display:flex;gap:3px}
+.cd b{--h:clamp(46px,12vw,54px);position:relative;display:block;width:clamp(31px,8.6vw,39px);height:var(--h);border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.45);perspective:260px}
+.cd .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cd .up{top:0;border-radius:3px 3px 0 0;background:#33204b}
+.cd .lo{bottom:0;border-radius:0 0 3px 3px;background:var(--plum2)}
+.cd .h i{display:block;height:var(--h);font:600 clamp(27px,7.6vw,33px)/var(--h) var(--hd);font-style:normal;text-align:center;color:var(--yel);text-shadow:0 0 10px rgba(255,212,71,.55)}
+.cd .lo i{transform:translateY(-50%)}
+.cd b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.7);z-index:4}
+.cd .ft{z-index:3;transform-origin:50% 100%;animation:ftop calc(var(--fd,600ms) * .5) cubic-bezier(.55,0,.85,.4) forwards}
+.cd .fb{z-index:3;transform-origin:50% 0;transform:rotateX(90deg);animation:fbot calc(var(--fd,600ms) * .5) cubic-bezier(.15,.6,.45,1) calc(var(--fd,600ms) * .5) forwards}
+@keyframes ftop{from{transform:rotateX(0);filter:brightness(1)}to{transform:rotateX(-90deg);filter:brightness(.55)}}
+@keyframes fbot{from{transform:rotateX(90deg);filter:brightness(.55)}to{transform:rotateX(0);filter:brightness(1)}}
+.cd small{display:block;margin-top:7px;font:11px var(--tw);letter-spacing:.2em;color:var(--pink)}
+.cdl{margin:4px 0 0;font:italic 500 18px var(--it);color:rgba(255,244,230,.8)}
+.det{--sw:46px;--gap:12px;--px:18px;width:100%;margin-top:22px;display:grid;grid-template-columns:var(--sw) minmax(0,1fr);column-gap:var(--gap);align-items:center;text-align:left}
 .item{display:contents}
-.sw{grid-column:1;align-self:center;padding:10px 0;position:relative;z-index:1}
-.sign{width:var(--sw);padding:12px 0;border:2px solid currentColor;border-radius:6px;display:grid;justify-items:center;font:900 26px/1.15 var(--zh);background:rgba(5,6,10,.55);box-shadow:0 0 12px currentColor,inset 0 0 10px currentColor;text-shadow:0 0 8px currentColor;animation:flick 5s infinite}
-.item:nth-child(2) .sign{animation-delay:1.3s;animation-duration:6.5s}.item:nth-child(3) .sign{animation-delay:2.1s;animation-duration:8s}.item:nth-child(4) .sign{animation-delay:.6s;animation-duration:5.6s}.item:nth-child(5) .sign{animation-delay:3.1s;animation-duration:7.2s}
-.row{grid-column:2;position:relative;z-index:1;padding:26px var(--px);align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:rgba(5,6,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(232,169,92,.22);border-width:0 1px}
-.row::after{content:"";position:absolute;left:var(--px);right:var(--px);bottom:0;height:1px;background:rgba(232,169,92,.22)}
-.item:first-child .row{border-top-width:1px;padding-top:34px}
-.item:nth-last-child(1 of .item) .row{border-bottom-width:1px;padding-bottom:34px}.item:nth-last-child(1 of .item) .row::after{display:none}
-.row .tw{font-size:12px}
-.row b{display:block;font:400 clamp(20px,2.4vw,25px)/1.3 var(--sans);color:var(--cream);margin:6px 0 4px}
-.row span{font-size:15px;color:rgba(232,217,182,.7)}
-.row .seelk{align-self:flex-start;margin-top:10px;font:12px var(--tw);letter-spacing:.2em;color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(34,211,160,.5)}
-@media(max-width:640px){.det{--sw:46px;--gap:14px;--px:18px;padding:64px 14px}.sign{font-size:19px;padding:9px 0;border-radius:5px}.row{padding:20px var(--px)}.item:first-child .row{padding-top:26px}.item:nth-last-child(1 of .item) .row{padding-bottom:26px}.row b{font-size:19px}.row span{font-size:13.5px}.row .seelk{font-size:11px;letter-spacing:.16em}}
-</style>
-<section id="details">
-  <div class="bg"></div>
-  <div class="det">
-    <!-- Each .item is one row. Move a whole .item block to change the order; its neon sign moves with it. -->
-    <div class="item"><div class="sw rv"><div class="sign" style="color:#FF2E6E" data-zh="日<br>期">日<br>期</div></div>
-      <div class="row rv d1"><div class="tw" data-zh="日期">Date · 日期</div><b data-zh="2027年1月28日（星期四）">Thursday, 28 January 2027</b></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--teal)" data-zh="时<br>间">时<br>间</div></div>
-      <div class="row rv d1"><div class="tw" data-zh="时间">Time · 时间</div><b data-zh="晚上 6:30 – 10:00">6:30 PM – 10:00 PM</b><span data-zh="签到 · 晚宴 · 幸运抽奖">Registration · Dinner · Lucky Draw</span></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--amber)" data-zh="地<br>点">地<br>点</div></div>
-      <div class="row rv d1"><div class="tw" data-zh="地点">Venue · 地点</div><b data-zh="待定">To be confirmed</b><span data-zh="详情稍后公布">Details to follow</span></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:#B794FF" data-zh="主<br>题">主<br>题</div></div>
-      <div class="row rv d1"><div class="tw" data-zh="主题">Theme · 主题</div><b data-zh="复古港风 · 八九十年代">Retro Hong Kong · 80s–90s</b><span data-zh="霓虹灯光，经典怀旧氛围">Neon lights, classic old school vibes</span></div></div>
-    <div class="item"><div class="sw rv"><div class="sign" style="color:var(--red)" data-zh="衣<br>着">衣<br>着</div></div>
-      <div class="row rv d1"><div class="tw" data-zh="衣着">Dress code · 衣着</div><b data-zh="王家卫电影宇宙">Wong Kar-wai Cinematic Universe</b><span data-zh="旗袍 · 波点连衣裙 · 宽肩西装 · 花衬衫 · 牛仔 · 皮夹克 · 巨星气场">Qipao · polka‑dot dresses · power blazers · printed shirts · denim · leather jackets · movie‑star</span><a href="#look" class="seelk" data-zh="查看造型 ↓">SEE THE LOOKS ↓</a></div></div>
-    <!-- Footnote under the card; stays last whatever order the rows are in -->
-    <p class="fn rv d1" data-zh="<i>*</i>晚宴将于<b>晚上7:00准时</b>开始，请准时入座以保留幸运抽奖资格。"><i>*</i>Dinner starts at <b>7:00 PM sharp</b>. Be seated by then to keep your lucky draw entry.</p>
-  </div>
-</section>
+.sw{grid-column:1;align-self:center;padding:8px 0}
+.sg{width:var(--sw);padding:8px 0;border-radius:5px;display:grid;justify-items:center;font:900 19px/1.15 var(--hz);background:rgba(20,10,34,.7);color:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.18);transition:color .2s,border-color .2s,box-shadow .2s,text-shadow .2s}
+.sg.lit{color:#fff;border-color:#fff;text-shadow:0 0 6px var(--c);box-shadow:0 0 4px #fff,0 0 10px var(--c),0 0 20px var(--c),inset 0 0 8px var(--c);animation:ignite .5s linear}
+.row{grid-column:2;align-self:stretch;position:relative;display:flex;flex-direction:column;justify-content:center;padding:18px var(--px);background:rgba(28,15,46,.9);border:1px solid rgba(255,79,163,.45);border-width:0 1px}
+.row::after{content:"";position:absolute;left:var(--px);right:var(--px);bottom:0;height:1px;background:rgba(255,79,163,.28)}
+.item:first-child .row{border-top-width:1px;padding-top:24px}
+.item:last-child .row{border-bottom-width:1px;padding-bottom:24px}.item:last-child .row::after{display:none}
+.row .l{font:12px var(--tw);letter-spacing:.24em;color:var(--pink);text-transform:uppercase}
+.row .v{display:block;font:500 18px/1.3 var(--sans);color:var(--cream);margin:4px 0 2px}
+.row .s{display:block;font:300 13.5px/1.45 var(--sans);color:rgba(255,244,230,.72)}
+@media(min-width:641px){.det{--sw:60px;--gap:24px;--px:30px}.sg{font-size:25px;padding:11px 0;border-radius:6px}.row{padding:24px var(--px)}.row .v{font-size:21px}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px;width:100%}
+.acts>*{flex:1 1 150px;padding:0 12px;white-space:nowrap}
+.acts[hidden]{display:none}
+.fn{margin:16px 2px 0;font:300 13px/1.55 var(--sans);color:rgba(255,244,230,.82);text-align:left;width:100%}.fn i{color:var(--yel);font-style:normal;margin-right:2px}.fn b{font-weight:600;color:var(--yel)}
 
-<!-- DRESS CODE LOOKBOOK -->
-<style>
-#look .bg{background-image:url(bg-tailor.jpg);background-position:40% center}
-#look .bg::after{background:linear-gradient(rgba(5,6,10,.5),rgba(5,6,10,.8))}
-#look{place-items:center;padding:72px 0 96px}
-.lk{width:100%;max-width:1240px;display:grid;gap:22px;justify-items:center;text-align:center}
-#look h2{font-size:clamp(64px,10vw,120px)}
-#look .it{font-size:clamp(20px,2.4vw,28px);margin-top:-4px}
-.lk .sub{font-family:var(--it);font-style:italic;font-size:19px;color:rgba(232,217,182,.8);margin:0;max-width:40ch;padding:0 20px}
-.grp{width:100%;margin-top:12px}
-.gh{text-align:center;margin-bottom:4px}
-.gh span{font:14px var(--tw);letter-spacing:.3em;color:var(--teal);text-transform:uppercase;text-shadow:0 0 10px rgba(34,211,160,.45)}
-.marq{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.track{display:flex;gap:14px;width:max-content;padding:10px 0;animation:marq var(--dur,42s) linear infinite}
+/* LUCKY DRAW: a printed scratch ticket */
+#draw{min-height:auto;padding:96px 18px}
+#draw .bg{--img:url(bg-banquet.jpg)}
+.sc{position:relative;width:min(330px,88vw);height:214px;margin-top:24px;background:var(--plum);border:1px solid rgba(255,79,163,.7);outline:1px dashed rgba(255,79,163,.6);outline-offset:5px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.sc .under{position:absolute;inset:0;display:grid;place-items:center;padding:18px}
+.sc .under p{margin:0;font:500 16px/1.6 var(--sans)}.sc .under b{color:var(--yel);font-weight:700}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s ease}
+.sc.done canvas{opacity:0;pointer-events:none}
+.hint2{margin-top:18px;font:12.5px/1.6 var(--tw);letter-spacing:.14em;color:rgba(255,244,230,.75)}
+
+/* LOOKS: two rows drift on their own, tap a photo for a still view */
+#look .bg{--img:url(bg-cct2.jpg)}
+#look{padding-left:0;padding-right:0}
+#look .wrap{padding:0 18px}
+.lead{max-width:36ch;margin:14px 0 0;font:italic 500 19px/1.45 var(--it);color:rgba(255,244,230,.88)}
+.grp{width:100vw;max-width:none;justify-self:start;margin:22px calc(50% - 50vw) 0}
+.gh{font:13px var(--tw);letter-spacing:.3em;color:var(--pink);text-transform:uppercase;text-shadow:0 0 10px rgba(255,79,163,.45)}
+.marq{width:100vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:14px;width:max-content;padding:16px 0;animation:marq var(--dur,42s) linear infinite}
 .marq[data-dir=r] .track{animation-direction:reverse}
 .marq.paused .track{animation-play-state:paused}
 @media (hover:hover){.marq:hover .track{animation-play-state:paused}}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
-.look{all:unset;box-sizing:border-box;flex:0 0 auto;width:clamp(140px,17vw,230px);cursor:zoom-in;border:1px solid rgba(232,169,92,.25);background:rgba(5,6,10,.55);transition:transform .35s ease,border-color .35s}
-@media (hover:hover){.look:hover{transform:translateY(-4px);border-color:rgba(232,169,92,.75)}}
-.look:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.look img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.03)}
-.lk .foot{font-family:var(--tw);font-size:12px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase;margin-top:8px}
-.lk .hint{font:12px var(--tw);letter-spacing:.2em;color:rgba(232,217,182,.55);margin-top:-4px}
+@keyframes marq{to{transform:translateX(calc(-50% - 7px))}}
+.look{all:unset;box-sizing:border-box;flex:0 0 auto;width:clamp(138px,36vw,210px);aspect-ratio:3/4;overflow:hidden;border:2px solid rgba(255,255,255,.9);background:var(--plum2);box-shadow:0 0 10px rgba(255,79,163,.5),0 10px 22px rgba(0,0,0,.45);cursor:zoom-in;transition:transform .3s ease,box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.look:hover{transform:translateY(-5px);box-shadow:0 0 0 1px var(--pink),0 0 22px rgba(255,79,163,.75),0 14px 28px rgba(0,0,0,.5)}}
+.look:active{transform:scale(.97)}
+.look img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.track [aria-hidden=true]{display:none}}
-#lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:60px 64px;background:rgba(5,6,10,.93);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lbin .25s ease}
+.sq{all:unset;cursor:pointer;width:48px;height:48px;border:1px solid rgba(79,240,220,.7);color:var(--aqua);display:grid;place-items:center;font-size:22px;background:rgba(28,15,46,.75);box-shadow:0 0 12px rgba(79,240,220,.3)}
+.sq:active{background:var(--aqua);color:var(--plum)}
+@media (hover:hover){.sq:hover{background:rgba(79,240,220,.18)}}
+#lb{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:64px 16px 96px;background:rgba(20,10,34,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lbin .25s ease}
 #lb[hidden]{display:none}
-@keyframes lbin{from{opacity:0}to{opacity:1}}
-#lb img{display:block;max-width:min(100%,600px);max-height:84svh;width:auto;height:auto;object-fit:contain;border:1px solid rgba(232,169,92,.45);box-shadow:0 0 50px rgba(0,0,0,.85)}
-#lb button{all:unset;cursor:pointer;position:absolute;min-width:48px;min-height:48px;display:grid;place-items:center;border:1px solid rgba(34,211,160,.6);color:var(--teal);background:rgba(5,6,10,.6);font-size:22px;box-shadow:0 0 12px rgba(34,211,160,.3)}
-#lb button:hover{background:rgba(34,211,160,.18)}#lb button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-#lb .lbx{top:14px;right:14px;font-size:18px}
-#lb .lbp{left:14px;top:50%;translate:0 -50%}#lb .lbn{right:14px;top:50%;translate:0 -50%}
-@media(max-width:600px){#lb{padding:64px 12px 84px}#lb .lbp,#lb .lbn{top:auto;bottom:18px;translate:none}#lb .lbp{left:calc(50% - 60px)}#lb .lbn{right:calc(50% - 60px)}}
+@keyframes lbin{from{opacity:0}}
+#lb figure{margin:0;display:grid;justify-items:center;gap:16px;max-width:min(92vw,440px)}
+#lb img{display:block;max-width:100%;max-height:62svh;width:auto;height:auto;border:2px solid #fff;box-shadow:0 0 6px #fff,0 0 18px var(--pink),0 20px 50px rgba(0,0,0,.6)}
+#lb figcaption{text-align:center;max-width:34ch}
+#lb .bl{font:12px var(--tw);letter-spacing:.26em;color:var(--pink)}
+#lb .tip{margin:6px 0 0;font:400 15.5px/1.55 var(--sans);color:var(--cream)}
+#lb .n{margin-top:8px;font:12px var(--tw);letter-spacing:.2em;color:rgba(255,244,230,.55)}
+#lb .lbx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;font-size:18px}
+#lb .lbp,#lb .lbn{position:absolute;top:50%;translate:0 -50%}#lb .lbp{left:16px}#lb .lbn{right:16px}
+@media(max-width:640px){#lb .lbp,#lb .lbn{top:auto;bottom:max(24px,env(safe-area-inset-bottom));translate:none}#lb .lbp{left:calc(50% - 62px)}#lb .lbn{right:calc(50% - 62px)}}
+
+/* RSVP: the receipt slip, then the ticket printer */
+#rsvp .bg{--img:url(bg-street.jpg);filter:blur(5px)}
+.slip{position:relative;width:min(100%,520px);margin-top:28px;background:var(--paper);color:var(--ink);padding:30px 28px 50px;text-align:left;font:14px var(--tw);box-shadow:0 30px 70px rgba(0,0,0,.7);transform:rotate(-.6deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
+.slip .fh{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.18em;border-bottom:1.5px dashed var(--ink);padding-bottom:12px;margin-bottom:6px}
+.slip .fh img{width:clamp(116px,32vw,150px);height:auto;display:block}
+.slip label.k{display:block;font-size:12px;letter-spacing:.14em;margin:16px 0 4px}
+.slip input[type=text]{width:100%;font:16px var(--tw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;border-radius:0}
+.slip input[type=text]:focus{outline:0;border-bottom-width:2px}
+.slip input::placeholder{color:rgba(42,32,36,.45)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{margin:0;border:1px solid var(--ink);display:grid;place-items:center;min-height:46px;cursor:pointer;letter-spacing:.1em;font-size:13px;text-align:center;padding:0 6px;transition:.2s}
+.opts input:checked+label{background:var(--ink);color:var(--paper)}
+.opts input:focus-visible+label{outline:2px solid var(--pink);outline-offset:2px}
+.slip [hidden]{display:none!important}
+.diet{animation:dietin .35s ease}@keyframes dietin{from{opacity:0;transform:translateY(-4px)}}
+#dt{margin-top:14px}
+.go{width:100%;margin-top:26px;background:var(--plum)}
+.err{color:#B3124E;font-size:12px;min-height:1.2em;margin-top:10px}
+.printer{width:100%;display:grid;justify-items:center;margin-top:28px}
+.printer[hidden]{display:none}
+.slot{width:min(340px,90vw);height:20px;border-radius:2px;background:var(--plum3);box-shadow:inset 0 3px 6px #000,0 0 0 1px rgba(255,79,163,.7),0 0 14px rgba(255,79,163,.35);position:relative;z-index:2}
+.tkw{width:min(300px,80vw);overflow:hidden;margin-top:-9px;padding:0 0 12px}
+.tk{position:relative;background:var(--paper);color:var(--ink);padding:30px 22px 26px;text-align:left;font:13px var(--tw);transform:translateY(-102%);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 10px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 10px repeat-x}
+.printer.go .tk{animation:print 1.8s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes print{0%{transform:translateY(-102%)}20%{transform:translateY(-80%)}25%{transform:translateY(-78%)}50%{transform:translateY(-42%)}55%{transform:translateY(-40%)}100%{transform:none}}
+.tk small{display:block;font-size:11px;letter-spacing:.2em;color:#7a6a70}
+.tk .nm{font:600 20px/1.25 var(--hd);letter-spacing:.04em;margin:2px 0 12px;word-break:break-word;padding-right:84px}
+.tk .co{font-size:17px;padding-right:0}
+.tk .tr{display:flex;justify-content:space-between;gap:8px;border-top:1.5px dashed var(--ink);padding-top:12px;font-size:12.5px;letter-spacing:.06em}
+.tk .st{position:absolute;right:14px;top:22px;padding:6px 10px;border:3px solid #C8102E;color:#C8102E;font:900 15px/1.2 var(--hz);letter-spacing:.1em;text-align:center;transform:rotate(-10deg);opacity:0;mix-blend-mode:multiply}
+.tk .st span{display:block;font:11px var(--tw);letter-spacing:.16em}
+.printer.stamped .st{animation:slam .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-22deg) scale(2.6)}60%{opacity:1;transform:rotate(-9deg) scale(.94)}100%{opacity:.88;transform:rotate(-10deg) scale(1)}}
+.thx{margin:18px 0 0;font:italic 500 23px/1.4 var(--it);color:var(--cream);opacity:0;transition:opacity .6s}
+.printer.stamped .thx,.printer.stamped .acts,.printer.stamped .again{opacity:1}
+.printer .acts{opacity:0;transition:opacity .6s .2s;max-width:440px}
+.again{all:unset;cursor:pointer;margin-top:16px;font:12px var(--tw);letter-spacing:.14em;color:rgba(255,244,230,.6);text-decoration:underline;text-underline-offset:4px;opacity:0;transition:opacity .6s .3s}
+.note{font:11px/1.7 var(--tw);letter-spacing:.06em;color:rgba(255,244,230,.45);margin-top:30px;max-width:46ch}.note a{color:inherit}
+
+/* add-to-calendar sheet */
+#cal{position:fixed;inset:0;z-index:80;display:grid;align-items:end;background:rgba(10,4,18,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#cal[hidden]{display:none}
+#cal .sheet{width:min(460px,100%);margin:0 auto;background:var(--plum2);border:1px solid rgba(255,79,163,.6);border-bottom:0;padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center;animation:up .3s ease}
+@keyframes up{from{transform:translateY(100%)}}
+#cal h3{margin:0 0 6px;font:600 17px var(--hd);letter-spacing:.2em;color:var(--pink)}
+#cal .x{all:unset;cursor:pointer;margin-top:4px;font:13px var(--tw);letter-spacing:.12em;color:rgba(255,244,230,.65);padding:10px}
 </style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="lang" role="group" aria-label="Language · 语言"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="zh" aria-pressed="false">中文</button></div>
+<div id="np" role="group" aria-label="Music"><button id="pp" type="button" aria-pressed="false" aria-label="Play music">▶</button><span class="t"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b>Slow Jam</b> · Kevin MacLeod</span></div>
+<audio id="bgm" loop preload="none"></audio>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="stage s-hero">
+    <div class="plq tube off rv on"><img class="logo" src="logo-synxhub.png" alt="Synxhub: Platform, Growth, Unity" width="1000" height="191"></div>
+    <p id="greet"></p>
+    <h1 aria-label="周年晚宴"><span class="ch" aria-hidden="true">周</span><span class="ch" aria-hidden="true">年</span><span class="ch" aria-hidden="true">晚</span><span class="ch" aria-hidden="true">宴</span></h1>
+    <div class="it" data-zh="">Annual Dinner · 2027</div>
+    <div class="date neon" data-zh="2027年1月28日 · 晚上6:30">THU · 28 JAN 2027 · 6:30 PM</div>
+    <button class="btn open" type="button" data-zh="打开">打开 · OPEN</button>
+  </div>
+  <div class="stage s-inv" id="invite" aria-hidden="true">
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the red packet">
+      <div class="back"></div>
+      <div class="card"><small>SYNXHUB · 2027</small><span class="zh neon">诚邀</span><span class="ey" data-zh="敬请光临">YOU'RE INVITED</span></div>
+      <div class="front"></div><div class="flap"></div><div class="seal" aria-hidden="true">邀</div>
+    </div>
+    <div class="hint" data-zh="点击红包打开">TAP THE RED PACKET</div>
+    <p class="body" data-zh="Synxhub 周年晚宴，一夜佳肴，良朋相伴。">to Synxhub's Annual Dinner. One night of good food and better company.</p>
+    <a class="btn rsvpbtn" id="rsvpbtn" href="#rsvp" data-zh="立即答复">答复 · RSVP</a>
+  </div>
+  <div class="cue" aria-hidden="true" data-zh="向下滑动 ↓">SCROLL FOR DETAILS ↓</div>
+</section>
+
+<!-- DETAILS -->
+<section id="details">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="wrap">
+    <h2 class="h neon rv">晚宴详情</h2>
+    <div class="sub2 rv d1" data-zh="倒数">The details · counting down</div>
+    <div class="cd rv d1" id="cd" role="timer" aria-label="Time until the dinner">
+      <div class="g"><div class="t"><b>0</b><b>0</b></div><small data-zh="天">DAYS</small></div>
+      <div class="g"><div class="t"><b>0</b><b>0</b></div><small data-zh="时">HRS</small></div>
+      <div class="g"><div class="t"><b>0</b><b>0</b></div><small data-zh="分">MINS</small></div>
+      <div class="g"><div class="t"><b>0</b><b>0</b></div><small data-zh="秒">SECS</small></div>
+    </div>
+    <p class="cdl rv d1" data-zh="距离晚宴开始">until the doors open</p>
+    <div class="det rv d2">
+      <!-- Each .item is one row. Move a whole .item block to change the order; its neon sign moves with it. -->
+      <div class="item"><div class="sw"><div class="sg" style="--c:var(--pink)">日<br>期</div></div><div class="row"><div class="l" data-zh="日期">Date</div><span class="v" data-zh="2027年1月28日（星期四）">Thursday, 28 January 2027</span></div></div>
+      <div class="item"><div class="sw"><div class="sg" style="--c:var(--aqua)">时<br>间</div></div><div class="row"><div class="l" data-zh="时间">Time</div><span class="v" data-zh="晚上 6:30 至 10:00">6:30 PM to 10:00 PM</span><span class="s" data-zh="签到 · 晚宴 · 幸运抽奖">Registration · Dinner · Lucky Draw</span></div></div>
+      <div class="item"><div class="sw"><div class="sg" style="--c:var(--yel)">地<br>点</div></div><div class="row"><div class="l" data-zh="地点">Venue</div><span class="v" data-zh="待定">To be confirmed</span><span class="s" data-zh="详情稍后公布">Details to follow</span></div></div>
+      <div class="item"><div class="sw"><div class="sg" style="--c:var(--vio)">主<br>题</div></div><div class="row"><div class="l" data-zh="主题">Theme</div><span class="v" data-zh="复古港风 · 八九十年代">Retro Hong Kong · 80s &amp; 90s</span><span class="s" data-zh="霓虹灯光，经典怀旧氛围">Neon lights, classic old school vibes</span></div></div>
+      <div class="item"><div class="sw"><div class="sg" style="--c:var(--org)">衣<br>着</div></div><div class="row"><div class="l" data-zh="衣着">Dress code</div><span class="v" data-zh="王家卫电影宇宙">Wong Kar-wai Cinematic Universe</span><span class="s" data-zh="旗袍 · 波点连衣裙 · 宽肩西装 · 花衬衫 · 牛仔 · 皮夹克 · 巨星气场">Qipao · polka‑dot dresses · power blazers · printed shirts · denim · leather jackets · movie‑star</span></div></div>
+    </div>
+    <div class="acts rv d2"><button class="ghost calbtn" type="button" data-zh="＋ 加入日历">＋ Add to calendar</button><a class="ghost" href="#look" data-zh="查看造型 ↓">See the looks ↓</a></div>
+    <p class="fn rv d3" data-zh="<i>*</i>晚宴将于<b>晚上7:00准时</b>开始，请准时入座以保留幸运抽奖资格。"><i>*</i>Dinner starts at <b>7:00 PM sharp</b>. Be seated by then to keep your lucky draw entry.</p>
+  </div>
+</section>
+
+<!-- LUCKY DRAW -->
+<section id="draw">
+  <div class="bg"></div><div class="veil"></div>
+  <div class="wrap">
+    <h2 class="h neon rv">幸运抽奖</h2>
+    <div class="sub2 rv d1" data-zh="刮一刮">Lucky draw</div>
+    <div class="sc rv d2" id="sc">
+      <div class="under"><p data-zh="恭喜，您已获得抽奖资格！<br><b>请于晚上7:00准时入座</b><br>以保留您的抽奖资格。">You're in the draw!<br><b>Be seated by 7:00 PM sharp</b><br>to keep your entry.</p></div>
+      <canvas id="scv" aria-label="Scratch card: rub to reveal the lucky draw message"></canvas>
+    </div>
+    <p class="hint2 rv d2" id="schint" data-zh="用手指刮开金色区域">Scratch the gold with your finger</p>
+  </div>
+</section>
+
+<!-- LOOKS -->
 <section id="look">
-  <div class="bg"></div>
-  <div class="lk">
-    <h2 class="neon rv">衣着</h2>
-    <div class="it rv d1" data-zh="王家卫电影宇宙">Dress code · Wong Kar-wai Cinematic Universe</div>
-    <p class="sub rv d1" data-zh="化身你专属港产片的主角——<br>参考以下造型，或随心混搭。">Come dressed as the lead in your own 80s–90s Hong Kong film. Pick a look, or mix them.</p>
-    <div class="grp rv d2">
-      <div class="gh"><span data-zh="女士">For her · 女士</span></div>
-      <div class="marq" data-dir="l"><div class="track"><button class="look" type="button" data-i="0" aria-label="Red fitted qipao on a neon street"><img src="look-01.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-label="Red dress with large white polka dots"><img src="look-21.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-label="Lime check qipao by a newsstand"><img src="look-02.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-label="Leopard skirt, black turtleneck and leather jacket"><img src="look-23.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-label="Burgundy blouse, pearls and jeans by a red taxi"><img src="look-03.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-label="Black dress with white polka dots on a neon street"><img src="look-22.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="6" aria-label="Camel blazer, red turtleneck and wide trousers"><img src="look-05.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="7" aria-label="Denim shirt and high-waist jeans by a tram stop"><img src="look-24.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="8" aria-label="Velvet rose-print dress in a cha chaan teng"><img src="look-06.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="9" aria-label="Orange turtleneck and black leather skirt"><img src="look-25.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Red fitted qipao on a neon street"><img src="look-01.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Red dress with large white polka dots"><img src="look-21.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Lime check qipao by a newsstand"><img src="look-02.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Leopard skirt, black turtleneck and leather jacket"><img src="look-23.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-hidden="true" tabindex="-1" aria-label="Burgundy blouse, pearls and jeans by a red taxi"><img src="look-03.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-hidden="true" tabindex="-1" aria-label="Black dress with white polka dots on a neon street"><img src="look-22.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="6" aria-hidden="true" tabindex="-1" aria-label="Camel blazer, red turtleneck and wide trousers"><img src="look-05.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="7" aria-hidden="true" tabindex="-1" aria-label="Denim shirt and high-waist jeans by a tram stop"><img src="look-24.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="8" aria-hidden="true" tabindex="-1" aria-label="Velvet rose-print dress in a cha chaan teng"><img src="look-06.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="9" aria-hidden="true" tabindex="-1" aria-label="Orange turtleneck and black leather skirt"><img src="look-25.jpg" alt="" loading="lazy" width="600" height="800"></button></div></div>
-    </div>
-    <div class="grp rv d2">
-      <div class="gh"><span data-zh="男士">For him · 男士</span></div>
-      <div class="marq" data-dir="r"><div class="track"><button class="look" type="button" data-i="0" aria-label="Navy polo tucked into high-waist jeans"><img src="look-18.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-label="Varsity bomber jacket and jeans by a scooter"><img src="look-26.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-label="Denim jacket and jeans with a white tee"><img src="look-13.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-label="Printed camp-collar shirt and cream pleated trousers"><img src="look-17.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-label="Knit cardigan over a white tee outside a bookshop"><img src="look-27.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-label="Colour-block windbreaker over a white tee"><img src="look-19.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="6" aria-label="Striped rugby shirt and jeans by the harbour"><img src="look-28.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="7" aria-label="Plaid flannel overshirt over a white tee and jeans"><img src="look-20.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="8" aria-label="Cream sweater vest, Oxford shirt and chinos"><img src="look-16.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="9" aria-label="Black leather jacket and white tee"><img src="look-10.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Navy polo tucked into high-waist jeans"><img src="look-18.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Varsity bomber jacket and jeans by a scooter"><img src="look-26.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Denim jacket and jeans with a white tee"><img src="look-13.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Printed camp-collar shirt and cream pleated trousers"><img src="look-17.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="4" aria-hidden="true" tabindex="-1" aria-label="Knit cardigan over a white tee outside a bookshop"><img src="look-27.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="5" aria-hidden="true" tabindex="-1" aria-label="Colour-block windbreaker over a white tee"><img src="look-19.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="6" aria-hidden="true" tabindex="-1" aria-label="Striped rugby shirt and jeans by the harbour"><img src="look-28.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="7" aria-hidden="true" tabindex="-1" aria-label="Plaid flannel overshirt over a white tee and jeans"><img src="look-20.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="8" aria-hidden="true" tabindex="-1" aria-label="Cream sweater vest, Oxford shirt and chinos"><img src="look-16.jpg" alt="" loading="lazy" width="600" height="800"></button><button class="look" type="button" data-i="9" aria-hidden="true" tabindex="-1" aria-label="Black leather jacket and white tee"><img src="look-10.jpg" alt="" loading="lazy" width="600" height="800"></button></div></div>
-    </div>
-    <div class="hint rv d3" data-zh="点击图片查看大图">Tap a photo to see it up close</div>
-    <div class="foot rv d3" data-zh="欢迎巨星气场">Movie-star energy encouraged</div>
+  <div class="bg"></div><div class="veil"></div>
+  <div class="wrap">
+    <h2 class="h neon rv">衣着</h2>
+    <div class="sub2 rv d1" data-zh="王家卫电影宇宙">Wong Kar-wai Cinematic Universe</div>
+    <p class="lead rv d1" data-zh="化身你专属港产片的主角，<br>参考以下造型，或随心混搭。">Come dressed as the lead in your own 80s or 90s Hong Kong film. Pick a look, or mix them.</p>
+    <div class="grp rv d2"><div class="gh" data-zh="女士">For her · 女士</div><div class="marq" data-dir="l" data-g="her"><div class="track"></div></div></div>
+    <div class="grp rv d2"><div class="gh" data-zh="男士">For him · 男士</div><div class="marq" data-dir="r" data-g="him"><div class="track"></div></div></div>
+    <p class="hint2 rv d3" data-zh="点击图片查看大图和穿搭贴士">Tap a photo to see it up close, with a styling tip</p>
   </div>
 </section>
 
 <!-- RSVP -->
-<style>
-#rsvp{background:#000;padding:80px 16px 100px}
-#rsvp .stack{padding:0;gap:10px;width:100%}
-#rsvp h2{font-size:clamp(64px,11vw,110px)}
-.slip{position:relative;width:min(100%,520px);margin-top:30px;background:var(--cream);color:var(--ink);padding:34px 36px 50px;text-align:start;font:14px var(--tw);box-shadow:0 30px 80px rgba(0,0,0,.8);transform:rotate(-.6deg);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%}
-.slip .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.18em;border-bottom:1.5px dashed var(--ink);padding-bottom:12px;margin-bottom:18px}
-.slogo{width:clamp(120px,34vw,160px);height:auto;display:block}
-.stamp{position:absolute;top:70px;right:22px;border:3px solid #C8102E;color:#C8102E;padding:6px 12px;font-size:17px;letter-spacing:.16em;transform:rotate(-12deg);opacity:0;visibility:hidden;mix-blend-mode:multiply;pointer-events:none}
-.stamp.on{visibility:visible;opacity:.8;animation:slam .55s cubic-bezier(.2,.9,.3,1.2) forwards}
-@keyframes slam{0%{opacity:0;transform:rotate(-20deg) scale(2.6)}55%{opacity:.9;transform:rotate(-11deg) scale(.94)}75%{transform:rotate(-12.5deg) scale(1.03)}100%{opacity:.8;transform:rotate(-12deg) scale(1)}}
-.slip.thud{animation:thud .3s ease-out .28s}
-@keyframes thud{0%{transform:none}35%{transform:translateY(2px) scale(.997)}100%{transform:none}}
-.slip label{display:block;font-size:12px;letter-spacing:.14em;margin:16px 0 4px}
-.slip input[type=text],.slip textarea{width:100%;font:16px var(--tw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 2px;border-radius:0}
-.slip textarea{resize:vertical;min-height:58px;background:repeating-linear-gradient(transparent 0 28px,rgba(42,36,32,.6) 28px 29px)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.slip [hidden]{display:none!important}
-.diet{animation:dietin .35s ease}
-@keyframes dietin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-#dt{margin-top:14px}
-.slip input::placeholder{color:rgba(26,22,18,.45)}
-.opts label{margin:0;border:1px solid var(--ink);display:grid;place-items:center;min-height:46px;cursor:pointer;letter-spacing:.1em;font-size:13px;transition:.2s}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-.opts input:checked+label{background:var(--ink);color:var(--cream)}
-.opts input:focus-visible+label{outline:2px solid #C8102E;outline-offset:2px}
-.go{margin-top:28px;width:100%;min-height:54px;background:#05060A;color:var(--teal);border:1.5px solid var(--teal);font:15px var(--tw);letter-spacing:.22em;cursor:pointer;text-shadow:0 0 8px rgba(34,211,160,.8);box-shadow:0 0 16px rgba(34,211,160,.45);animation:flick 4.5s infinite}
-@media (hover:hover){.go:hover{background:var(--teal);color:#05060A;text-shadow:none}}
-.err{color:#C8102E;font-size:12px;min-height:1.2em;margin-top:10px}
-.note{font:12px var(--tw);color:rgba(232,217,182,.45);letter-spacing:.12em;margin-top:22px}
-</style>
 <section id="rsvp">
-  <div class="stack">
-    <h2 class="neon rv">答复</h2>
-    <div class="tw rv d1" data-zh="请于2027年1月15日前答复">Please respond by 15 January 2027</div>
+  <div class="bg"></div><div class="veil"></div>
+  <div class="wrap">
+    <h2 class="h neon rv">答复</h2>
+    <div class="sub2 rv d1" data-zh="请于2027年1月15日前答复">Please respond by 15 January 2027</div>
     <form class="slip rv d2" id="f" novalidate>
-      <div class="stamp" aria-hidden="true">CONFIRMED</div>
-      <div class="hd"><img class="slogo" src="logo-synxhub.png" alt="Synxhub" width="1000" height="191"><span data-zh="2027 周年晚宴">ANNUAL DINNER 2027</span></div>
-      <label for="nm" data-zh="姓名 *">NAME · 姓名 *</label>
+      <div class="fh"><img src="logo-synxhub.png" alt="Synxhub" width="1000" height="191"><span data-zh="2027 周年晚宴">ANNUAL DINNER 2027</span></div>
+      <label class="k" for="nm" data-zh="姓名 *">NAME · 姓名 *</label>
       <input type="text" id="nm" name="nm" autocomplete="name" required>
-      <label for="co" data-zh="公司 *">COMPANY · 公司 *</label>
+      <label class="k" for="co" data-zh="公司 *">COMPANY · 公司 *</label>
       <input type="text" id="co" name="co" autocomplete="organization" required>
-      <label data-zh="是否出席 *">ATTENDING · 出席 *</label>
+      <label class="k" data-zh="是否出席 *">ATTENDING · 出席 *</label>
       <div class="opts" role="radiogroup">
         <input type="radio" name="at" id="at-y" value="yes"><label for="at-y" data-zh="出席">YES · 出席</label>
         <input type="radio" name="at" id="at-n" value="no"><label for="at-n" data-zh="恕难出席">NO · 恕难出席</label>
       </div>
       <div class="diet" id="diet" hidden>
-        <label data-zh="饮食禁忌 *">DIETARY RESTRICTIONS · 饮食禁忌 *</label>
+        <label class="k" data-zh="饮食禁忌 *">DIETARY RESTRICTIONS · 饮食禁忌 *</label>
         <div class="opts" role="radiogroup">
           <input type="radio" name="dr" id="dr-n" value="no"><label for="dr-n" data-zh="没有">NO · 没有</label>
           <input type="radio" name="dr" id="dr-y" value="yes"><label for="dr-y" data-zh="有">YES · 有</label>
         </div>
         <input type="text" id="dt" name="dt" hidden placeholder="e.g. vegetarian, no seafood, nut allergy" data-zh-ph="例如：素食、不吃海鲜、坚果过敏" aria-label="Your dietary restrictions">
       </div>
-      <button class="go" type="submit" data-zh="确认答复">确认 · CONFIRM RSVP</button>
+      <button class="btn go" type="submit" data-zh="确认答复">确认 · CONFIRM RSVP</button>
       <div class="err" id="err" role="alert"></div>
     </form>
-        <div class="note" data-zh="音乐：“Slow Jam”，作者 Kevin MacLeod（<a href=&quot;https://incompetech.com&quot; style=&quot;color:inherit&quot;>incompetech.com</a>）· 采用 <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot; style=&quot;color:inherit&quot;>CC BY 4.0</a> 许可">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com" style="color:inherit">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></div>
+    <div class="printer" id="printer" hidden aria-live="polite">
+      <div class="slot"></div>
+      <div class="tkw"><div class="tk" id="tk">
+        <small data-zh="嘉宾">GUEST</small><div class="nm" id="tkn"></div>
+        <small data-zh="公司">COMPANY</small><div class="nm co" id="tkc"></div>
+        <div class="tr"><span>28.01.2027</span><span>6:30 PM</span><span data-zh="地点待定">VENUE TBC</span></div>
+        <div class="st" id="tks"></div>
+      </div></div>
+      <p class="thx" id="thx"></p>
+      <div class="acts" id="tka"><button class="btn calbtn" type="button" data-zh="＋ 加入日历">＋ Add to calendar</button><a class="ghost" id="wa" target="_blank" rel="noopener" data-zh="分享到 WhatsApp">Share on WhatsApp</a></div>
+      <button class="again" id="again" type="button" data-zh="重新填写">Send another reply</button>
+    </div>
+    <div class="note" data-zh="音乐：“Slow Jam”，作者 Kevin MacLeod（<a href=&quot;https://incompetech.com&quot;>incompetech.com</a>）· 采用 <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;>CC BY 4.0</a> 许可">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
   </div>
 </section>
 
-<!-- CONFIRMATION -->
-<style>
-#thanks{display:none}
-#thanks.show{display:grid}
-#thanks .bg{background-image:url(thanks.jpg)}
-#thanks h2{font-size:clamp(90px,19vw,200px)}
-#thanks .it{font-size:clamp(28px,4vw,42px)}
-#thanks .tw{font-size:14px}
-</style>
-<section id="thanks" aria-live="polite">
-  <div class="bg"></div>
-  <div class="stack">
-    <h2 class="neon rv" data-zh="多谢">多谢</h2>
-    <div class="it rv d1">We'll see you there.</div>
-    <div class="tw rv d2">28 January 2027 · 6:30 PM · Venue to be confirmed</div>
-  </div>
-</section>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Dress code look"><figure><img alt=""><figcaption><div class="bl" data-zh="穿搭贴士">GET THE LOOK</div><p class="tip"></p><div class="n"></div></figcaption></figure><button type="button" class="sq lbp" aria-label="Previous look">‹</button><button type="button" class="sq lbn" aria-label="Next look">›</button><button type="button" class="sq lbx" aria-label="Close">✕</button></div>
+
+<div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calh"><div class="sheet">
+  <h3 id="calh" data-zh="加入日历">ADD TO CALENDAR</h3>
+  <button class="btn" type="button" id="calics" data-zh="Apple / Outlook 日历">Apple / Outlook</button>
+  <a class="ghost" id="calg" target="_blank" rel="noopener" data-zh="Google 日历">Google Calendar</a>
+  <button class="x" type="button" id="calx" data-zh="取消">Cancel</button>
+</div></div>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-let lang=(()=>{try{return localStorage.getItem('lang')==='zh'?'zh':'en'}catch(e){return 'en'}})();
-// guest name from #Name (e.g. #Amanda or #Mei-Ling)
-const greet=()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ').trim();const ok=h&&!['invite','details','look','rsvp','thanks','hero'].includes(h)&&/^[\p{L} .']{1,40}$/u.test(h);$('#greet').textContent=ok?(lang==='zh'?`致 ${h}`:`致 ${h} · For ${h}`):''};
-greet();addEventListener('hashchange',greet);
-
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.25});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-// invitation intro: split letters / words, play once
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const caps=$('#caps'),body=$('#body'),inv=$('#invite');
-const rb=$('#rsvpbtn');
-const INV={en:{caps:'You are invited',body:"You're invited to Synxhub's Annual Dinner — one night of good food and better company."},
-           zh:{caps:'诚邀莅临',body:'诚邀您出席 Synxhub 周年晚宴——一夜佳肴，良朋相伴。'}};
-function buildInvite(l){
-  const T0=.9,c=INV[l].caps,b=INV[l].body;
-  caps.setAttribute('aria-label',c);
-  caps.innerHTML=[...c].map((ch,i)=>`<span class="lt${ch===' '?' sp':''}" style="animation-delay:${(T0+i*.03).toFixed(2)}s" aria-hidden="true">${ch===' '?'&nbsp;':ch}</span>`).join('');
-  const T1=T0+[...c].length*.03+.1;
-  const toks=l==='zh'?b.match(/[A-Za-z0-9]+|\s+|\S/g):b.split(/(\s+)/);let n=0;
-  body.innerHTML=toks.map(w=>/^\s+$/.test(w)?' ':`<span class="wd" style="animation-delay:${(T1+(n++)*.03).toFixed(2)}s">${w}</span>`).join('');
-  rb.style.animationDelay=(T1+n*.03+.2).toFixed(2)+'s';
-  if(reduceM)inv.querySelectorAll('.k,.ch,.lt,.wd,.rsvpbtn').forEach(el=>el.style.opacity=1);
-}
-rb.addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
-// every element with data-zh swaps between its English and Simplified Chinese content
-const I18N=[...document.querySelectorAll('[data-zh]')];I18N.forEach(el=>{el.dataset.en=el.innerHTML});
-const TXT={en:{miss:'Please fill in: ',sep:', ',name:'name',company:'company',att:'attending',diet:'dietary restrictions',dietDetail:'your dietary restrictions',sending:'SENDING…',fail:"Sorry, your reply didn't go through. Please check your connection and try again.",yes:'CONFIRMED',no:'NOTED',
-               thxYes:["We'll see you there.",'28 January 2027 · 6:30 PM · Venue to be confirmed'],thxNo:["We'll miss you — thank you for letting us know.",'Synxhub · Annual Dinner 2027'],title:'Synxhub Annual Dinner 2027'},
-           zh:{miss:'请填写：',sep:'、',name:'姓名',company:'公司',att:'是否出席',diet:'饮食禁忌',dietDetail:'具体饮食禁忌',sending:'发送中…',fail:'抱歉，答复未能送出，请检查网络后再试一次。',yes:'已确认',no:'已收悉',
-               thxYes:['到时见！','2027年1月28日 · 晚上6:30 · 地点待定'],thxNo:['很遗憾您未能出席，感谢告知。','Synxhub · 2027 周年晚宴'],title:'Synxhub 2027 周年晚宴'}};
-let answer='Yes';
-function setThanks(){const t=$('#thanks'),m=TXT[lang][answer==='No'?'thxNo':'thxYes'];t.querySelector('.it').textContent=m[0];t.querySelector('.tw').textContent=m[1]}
-function setLang(l){
-  lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=TXT[l].title;
-  I18N.forEach(el=>{el.innerHTML=l==='zh'?el.dataset.zh:el.dataset.en});
-  document.querySelectorAll('[data-zh-ph]').forEach(el=>{el.dataset.enPh??=el.placeholder;el.placeholder=l==='zh'?el.dataset.zhPh:el.dataset.enPh});
-  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
-  const st=$('.stamp');if(st.classList.contains('on'))st.textContent=TXT[l][answer==='No'?'no':'yes'];
-  $('#err').textContent='';buildInvite(l);greet();setThanks();
-  try{localStorage.setItem('lang',l)}catch(e){}
-}
-document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l!==lang)setLang(b.dataset.l)}));
-setLang(lang);
-let played=false;const playInvite=()=>{if(played)return;played=true;inv.classList.add('play')};
+let lang=(()=>{try{return localStorage.getItem('lang')==='zh'?'zh':'en'}catch(e){return 'en'}})();
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
-// OPEN: the street dissolves into the banquet hall in place, then 入席 lights up.
-// No scroll lock: if a guest scrolls instead of tapping, the invitation simply appears.
-const hero=$('#hero');let entered=false;
+/* guest name from #Name, e.g. …/#Amanda */
+const greet=()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ').trim();const ok=h&&!['invite','details','draw','look','rsvp','hero'].includes(h)&&/^[\p{L} .']{1,40}$/u.test(h);$('#greet').textContent=ok?(lang==='zh'?`致 ${h}`:`For ${h}`):''};
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
+$$('.rv:not(.on)').forEach(el=>io.observe(el));
+
+/* confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const COLS=['#FF4FA3','#4FF0DC','#FFD447','#FFF4E6','#FF7A45'];
+function sizeFx(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';cx.setTransform(d,0,0,d,0,0)}
+sizeFx();addEventListener('resize',sizeFx);
+function burst(x,y,n=90,spread=1){
+  if(reduceM)return;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(3+Math.random()*7)*spread;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5*spread,w:5+Math.random()*5,h:8+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:COLS[i%COLS.length],life:0})}
+  if(!raf)raf=requestAnimationFrame(tickFx);
+}
+function tickFx(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life<200&&p.y<innerHeight+40);
+  for(const p of parts){p.life++;p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,(200-p.life)/40);cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*1.3)));cx.restore()}
+  raf=parts.length?requestAnimationFrame(tickFx):0;
+}
+const centre=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* 1 · the sign switches on, letter by letter, then stays lit */
+const chs=$$('#hero .ch'),plq=$('.plq');
+function lightUp(){
+  if(reduceM){plq.classList.remove('off');chs.forEach(c=>c.classList.add('lit'));return}
+  setTimeout(()=>plq.classList.remove('off'),350);
+  chs.forEach((c,i)=>setTimeout(()=>c.classList.add('lit'),800+i*380));
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(lightUp);
+setTimeout(()=>{if(!chs[0].classList.contains('lit'))lightUp()},2500);
+
+/* 2 · OPEN brings in the red packet; tapping it slides the invite out */
+const hero=$('#hero'),env=$('#env'),inv=$('#invite');let entered=false,opened=false;
 function enter(quick){
-  if(entered)return;entered=true;
-  hero.classList.add('entered');inv.setAttribute('aria-hidden','false');
-  if(reduceM||quick){playInvite();return}
-  setTimeout(()=>{playInvite();swell()},800);
+  if(entered)return;entered=true;hero.classList.add('entered');inv.setAttribute('aria-hidden','false');
+  if(quick)openEnv(true);
+}
+function openEnv(quiet){
+  if(opened)return;opened=true;env.classList.add('open');env.setAttribute('aria-label','Red packet, opened');hero.classList.add('opened');
+  if(!quiet){buzz(30);setTimeout(()=>{const[x,y]=centre(env);burst(x,y-60,120)},450)}
 }
 $('.open').addEventListener('click',()=>enter(false));
-// always start on the OPEN screen, even if the browser tries to restore an old scroll position
-let acted=false;
-['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{acted=true},{passive:true,capture:true}));
+env.addEventListener('click',()=>openEnv(false));
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv(false)}});
+$('#rsvpbtn').addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
+/* always start on the OPEN screen; a guest who scrolls instead of tapping still gets the invite */
+let acted=false;['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{acted=true},{passive:true,capture:true}));
 try{history.scrollRestoration='manual'}catch(e){}
-const toTop=()=>{if(!acted&&!entered)scrollTo(0,0)};
-toTop();addEventListener('DOMContentLoaded',toTop);addEventListener('load',()=>{toTop();setTimeout(toTop,250);setTimeout(toTop,800)});
-// a guest who scrolls down instead of tapping still gets the invitation
-addEventListener('scroll',()=>{if(!entered&&acted&&scrollY>40)enter(true)},{passive:true});
+const toTop=()=>{if(!acted&&!entered)scrollTo(0,0)};toTop();addEventListener('load',()=>{toTop();setTimeout(toTop,300)});
+addEventListener('scroll',()=>{if(!opened&&acted&&scrollY>innerHeight*.35)enter(true)},{passive:true});
 
-// rain
-const cv=$('#fx'),cx=cv.getContext('2d');let W,H,drops=[];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*d;H=cv.height=innerHeight*d;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';const n=Math.round(innerWidth*innerHeight/9000);drops=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,l:(8+Math.random()*22)*d,v:(9+Math.random()*12)*d,a:.06+Math.random()*.16}))};
-const draw=()=>{cx.clearRect(0,0,W,H);cx.lineWidth=1;for(const p of drops){cx.strokeStyle=`rgba(200,230,215,${p.a})`;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.l*.18,p.y+p.l);cx.stroke();p.y+=p.v;p.x-=p.v*.18;if(p.y>H){p.y=-p.l;p.x=Math.random()*W*1.1}}requestAnimationFrame(draw)};
-if(!reduce){size();addEventListener('resize',size);draw()}
-
-// sound: music track only
-const TRACKS=[{f:'slow-jam.mp3',t:'Slow Jam',a:'Kevin MacLeod'}];
-let ti=0,ac,musG,soundOn=false,userMuted=false;
-const bgm=$('#bgm'),np=$('#np'),pp=$('#pp'),tt=$('#tt');
-bgm.src=TRACKS[0].f;
-function initAudio(){
-  if(ac)return;
-  ac=new (window.AudioContext||window.webkitAudioContext)();
-  musG=ac.createGain();musG.gain.value=0;ac.createMediaElementSource(bgm).connect(musG).connect(ac.destination);
+/* 3 · live flip-board countdown: each digit is a split flap */
+const T=new Date('2027-01-28T18:30:00+08:00').getTime(),cells=$$('#cd b');
+cells.forEach(b=>{b.innerHTML='<span class="h up"><i>0</i></span><span class="h lo"><i>0</i></span>';b.dataset.v='0'});
+const cdVal=()=>{const s=Math.max(0,Math.floor((T-Date.now())/1000));return[Math.min(99,Math.floor(s/86400)),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join('')};
+function flip(b,v,ms=600){
+  const old=b.dataset.v;if(old===v)return;b.dataset.v=v;
+  b.querySelectorAll('.ft,.fb').forEach(x=>x.remove());
+  const up=b.querySelector('.up i'),lo=b.querySelector('.lo i');
+  if(reduceM||!ms){up.textContent=v;lo.textContent=v;return}
+  up.textContent=v;lo.textContent=old;b.style.setProperty('--fd',ms+'ms');
+  const ft=document.createElement('span');ft.className='h up ft';ft.innerHTML='<i>'+old+'</i>';
+  const fb=document.createElement('span');fb.className='h lo fb';fb.innerHTML='<i>'+v+'</i>';
+  b.append(ft,fb);
+  fb.addEventListener('animationend',()=>{if(b.dataset.v===v)lo.textContent=v;ft.remove();fb.remove()},{once:true});
 }
-function setSound(on){
-  try{
-    initAudio();ac.resume();soundOn=on;
-    np.classList.toggle('on',on);pp.setAttribute('aria-pressed',on);pp.textContent=on?'❚❚':'▶';pp.setAttribute('aria-label',on?'Pause music':'Play music');
-    const t=ac.currentTime;
-    if(on){bgm.play().catch(()=>{});musG.gain.cancelScheduledValues(t);musG.gain.setValueAtTime(musG.gain.value,t);musG.gain.linearRampToValueAtTime(.85,t+3)}
-    else{musG.gain.setTargetAtTime(0,t,.3);setTimeout(()=>{if(!soundOn)bgm.pause()},1200)}
-  }catch(e){tt.textContent='Sound unavailable'}
+let settled=false;
+function settle(){
+  if(reduceM){const v=cdVal();cells.forEach((c,i)=>flip(c,v[i],0));settled=true;return}
+  let end=0;
+  cells.forEach((c,i)=>{const steps=3+i,start=i*80;end=Math.max(end,start+steps*130+520);
+    for(let k=0;k<steps;k++)setTimeout(()=>flip(c,String((+c.dataset.v+1)%10),170),start+k*130);
+    setTimeout(()=>flip(c,cdVal()[i],500),start+steps*130)});
+  setTimeout(()=>{settled=true;tickCd()},end);
 }
-pp.addEventListener('click',()=>{userMuted=soundOn;setSound(!soundOn)});
-// tapping OPEN starts the music (a tap is what browsers need), unless the guest muted it
-$('.open').addEventListener('click',()=>{if(!userMuted&&!soundOn)setSound(true)},true);
-// warm room tone swelling in as you arrive, only when sound is on
-function swell(){}
+function tickCd(){if(!settled)return;const v=cdVal();cells.forEach((c,i)=>flip(c,v[i],620))}
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){cio.disconnect();setTimeout(settle,250)}},{threshold:.5});cio.observe($('#cd'));
+setInterval(tickCd,1000);
 
-// dress code: rows drift continuously; tap a photo for a still, full-size view
-const marqs=[...document.querySelectorAll('.marq')];
-const setDur=()=>marqs.forEach(m=>{const t=m.querySelector('.track');t.style.setProperty('--dur',Math.max(20,t.scrollWidth/2/38).toFixed(1)+'s')});
-setDur();addEventListener('resize',setDur);addEventListener('load',setDur);
-const lb=$('#lb'),lbImg=lb.querySelector('img');let lbList=[],lbI=0,lbBack=null;
-const lbShow=()=>{const b=lbList[lbI];lbImg.src=b.querySelector('img').src;lbImg.alt=b.getAttribute('aria-label')};
-const lbOpen=(m,i,src)=>{lbList=[...m.querySelectorAll('.look:not([aria-hidden])')];lbI=i;lbBack=src;lbShow();lb.hidden=false;marqs.forEach(x=>x.classList.add('paused'));document.documentElement.style.overflow='hidden';lb.querySelector('.lbx').focus()};
-const lbClose=()=>{lb.hidden=true;marqs.forEach(x=>x.classList.remove('paused'));document.documentElement.style.overflow='';const f=lbBack&&!lbBack.hasAttribute('aria-hidden')?lbBack:null;if(f)f.focus({preventScroll:true})};
-const lbStep=d=>{lbI=(lbI+d+lbList.length)%lbList.length;lbShow()};
-marqs.forEach(m=>m.addEventListener('click',e=>{const b=e.target.closest('.look');if(b)lbOpen(m,+b.dataset.i,b)}));
+/* detail signs light up as each row scrolls in */
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sg=e.target.previousElementSibling.querySelector('.sg');setTimeout(()=>sg.classList.add('lit'),250);sio.unobserve(e.target)}}),{threshold:.6});
+$$('.det .row').forEach(r=>sio.observe(r));
+
+/* add to calendar */
+const EV={t:'Synxhub Annual Dinner 2027',s:'20270128T183000',e:'20270128T220000',loc:'Venue to be confirmed',d:'Retro Hong Kong 80s and 90s · Dress code: Wong Kar-wai Cinematic Universe. Dinner starts 7:00 PM sharp. '+location.href.split('#')[0]};
+const cal=$('#cal');let calBack=null;
+$('#calg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV.t)+'&dates='+EV.s+'/'+EV.e+'&details='+encodeURIComponent(EV.d)+'&location='+encodeURIComponent(EV.loc);
+const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
+$$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
+$('#calx').addEventListener('click',closeCal);cal.addEventListener('click',e=>{if(e.target===cal)closeCal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!cal.hidden)closeCal()});
+$('#calg').addEventListener('click',()=>setTimeout(closeCal,300));
+let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+$('#calics').addEventListener('click',()=>{
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Synxhub//Annual Dinner//EN','BEGIN:VEVENT','UID:synxhub-annual-dinner-2027@synxhub','DTSTAMP:20261224T000000Z','DTSTART:'+EV.s,'DTEND:'+EV.e,'SUMMARY:'+EV.t,'LOCATION:'+EV.loc,'DESCRIPTION:'+EV.d.replace(/,/g,'\\,'),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Synxhub Annual Dinner tonight','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  if(dl){dl.save({filename:'Synxhub-Annual-Dinner-2027.ics',data:ics}).catch(()=>{});closeCal();return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Synxhub-Annual-Dinner-2027.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);closeCal();
+});
+
+/* 4 · lucky draw scratch card */
+{
+  const sc=$('#sc'),c=$('#scv'),g=c.getContext('2d');let ready=false,down=false,last=null,moves=0,done=false;
+  function paint(){
+    const d=Math.min(devicePixelRatio||1,2),w=sc.clientWidth,h=sc.clientHeight;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);
+    const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#E9C36A');gr.addColorStop(.5,'#F7DE95');gr.addColorStop(1,'#D3A548');g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.globalAlpha=.18;g.fillStyle='#fff';for(let x=-h;x<w;x+=22){g.beginPath();g.moveTo(x,h);g.lineTo(x+h,0);g.lineTo(x+h+8,0);g.lineTo(x+8,h);g.fill()}g.globalAlpha=1;
+    g.fillStyle='#7a5418';g.textAlign='center';g.textBaseline='middle';g.font='600 17px Oswald,"Noto Sans SC",sans-serif';g.fillText('S C R A T C H   ✦   刮 开',w/2,h/2);
+    ready=true;
+  }
+  const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  function scratch(p){g.globalCompositeOperation='destination-out';g.lineCap='round';g.lineJoin='round';g.lineWidth=46;g.beginPath();g.moveTo(...(last||p));g.lineTo(...p);g.stroke();g.globalCompositeOperation='source-over';last=p;if(++moves%6===0)check()}
+  function check(){
+    const {data}=g.getImageData(0,0,c.width,c.height);let clear=0,n=0;for(let i=3;i<data.length;i+=64){n++;if(data[i]<40)clear++}
+    if(!done&&clear/n>.48){done=true;sc.classList.add('done');buzz([20,40,20]);const[x,y]=centre(sc);burst(x,y,90,.8);$('#schint').innerHTML=lang==='zh'?TXT.zh.scDone:TXT.en.scDone;$('#schint').dataset.done='1'}
+  }
+  c.addEventListener('pointerdown',e=>{if(!ready||done)return;down=true;last=null;c.setPointerCapture(e.pointerId);scratch(pt(e))});
+  c.addEventListener('pointermove',e=>{if(down&&!done)scratch(pt(e))});
+  ['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>{down=false;last=null}));
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(paint);
+  let rw=0;addEventListener('resize',()=>{if(!done&&moves===0&&sc.clientWidth!==rw){rw=sc.clientWidth;paint()}});
+}
+
+/* 5 · swipe the looks; tap a card to flip it for a styling tip */
+const LOOKS={
+her:[['01','Red fitted qipao on a neon street','A fitted red qipao, a low bun, red lips and small gold earrings.','合身红旗袍，低发髻，红唇，配小巧金耳环。'],
+['21','Red dress with large white polka dots','Big white dots on red, puff sleeves, soft curls and a little black bag.','红底大白波点，泡泡袖，柔和卷发，配黑色小手袋。'],
+['02','Lime check qipao by a newsstand','A bright check qipao, a sleek bob or ponytail and white Mary Janes.','亮色格纹旗袍，利落短发或马尾，白色玛丽珍鞋。'],
+['23','Leopard skirt, black turtleneck and leather jacket','Leopard skirt, black turtleneck, a cropped leather jacket and boots.','豹纹半裙，黑色高领，短款皮夹克，配短靴。'],
+['03','Burgundy blouse, pearls and jeans by a red taxi','A silky burgundy blouse, pearls, high-waist jeans and loafers.','酒红丝质衬衫，珍珠项链，高腰牛仔裤，乐福鞋。'],
+['22','Black dress with white polka dots on a neon street','A black polka-dot dress, a white collar, red lips and a small handbag.','黑底白波点连衣裙，白领子，红唇，配小手袋。'],
+['05','Camel blazer, red turtleneck and wide trousers','A power-shoulder camel blazer, a red turtleneck and wide trousers.','宽肩驼色西装，红色高领，阔腿裤。'],
+['24','Denim shirt and high-waist jeans by a tram stop','Double denim: a tucked-in denim shirt, high-waist jeans and a belt.','牛仔叠穿：牛仔衬衫扎进高腰牛仔裤，系一条腰带。'],
+['06','Velvet rose-print dress in a cha chaan teng','A velvet rose-print dress, soft waves and a gold bangle.','丝绒玫瑰印花裙，柔和波浪卷发，配金手镯。'],
+['25','Orange turtleneck and black leather skirt','An orange turtleneck, a black leather skirt, tights and heels.','橙色高领毛衣，黑色皮裙，丝袜配高跟鞋。']],
+him:[['18','Navy polo tucked into high-waist jeans','A navy polo tucked into high-waist jeans, with white sneakers.','藏青 Polo 衫扎进高腰牛仔裤，配小白鞋。'],
+['26','Varsity bomber jacket and jeans by a scooter','A varsity bomber, a plain tee and straight jeans.','棒球外套，素色 T 恤，直筒牛仔裤。'],
+['13','Denim jacket and jeans with a white tee','A denim jacket, white tee and jeans. Add aviators.','牛仔外套，白 T 恤，牛仔裤，再加一副飞行员墨镜。'],
+['17','Printed camp-collar shirt and cream pleated trousers','A printed camp-collar shirt, cream pleated trousers and loafers.','印花古巴领衬衫，米色褶裥裤，乐福鞋。'],
+['27','Knit cardigan over a white tee outside a bookshop','A chunky cardigan over a white tee, chinos and round glasses.','粗针开衫配白 T 恤，卡其裤，圆框眼镜。'],
+['19','Colour-block windbreaker over a white tee','A colour-block windbreaker over a white tee, with jeans.','撞色风衣外套，内搭白 T 恤，配牛仔裤。'],
+['28','Striped rugby shirt and jeans by the harbour','A striped rugby shirt, light jeans and white sneakers.','条纹橄榄球衫，浅色牛仔裤，小白鞋。'],
+['20','Plaid flannel overshirt over a white tee and jeans','A plaid overshirt left open over a white tee and jeans.','格纹衬衫外套敞开穿，内搭白 T 恤和牛仔裤。'],
+['16','Cream sweater vest, Oxford shirt and chinos','A cream sweater vest over an Oxford shirt, with chinos.','米色毛衣背心叠穿牛津衬衫，配卡其裤。'],
+['10','Black leather jacket and white tee','A black leather jacket, a white tee and slicked-back hair.','黑色皮夹克，白 T 恤，大背头。']]};
+const lb=$('#lb'),lbImg=lb.querySelector('img');let lbG='her',lbI=0,lbBack=null;
+const marqs=$$('.marq');
+function buildLooks(){
+  marqs.forEach(m=>{const L=LOOKS[m.dataset.g],item=([n,name],i,dup)=>`<button class="look" type="button" data-i="${i}" aria-label="${name}"${dup?' aria-hidden="true" tabindex="-1"':''}><img src="look-${n}.jpg" alt="" loading="lazy" width="600" height="800" draggable="false"></button>`;
+    m.querySelector('.track').innerHTML=L.map((x,i)=>item(x,i,false)).join('')+L.map((x,i)=>item(x,i,true)).join('')});
+  setDur();
+}
+const setDur=()=>marqs.forEach(m=>{const t=m.querySelector('.track');if(t.scrollWidth)t.style.setProperty('--dur',Math.max(22,t.scrollWidth/2/36).toFixed(1)+'s')});
+addEventListener('resize',setDur);addEventListener('load',setDur);
+function lbShow(){const[n,name,en,zh]=LOOKS[lbG][lbI];lbImg.src=`look-${n}.jpg`;lbImg.alt=name;lb.querySelector('.tip').textContent=lang==='zh'?zh:en;lb.querySelector('.n').textContent=`${lbI+1} / ${LOOKS[lbG].length}`}
+function lbOpen(g,i,src){lbG=g;lbI=i;lbBack=src;lbShow();lb.hidden=false;marqs.forEach(m=>m.classList.add('paused'));document.documentElement.style.overflow='hidden';buzz(8);lb.querySelector('.lbx').focus({preventScroll:true})}
+function lbClose(){lb.hidden=true;marqs.forEach(m=>m.classList.remove('paused'));document.documentElement.style.overflow='';if(lbBack&&!lbBack.hasAttribute('aria-hidden'))lbBack.focus({preventScroll:true})}
+const lbStep=d=>{lbI=(lbI+d+LOOKS[lbG].length)%LOOKS[lbG].length;lbShow();buzz(6)};
+marqs.forEach(m=>m.addEventListener('click',e=>{const b=e.target.closest('.look');if(b)lbOpen(m.dataset.g,+b.dataset.i,b)}));
 lb.querySelector('.lbx').addEventListener('click',lbClose);lb.querySelector('.lbp').addEventListener('click',()=>lbStep(-1));lb.querySelector('.lbn').addEventListener('click',()=>lbStep(1));
 lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
 addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)lbStep(dx<0?1:-1)},{passive:true});
-// RSVP (prototype: validates, then reveals 多谢)
+
+/* language */
+const I18N=$$('[data-zh]');I18N.forEach(el=>{el.dataset.en=el.innerHTML});
+const TXT={en:{miss:'Please fill in: ',sep:', ',name:'name',company:'company',att:'attending',diet:'dietary restrictions',dietDetail:'your dietary restrictions',sending:'SENDING…',fail:"Sorry, your reply didn't go through. Please check your connection and try again.",
+  yes:'已确认<span>CONFIRMED</span>',no:'已收悉<span>NOTED</span>',thxYes:"We'll see you there.",thxNo:"We'll miss you. Thank you for letting us know.",title:'Synxhub Annual Dinner 2027',scDone:'See you at 7 sharp!',wa:"I'm going to the Synxhub Annual Dinner on 28 Jan! "},
+           zh:{miss:'请填写：',sep:'、',name:'姓名',company:'公司',att:'是否出席',diet:'饮食禁忌',dietDetail:'具体饮食禁忌',sending:'发送中…',fail:'抱歉，答复未能送出，请检查网络后再试一次。',
+  yes:'已确认<span>CONFIRMED</span>',no:'已收悉<span>NOTED</span>',thxYes:'到时见！',thxNo:'很遗憾您未能出席，感谢告知。',title:'Synxhub 2027 周年晚宴',scDone:'7点准时见！',wa:'我将出席 1月28日的 Synxhub 周年晚宴！'}};
+let answer='Yes';
+function setLang(l){
+  lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=TXT[l].title;
+  I18N.forEach(el=>{el.innerHTML=l==='zh'?el.dataset.zh:el.dataset.en});
+  $$('[data-zh-ph]').forEach(el=>{el.dataset.enPh??=el.placeholder;el.placeholder=l==='zh'?el.dataset.zhPh:el.dataset.enPh});
+  $$('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+  if($('#schint').dataset.done)$('#schint').innerHTML=TXT[l].scDone;
+  $('#err').textContent='';greet();setTicketText();
+  if(!lb.hidden)lbShow();
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+$$('#lang button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l!==lang)setLang(b.dataset.l)}));
+
+/* 6 · RSVP → the ticket prints, the stamp lands, confetti */
 const RSVP_URL='https://script.google.com/macros/s/AKfycbzFG0bdBN79G53wd3l1vFlIoG-zi2ub4HsPUzu5Uwh0nLfdRaJRgm_BjijqXu9TvDv7iQ/exec';
-let sending=false;
-// dietary question appears only for guests who are attending; the text box only if they have restrictions
-{const f=$('#f'),diet=$('#diet'),dt=$('#dt');
- f.querySelectorAll('input[name=at]').forEach(r=>r.addEventListener('change',()=>{diet.hidden=f.at.value!=='yes'}));
- f.querySelectorAll('input[name=dr]').forEach(r=>r.addEventListener('change',()=>{dt.hidden=f.dr.value!=='yes';if(!dt.hidden)dt.focus()}));
- f.addEventListener('input',()=>{$('#err').textContent=''});f.addEventListener('change',()=>{$('#err').textContent=''});}
-$('#f').addEventListener('submit',async e=>{
-  e.preventDefault();if(sending)return;const f=e.target,L=TXT[lang],miss=[],err=$('#err'),go=f.querySelector('.go');
+const f=$('#f'),printer=$('#printer');let sending=false;
+f.querySelectorAll('input[name=at]').forEach(r=>r.addEventListener('change',()=>{$('#diet').hidden=f.at.value!=='yes'}));
+f.querySelectorAll('input[name=dr]').forEach(r=>r.addEventListener('change',()=>{$('#dt').hidden=f.dr.value!=='yes';if(!$('#dt').hidden)$('#dt').focus()}));
+f.addEventListener('input',()=>{$('#err').textContent=''});f.addEventListener('change',()=>{$('#err').textContent=''});
+function setTicketText(){$('#tks').innerHTML=TXT[lang][answer==='No'?'no':'yes'];$('#thx').textContent=TXT[lang][answer==='No'?'thxNo':'thxYes'];$('#wa').href='https://wa.me/?text='+encodeURIComponent(TXT[lang].wa+location.href.split('#')[0]);$('#tka').hidden=answer==='No'}
+f.addEventListener('submit',async e=>{
+  e.preventDefault();if(sending)return;const L=TXT[lang],miss=[],err=$('#err'),go=f.querySelector('.go');
   if(!f.nm.value.trim())miss.push(L.name);if(!f.co.value.trim())miss.push(L.company);if(!f.at.value)miss.push(L.att);
   if(f.at.value==='yes'){if(!f.dr.value)miss.push(L.diet);else if(f.dr.value==='yes'&&!f.dt.value.trim())miss.push(L.dietDetail)}
-  if(miss.length){err.textContent=L.miss+miss.join(L.sep);return}
+  if(miss.length){err.textContent=L.miss+miss.join(L.sep);buzz(40);return}
   err.textContent='';sending=true;const label=go.innerHTML;go.textContent=L.sending;go.disabled=true;
   answer=f.at.value==='yes'?'Yes':'No';
-  // The Sheet's Apps Script writes the fields name, attending, dietary, contact into columns B–E.
-  // Columns are now headed Name, Company, Attending, Dietary Restrictions, so Company travels in "attending",
+  // The Sheet's Apps Script writes the fields name, attending, dietary, contact into columns B to E,
+  // headed Name, Company, Attending, Dietary Restrictions, so Company travels in "attending",
   // Yes/No in "dietary" and the dietary answer in "contact".
   const diet=answer==='Yes'?(f.dr.value==='yes'?f.dt.value.trim():'None'):'';
   const data={name:f.nm.value.trim(),attending:f.co.value.trim(),dietary:answer,contact:diet};
   let ok=false;
-  try{
-    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
-    const r=await fetch(RSVP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal});
-    clearTimeout(tm);
-    try{const j=await r.json();ok=!!j.ok}catch(x){ok=r.ok}
-  }catch(x){ok=false}
+  try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+    const r=await fetch(RSVP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal});clearTimeout(tm);
+    try{const j=await r.json();ok=!!j.ok}catch(x){ok=r.ok}}catch(x){ok=false}
   sending=false;go.disabled=false;go.innerHTML=label;
-  if(!ok){err.textContent=TXT[lang].fail;return}
-  {const st=f.querySelector('.stamp');st.textContent=TXT[lang][answer==='Yes'?'yes':'no'];st.classList.remove('on');void st.offsetWidth;st.classList.add('on');f.classList.remove('thud');void f.offsetWidth;f.classList.add('thud');await new Promise(r=>setTimeout(r,reduceM?0:1200))}
-  const t=$('#thanks');setThanks();t.classList.add('show');
-  t.querySelectorAll('.rv').forEach(el=>{el.classList.remove('on');io.observe(el)});
-  requestAnimationFrame(()=>t.scrollIntoView({behavior:'smooth'}));f.reset();$('#diet').hidden=true;$('#dt').hidden=true;
+  if(!ok){err.textContent=L.fail;return}
+  $('#tkn').textContent=data.name;$('#tkc').textContent=data.attending;setTicketText();
+  f.hidden=true;printer.hidden=false;printer.classList.remove('go','stamped');void printer.offsetWidth;
+  printer.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'center'});
+  setTimeout(()=>{printer.classList.add('go');buzz([15,60,15,60,15])},reduceM?0:500);
+  setTimeout(()=>{printer.classList.add('stamped');buzz(50);if(answer==='Yes'){const[x,y]=centre($('#tk'));burst(x,y-40,140)}},reduceM?0:2400);
+  f.reset();$('#diet').hidden=true;$('#dt').hidden=true;
 });
+$('#again').addEventListener('click',()=>{printer.hidden=true;printer.classList.remove('go','stamped');f.hidden=false;$('#nm').focus()});
+
+/* music */
+const bgm=$('#bgm'),np=$('#np'),pp=$('#pp');let ac,gain,soundOn=false,userMuted=false;bgm.src='slow-jam.mp3';
+function setSound(on){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=0;ac.createMediaElementSource(bgm).connect(gain).connect(ac.destination)}
+  ac.resume();soundOn=on;np.classList.toggle('on',on);pp.setAttribute('aria-pressed',on);pp.textContent=on?'❚❚':'▶';pp.setAttribute('aria-label',on?'Pause music':'Play music');const t=ac.currentTime;
+  if(on){bgm.play().catch(()=>{});gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(.85,t+3)}else{gain.gain.setTargetAtTime(0,t,.3);setTimeout(()=>{if(!soundOn)bgm.pause()},1200)}}catch(e){}}
+pp.addEventListener('click',()=>{userMuted=soundOn;setSound(!soundOn)});
+$('.open').addEventListener('click',()=>{if(!userMuted&&!soundOn)setSound(true)},true);
+
+greet();addEventListener('hashchange',greet);buildLooks();setLang(lang);
 }
 </script>
 </body>
