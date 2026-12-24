@@ -242,6 +242,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #cal .sheet{width:min(460px,100%);margin:0 auto;background:var(--plum2);border:1px solid rgba(255,79,163,.6);border-bottom:0;padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center;animation:up .3s ease}
 @keyframes up{from{transform:translateY(100%)}}
 #cal h3{margin:0 0 6px;font:600 17px var(--hd);letter-spacing:.2em;color:var(--pink)}
+#cal .calopt[hidden]{display:none}
 #cal .calopt{flex-direction:column;gap:3px;min-height:60px}#cal .calopt small{font:10.5px var(--tw);letter-spacing:.14em;opacity:.7;text-transform:none}
 #cal .x{all:unset;cursor:pointer;margin-top:4px;font:13px var(--tw);letter-spacing:.12em;color:rgba(255,244,230,.65);padding:10px}
 </style>
@@ -492,15 +493,13 @@ const cal=$('#cal');let calBack=null;
   const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&TOUCH);
   const MAC=/Macintosh/.test(UA)&&!TOUCH&&!IOS;
   const ics=$('#calics'),g=$('#calg');
-  // iPhone and iPad show their add-event screen for the .ics.
-  // Mac: a subscribe link opens Apple Calendar directly, and later venue updates reach it.
-  // Other computers download the file.
-  if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
-  else if(MAC){ics.href='webcal://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics'}
-  else if(!IOS&&!ANDROID){ics.setAttribute('download','Synxhub-Annual-Dinner-2027.ics')}
+  // Apple devices: a subscribe link opens the Calendar app straight away in any browser (no download),
+  // and later venue updates reach it. Other devices have no Apple Calendar, so they only see Google.
+  const APPLE=IOS||MAC;
+  if(!APPLE){ics.hidden=true;g.className='btn calopt'}
+  else if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
+  else{ics.href='webcal://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics'}
   g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore&details='+enc('Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your lucky draw entry. https://annualdinner-alpha.vercel.app')+'&location='+enc('Venue to be confirmed');
-  // Android phones see Google first
-  if(ANDROID){ics.before(g);g.className='btn calopt';ics.className='ghost calopt'}
 }
 const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
 $$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
