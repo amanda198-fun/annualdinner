@@ -184,7 +184,7 @@ section[hidden]{display:none!important}
 .sq{all:unset;cursor:pointer;width:48px;height:48px;border:1px solid rgba(79,240,220,.7);color:var(--aqua);display:grid;place-items:center;font-size:22px;background:rgba(28,15,46,.75);box-shadow:0 0 12px rgba(79,240,220,.3)}
 .sq:active{background:var(--aqua);color:var(--plum)}
 @media (hover:hover){.sq:hover{background:rgba(79,240,220,.18)}}
-#lb{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:64px 16px 96px;background:rgba(20,10,34,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lbin .25s ease}
+#lb{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:64px 16px;background:rgba(20,10,34,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:lbin .25s ease}
 #lb[hidden]{display:none}
 @keyframes lbin{from{opacity:0}}
 #lb figure{margin:0;display:grid;justify-items:center;gap:16px;max-width:min(92vw,440px)}
@@ -194,8 +194,7 @@ section[hidden]{display:none!important}
 #lb .tip{margin:6px 0 0;font:400 15.5px/1.55 var(--sans);color:var(--cream)}
 #lb .n{margin-top:8px;font:12px var(--tw);letter-spacing:.2em;color:rgba(255,244,230,.55)}
 #lb .lbx{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;font-size:18px}
-#lb .lbp,#lb .lbn{position:absolute;top:50%;translate:0 -50%}#lb .lbp{left:16px}#lb .lbn{right:16px}
-@media(max-width:640px){#lb .lbp,#lb .lbn{top:auto;bottom:max(24px,env(safe-area-inset-bottom));translate:none}#lb .lbp{left:calc(50% - 62px)}#lb .lbn{right:calc(50% - 62px)}}
+@media (hover:hover){#lb img{cursor:grab}#lb.drag img{cursor:grabbing}}
 
 /* RSVP: the receipt slip, then the ticket printer */
 #rsvp .bg{--img:url(bg-street.jpg);filter:blur(5px)}
@@ -379,7 +378,7 @@ section[hidden]{display:none!important}
   </div>
 </section>
 
-<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Dress code look"><figure><img alt=""><figcaption><div class="bl" data-zh="穿搭贴士">GET THE LOOK</div><p class="tip"></p><div class="n"></div></figcaption></figure><button type="button" class="sq lbp" aria-label="Previous look">‹</button><button type="button" class="sq lbn" aria-label="Next look">›</button><button type="button" class="sq lbx" aria-label="Close">✕</button></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Dress code look"><figure><img alt=""><figcaption><div class="bl" data-zh="穿搭贴士">GET THE LOOK</div><p class="tip"></p><div class="n"></div></figcaption></figure><button type="button" class="sq lbx" aria-label="Close">✕</button></div>
 
 <div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calh"><div class="sheet">
   <h3 id="calh" data-zh="加入日历">ADD TO CALENDAR</h3>
@@ -570,8 +569,11 @@ function lbOpen(g,i,src){lbG=g;lbI=i;lbBack=src;lbShow();lb.hidden=false;marqs.f
 function lbClose(){lb.hidden=true;marqs.forEach(m=>m.classList.remove('paused'));document.documentElement.style.overflow='';if(lbBack&&!lbBack.hasAttribute('aria-hidden'))lbBack.focus({preventScroll:true})}
 const lbStep=d=>{lbI=(lbI+d+LOOKS[lbG].length)%LOOKS[lbG].length;lbShow();buzz(6)};
 marqs.forEach(m=>m.addEventListener('click',e=>{const b=e.target.closest('.look');if(b)lbOpen(m.dataset.g,+b.dataset.i,b)}));
-lb.querySelector('.lbx').addEventListener('click',lbClose);lb.querySelector('.lbp').addEventListener('click',()=>lbStep(-1));lb.querySelector('.lbn').addEventListener('click',()=>lbStep(1));
-lb.addEventListener('click',e=>{if(e.target===lb)lbClose()});
+lb.querySelector('.lbx').addEventListener('click',lbClose);lbImg.draggable=false;
+let mx=null,dragged=false;
+lb.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.lbx'))return;mx=e.clientX;dragged=false;lb.classList.add('drag')});
+addEventListener('pointerup',e=>{if(mx==null)return;const dx=e.clientX-mx;mx=null;lb.classList.remove('drag');if(Math.abs(dx)>45){dragged=true;lbStep(dx<0?1:-1)}});
+lb.addEventListener('click',e=>{if(dragged){dragged=false;return}if(e.target===lb)lbClose()});
 addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1)});
 let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>45)lbStep(dx<0?1:-1)},{passive:true});
 
