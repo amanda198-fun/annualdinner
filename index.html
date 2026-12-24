@@ -373,7 +373,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 
 <div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calh"><div class="sheet">
   <h3 id="calh" data-zh="加入日历">ADD TO CALENDAR</h3>
-  <button class="btn" type="button" id="calics" data-zh="Apple / Outlook 日历">Apple / Outlook</button>
+  <a class="btn" id="calics" href="https://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics" target="_blank" rel="noopener" data-zh="Apple / Outlook 日历">Apple / Outlook</a>
   <a class="ghost" id="calg" target="_blank" rel="noopener" data-zh="Google 日历">Google Calendar</a>
   <button class="x" type="button" id="calx" data-zh="取消">Cancel</button>
 </div></div>
@@ -479,21 +479,14 @@ setInterval(tickCd,1000);
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sg=e.target.previousElementSibling.querySelector('.sg');setTimeout(()=>sg.classList.add('lit'),250);sio.unobserve(e.target)}}),{threshold:.6});
 $$('.det .row').forEach(r=>sio.observe(r));
 
-/* add to calendar */
-const EV={t:'Synxhub Annual Dinner 2027',s:'20270128T183000',e:'20270128T220000',loc:'Venue to be confirmed',d:'Retro Hong Kong 80s and 90s · Dress code: Wong Kar-wai Cinematic Universe. Dinner starts 7:00 PM sharp. '+location.href.split('#')[0]};
+/* add to calendar: a hosted .ics file (Apple, Outlook, most phones) or a Google Calendar link, both fixed to 6:30 PM UTC+8 */
 const cal=$('#cal');let calBack=null;
-$('#calg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV.t)+'&dates='+EV.s+'/'+EV.e+'&details='+encodeURIComponent(EV.d)+'&location='+encodeURIComponent(EV.loc);
+$('#calg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore&details='+encodeURIComponent('Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your lucky draw entry. https://annualdinner-alpha.vercel.app')+'&location='+encodeURIComponent('Venue to be confirmed');
 const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
 $$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
 $('#calx').addEventListener('click',closeCal);cal.addEventListener('click',e=>{if(e.target===cal)closeCal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cal.hidden)closeCal()});
-$('#calg').addEventListener('click',()=>setTimeout(closeCal,300));
-let dl=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
-$('#calics').addEventListener('click',()=>{
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Synxhub//Annual Dinner//EN','BEGIN:VEVENT','UID:synxhub-annual-dinner-2027@synxhub','DTSTAMP:20261224T000000Z','DTSTART:'+EV.s,'DTEND:'+EV.e,'SUMMARY:'+EV.t,'LOCATION:'+EV.loc,'DESCRIPTION:'+EV.d.replace(/,/g,'\\,'),'BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Synxhub Annual Dinner tonight','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  if(dl){dl.save({filename:'Synxhub-Annual-Dinner-2027.ics',data:ics}).catch(()=>{});closeCal();return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='Synxhub-Annual-Dinner-2027.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);closeCal();
-});
+['#calg','#calics'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(closeCal,300)));
 
 /* 4 · lucky draw scratch card */
 {
