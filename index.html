@@ -149,6 +149,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .fn{margin:16px 2px 0;font:300 13px/1.55 var(--sans);color:rgba(255,244,230,.82);text-align:left;width:100%}.fn i{color:var(--yel);font-style:normal;margin-right:2px}.fn b{font-weight:600;color:var(--yel)}
 
 /* LUCKY DRAW: a printed scratch ticket */
+section[hidden]{display:none!important}
 #draw{min-height:auto;padding:96px 18px}
 #draw .bg{--img:url(bg-banquet.jpg)}
 .sc{position:relative;width:min(330px,88vw);height:214px;margin-top:24px;background:var(--plum);border:1px solid rgba(255,79,163,.7);outline:1px dashed rgba(255,79,163,.6);outline-offset:5px;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -305,7 +306,8 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 </section>
 
 <!-- LUCKY DRAW -->
-<section id="draw">
+<!-- Lucky draw is hidden for now; remove the hidden attribute to bring it back -->
+<section id="draw" hidden>
   <div class="bg"></div><div class="veil"></div>
   <div class="wrap">
     <h2 class="h neon rv">幸运抽奖</h2>
@@ -369,7 +371,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
         <div class="st" id="tks"></div>
       </div></div>
       <p class="thx" id="thx"></p>
-      <div class="acts" id="tka"><button class="btn calbtn" type="button" data-zh="＋ 加入日历">＋ Add to calendar</button><a class="ghost" id="wa" target="_blank" rel="noopener" data-zh="分享到 WhatsApp">Share on WhatsApp</a></div>
+      <div class="acts" id="tka"><button class="btn calbtn" type="button" data-zh="＋ 加入日历">＋ Add to calendar</button></div>
       <p class="again" id="again" data-zh="如需更改答复，请联系主办方。">Need to change your reply? Please contact the organiser.</p>
     </div>
     <div class="note" data-zh="音乐：“Slow Jam”，作者 Kevin MacLeod（<a href=&quot;https://incompetech.com&quot;>incompetech.com</a>）· 采用 <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;>CC BY 4.0</a> 许可">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
@@ -575,9 +577,9 @@ let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passi
 /* language */
 const I18N=$$('[data-zh]');I18N.forEach(el=>{el.dataset.en=el.innerHTML});
 const TXT={en:{miss:'Please fill in: ',sep:', ',name:'name',company:'company',att:'attending',diet:'dietary restrictions',dietDetail:'your dietary restrictions',sending:'SENDING…',fail:"Sorry, your reply didn't go through. Please check your connection and try again.",
-  yes:'已确认<span>CONFIRMED</span>',no:'已收悉<span>NOTED</span>',thxYes:"We'll see you there.",thxNo:"We'll miss you. Thank you for letting us know.",title:'Synxhub Annual Dinner 2027',scDone:'See you at 7 sharp!',wa:"I'm going to the Synxhub Annual Dinner on 28 Jan! "},
+  yes:'已确认<span>CONFIRMED</span>',no:'已收悉<span>NOTED</span>',thxYes:"We'll see you there.",thxNo:"We'll miss you. Thank you for letting us know.",title:'Synxhub Annual Dinner 2027',scDone:'See you at 7 sharp!'},
            zh:{miss:'请填写：',sep:'、',name:'姓名',company:'公司',att:'是否出席',diet:'饮食禁忌',dietDetail:'具体饮食禁忌',sending:'发送中…',fail:'抱歉，答复未能送出，请检查网络后再试一次。',
-  yes:'已确认<span>CONFIRMED</span>',no:'已收悉<span>NOTED</span>',thxYes:'到时见！',thxNo:'很遗憾您未能出席，感谢告知。',title:'Synxhub 2027 周年晚宴',scDone:'7点准时见！',wa:'我将出席 1月28日的 Synxhub 周年晚宴！'}};
+  yes:'已确认<span>CONFIRMED</span>',no:'已收悉<span>NOTED</span>',thxYes:'到时见！',thxNo:'很遗憾您未能出席，感谢告知。',title:'Synxhub 2027 周年晚宴',scDone:'7点准时见！'}};
 let answer='Yes';
 function setLang(l){
   lang=l;document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=TXT[l].title;
@@ -597,7 +599,7 @@ const f=$('#f'),printer=$('#printer');let sending=false;
 f.querySelectorAll('input[name=at]').forEach(r=>r.addEventListener('change',()=>{$('#diet').hidden=f.at.value!=='yes'}));
 f.querySelectorAll('input[name=dr]').forEach(r=>r.addEventListener('change',()=>{$('#dt').hidden=f.dr.value!=='yes';if(!$('#dt').hidden)$('#dt').focus()}));
 f.addEventListener('input',()=>{$('#err').textContent=''});f.addEventListener('change',()=>{$('#err').textContent=''});
-function setTicketText(){$('#tks').innerHTML=TXT[lang][answer==='No'?'no':'yes'];$('#thx').textContent=TXT[lang][answer==='No'?'thxNo':'thxYes'];$('#wa').href='https://wa.me/?text='+encodeURIComponent(TXT[lang].wa+location.href.split('#')[0]);$('#tka').hidden=answer==='No'}
+function setTicketText(){$('#tks').innerHTML=TXT[lang][answer==='No'?'no':'yes'];$('#thx').textContent=TXT[lang][answer==='No'?'thxNo':'thxYes'];$('#tka').hidden=answer==='No'}
 f.addEventListener('submit',async e=>{
   e.preventDefault();if(sending)return;const L=TXT[lang],miss=[],err=$('#err'),go=f.querySelector('.go');
   if(!f.nm.value.trim())miss.push(L.name);if(!f.co.value.trim())miss.push(L.company);if(!f.at.value)miss.push(L.att);
