@@ -176,7 +176,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .look:active{transform:scale(.97)}
 .look img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.track [aria-hidden=true]{display:none}}
-.backup{display:inline-block;margin-top:28px;padding:10px 6px;font:14px var(--tw);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:rgba(255,244,230,.85);text-shadow:0 0 10px rgba(0,0,0,.6);transition:color .2s}
+.backup{display:inline-block;margin:0 0 18px;padding:10px 6px;font:14px var(--tw);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:rgba(255,244,230,.85);text-shadow:0 0 10px rgba(0,0,0,.6);transition:color .2s}
 .backup.on{animation:bobup 2.2s ease-in-out 1s infinite}
 @keyframes bobup{50%{transform:translateY(-6px)}}
 @media (hover:hover){.backup:hover{color:var(--aqua)}}
@@ -327,7 +327,6 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
     <div class="grp rv d2"><div class="gh" data-zh="女士">For her · 女士</div><div class="marq" data-dir="l" data-g="her"><div class="track"></div></div></div>
     <div class="grp rv d2"><div class="gh" data-zh="男士">For him · 男士</div><div class="marq" data-dir="r" data-g="him"><div class="track"></div></div></div>
     <p class="hint2 rv d3" data-zh="点击图片查看大图和穿搭贴士">Tap a photo to see it up close, with a styling tip</p>
-    <a class="backup rv d3" id="backup" href="#details" data-zh="↑ 向上查看晚宴详情">↑ Scroll up for details</a>
   </div>
 </section>
 
@@ -335,6 +334,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 <section id="rsvp">
   <div class="bg"></div><div class="veil"></div>
   <div class="wrap">
+    <a class="backup rv" id="backup" href="#details" data-zh="↑ 向上查看晚宴详情">↑ Scroll up for details</a>
     <h2 class="h neon rv">答复</h2>
     <div class="sub2 rv d1" data-zh="请于2027年1月15日前答复">Please respond by 15 January 2027</div>
     <form class="slip rv d2" id="f" novalidate>
