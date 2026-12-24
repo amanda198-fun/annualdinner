@@ -21,7 +21,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--plum);color:var(--cream);font:300 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
-section{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:84px 18px 96px}
+section{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;overflow:clip;isolation:isolate;padding:84px 18px 96px}
 .bg{position:absolute;inset:-4%;background:var(--img) center/cover no-repeat;z-index:-2;animation:drift 30s ease-in-out infinite alternate}
 .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,15,46,.82),rgba(28,15,46,.94))}
 @keyframes drift{to{transform:scale(1.07) translate3d(-1.2%,-1%,0)}}
@@ -165,7 +165,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .lead{max-width:36ch;margin:14px 0 0;font:italic 500 19px/1.45 var(--it);color:rgba(255,244,230,.88)}
 .grp{width:100vw;max-width:none;justify-self:start;margin:22px calc(50% - 50vw) 0}
 .gh{font:13px var(--tw);letter-spacing:.3em;color:var(--pink);text-transform:uppercase;text-shadow:0 0 10px rgba(255,79,163,.45)}
-.marq{width:100vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq{width:100vw;overflow:hidden;overflow:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .track{display:flex;gap:14px;width:max-content;padding:16px 0;animation:marq var(--dur,42s) linear infinite}
 .marq[data-dir=r] .track{animation-direction:reverse}
 .marq.paused .track{animation-play-state:paused}
@@ -176,6 +176,10 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .look:active{transform:scale(.97)}
 .look img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.marq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.track [aria-hidden=true]{display:none}}
+.backup{display:inline-block;margin-top:28px;padding:10px 6px;font:14px var(--tw);letter-spacing:.26em;text-transform:uppercase;text-decoration:none;color:rgba(255,244,230,.85);text-shadow:0 0 10px rgba(0,0,0,.6);transition:color .2s}
+.backup.on{animation:bobup 2.2s ease-in-out 1s infinite}
+@keyframes bobup{50%{transform:translateY(-6px)}}
+@media (hover:hover){.backup:hover{color:var(--aqua)}}
 .sq{all:unset;cursor:pointer;width:48px;height:48px;border:1px solid rgba(79,240,220,.7);color:var(--aqua);display:grid;place-items:center;font-size:22px;background:rgba(28,15,46,.75);box-shadow:0 0 12px rgba(79,240,220,.3)}
 .sq:active{background:var(--aqua);color:var(--plum)}
 @media (hover:hover){.sq:hover{background:rgba(79,240,220,.18)}}
@@ -323,6 +327,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
     <div class="grp rv d2"><div class="gh" data-zh="女士">For her · 女士</div><div class="marq" data-dir="l" data-g="her"><div class="track"></div></div></div>
     <div class="grp rv d2"><div class="gh" data-zh="男士">For him · 男士</div><div class="marq" data-dir="r" data-g="him"><div class="track"></div></div></div>
     <p class="hint2 rv d3" data-zh="点击图片查看大图和穿搭贴士">Tap a photo to see it up close, with a styling tip</p>
+    <a class="backup rv d3" id="backup" href="#details" data-zh="↑ 向上查看晚宴详情">↑ Scroll up for details</a>
   </div>
 </section>
 
@@ -436,6 +441,7 @@ $('.open').addEventListener('click',()=>enter());
 env.addEventListener('click',()=>openEnv(false));
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv(false)}});
 $('#rsvpbtn').addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
+$('#backup').addEventListener('click',e=>{e.preventDefault();$('#details').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
 /* always start on the OPEN screen; a guest who scrolls instead of tapping still gets the invite */
 /* the page stays on the opening screen until the guest taps OPEN and then the red packet */
 const root=document.documentElement,isLocked=()=>root.classList.contains('locked');
