@@ -9,20 +9,16 @@ REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
 UID:synxhub-annual-dinner-2027@annualdinner-alpha.vercel.app
-SEQUENCE:0
-DTSTAMP:20261224T042500Z
+SEQUENCE:1
+DTSTAMP:20261224T055500Z
+LAST-MODIFIED:20261224T055500Z
 DTSTART:20270128T103000Z
 DTEND:20270128T140000Z
 SUMMARY:Synxhub Annual Dinner 2027
-LOCATION:Venue to be confirmed
-DESCRIPTION:Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic
-  Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your 
- lucky draw entry. https://annualdinner-alpha.vercel.app
-URL:https://annualdinner-alpha.vercel.app
 BEGIN:VALARM
 TRIGGER:-PT2H
 ACTION:DISPLAY
-DESCRIPTION:Synxhub Annual Dinner tonight
+DESCRIPTION:Synxhub Annual Dinner 2027
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -502,7 +502,7 @@ const cal=$('#cal');let calBack=null;
   if(!APPLE){ics.hidden=true;g.className='btn calopt'}
   else if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
   else{ics.href='webcal://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics'}
-  g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore&details='+enc('Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your lucky draw entry. https://annualdinner-alpha.vercel.app')+'&location='+enc('Venue to be confirmed');
+  g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore';
 }
 const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
 $$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
