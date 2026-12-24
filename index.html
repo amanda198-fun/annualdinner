@@ -264,7 +264,7 @@ section[hidden]{display:none!important}
     <p id="greet"></p>
     <h1 aria-label="周年晚宴"><span class="ch" aria-hidden="true">周</span><span class="ch" aria-hidden="true">年</span><span class="ch" aria-hidden="true">晚</span><span class="ch" aria-hidden="true">宴</span></h1>
     <div class="it" data-zh="">Annual Dinner · 2027</div>
-    <div class="date neon" data-zh="2027年1月28日 · 晚上6:30">THU · 28 JAN 2027 · 6:30 PM</div>
+    <div class="date neon" data-zh="2027年1月28日 · 晚上6:00">THU · 28 JAN 2027 · 6:00 PM</div>
     <button class="btn open" type="button" data-zh="打开">打开 · OPEN</button>
   </div>
   <div class="stage s-inv" id="invite" aria-hidden="true">
@@ -296,12 +296,13 @@ section[hidden]{display:none!important}
     <div class="det rv d2">
       <!-- Each .item is one row. Move a whole .item block to change the order; its neon sign moves with it. -->
       <div class="item"><div class="sw"><div class="sg" style="--c:var(--pink)">日<br>期</div></div><div class="row"><div class="l" data-zh="日期">Date</div><span class="v" data-zh="2027年1月28日（星期四）">Thursday, 28 January 2027</span></div></div>
-      <div class="item"><div class="sw"><div class="sg" style="--c:var(--aqua)">时<br>间</div></div><div class="row"><div class="l" data-zh="时间">Time</div><span class="v" data-zh="晚上 6:30 至 10:00">6:30 PM to 10:00 PM</span><span class="s" data-zh="签到 · 晚宴 · 幸运抽奖">Registration · Dinner · Lucky Draw</span></div></div>
+      <div class="item"><div class="sw"><div class="sg" style="--c:var(--aqua)">时<br>间</div></div><div class="row"><div class="l" data-zh="时间">Time</div><span class="v" data-zh="晚上 6:00 至 10:00">6:00 PM to 10:00 PM</span><span class="s" data-zh="签到 · 晚宴 · 幸运抽奖">Registration · Dinner · Lucky Draw</span></div></div>
       <div class="item"><div class="sw"><div class="sg" style="--c:var(--yel)">地<br>点</div></div><div class="row"><div class="l" data-zh="地点">Venue</div><span class="v" data-zh="待定">To be confirmed</span><span class="s" data-zh="详情稍后公布">Details to follow</span></div></div>
       <div class="item"><div class="sw"><div class="sg" style="--c:var(--vio)">主<br>题</div></div><div class="row"><div class="l" data-zh="主题">Theme</div><span class="v" data-zh="复古港风 · 八九十年代">Retro Hong Kong · 80s &amp; 90s</span><span class="s" data-zh="霓虹灯光，经典怀旧氛围">Neon lights, classic old school vibes</span></div></div>
       <div class="item"><div class="sw"><div class="sg" style="--c:var(--org)">衣<br>着</div></div><div class="row"><div class="l" data-zh="衣着">Dress code</div><span class="v" data-zh="王家卫电影宇宙">Wong Kar-wai Cinematic Universe</span><span class="s" data-zh="旗袍 · 波点连衣裙 · 宽肩西装 · 花衬衫 · 牛仔 · 皮夹克 · 巨星气场">Qipao · polka‑dot dresses · power blazers · printed shirts · denim · leather jackets · movie‑star</span></div></div>
     </div>
     <div class="acts rv d2"><button class="ghost calbtn" type="button" data-zh="＋ 加入日历">＋ Add to calendar</button><a class="ghost" href="#look" data-zh="查看造型 ↓">See the looks ↓</a></div>
+    <p class="fn rv d3" data-zh="<i>*</i>晚宴将于<b>晚上7:00准时</b>开始，请准时入座以保留幸运抽奖资格。"><i>*</i>Dinner starts at <b>7:00 PM sharp</b>. Be seated by then to keep your lucky draw entry.</p>
   </div>
 </section>
 
@@ -367,7 +368,7 @@ section[hidden]{display:none!important}
       <div class="tkw"><div class="tk" id="tk">
         <small data-zh="嘉宾">GUEST</small><div class="nm" id="tkn"></div>
         <small data-zh="公司">COMPANY</small><div class="nm co" id="tkc"></div>
-        <div class="tr"><span>28.01.2027</span><span>6:30 PM</span><span data-zh="地点待定">VENUE TBC</span></div>
+        <div class="tr"><span>28.01.2027</span><span>6:00 PM</span><span data-zh="地点待定">VENUE TBC</span></div>
         <div class="st" id="tks"></div>
       </div></div>
       <p class="thx" id="thx"></p>
@@ -458,7 +459,7 @@ const toTop=()=>{if(isLocked())scrollTo(0,0)};toTop();addEventListener('load',()
 addEventListener('scroll',toTop,{passive:true});
 
 /* 3 · live flip-board countdown: each digit is a split flap */
-const T=new Date('2027-01-28T18:30:00+08:00').getTime(),cells=$$('#cd b');
+const T=new Date('2027-01-28T18:00:00+08:00').getTime(),cells=$$('#cd b');
 cells.forEach(b=>{b.innerHTML='<span class="h up"><i>0</i></span><span class="h lo"><i>0</i></span>';b.dataset.v='0'});
 const cdVal=()=>{const s=Math.max(0,Math.floor((T-Date.now())/1000));return[Math.min(99,Math.floor(s/86400)),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join('')};
 function flip(b,v,ms=600){
@@ -489,7 +490,7 @@ setInterval(tickCd,1000);
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sg=e.target.previousElementSibling.querySelector('.sg');setTimeout(()=>sg.classList.add('lit'),250);sio.unobserve(e.target)}}),{threshold:.6});
 $$('.det .row').forEach(r=>sio.observe(r));
 
-/* add to calendar: Apple (hosted .ics) or Google (also the Android calendar app), fixed to 6:30 to 10:00 PM UTC+8 */
+/* add to calendar: Apple (hosted .ics) or Google (also the Android calendar app), fixed to 6:00 to 10:00 PM UTC+8 */
 const cal=$('#cal');let calBack=null;
 {
   const enc=encodeURIComponent,UA=navigator.userAgent,TOUCH=navigator.maxTouchPoints>0,ANDROID=/Android/i.test(UA);
@@ -502,7 +503,7 @@ const cal=$('#cal');let calBack=null;
   if(!APPLE){ics.hidden=true;g.className='btn calopt'}
   else if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
   else{ics.href='webcal://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics'}
-  g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore';
+  g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T180000/20270128T220000&ctz=Asia/Singapore';
 }
 const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
 $$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
