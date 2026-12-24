@@ -233,7 +233,8 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .thx{margin:18px 0 0;font:italic 500 23px/1.4 var(--it);color:var(--cream);opacity:0;transition:opacity .6s}
 .printer.stamped .thx,.printer.stamped .acts,.printer.stamped .again{opacity:1}
 .printer .acts{opacity:0;transition:opacity .6s .2s;max-width:440px}
-.again{all:unset;cursor:pointer;margin-top:16px;font:12px var(--tw);letter-spacing:.14em;color:rgba(255,244,230,.6);text-decoration:underline;text-underline-offset:4px;opacity:0;transition:opacity .6s .3s}
+.again{margin:16px 0 0;font:12px/1.6 var(--tw);letter-spacing:.1em;color:rgba(255,244,230,.6);opacity:0;transition:opacity .6s .3s}
+.printer.done .tk{animation:none;transform:none}.printer.done .st{animation:none;opacity:.88}.printer.done .thx,.printer.done .acts,.printer.done .again{transition:none}
 .note{font:11px/1.7 var(--tw);letter-spacing:.06em;color:rgba(255,244,230,.45);margin-top:30px;max-width:46ch}.note a{color:inherit}
 
 /* add-to-calendar sheet */
@@ -369,7 +370,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
       </div></div>
       <p class="thx" id="thx"></p>
       <div class="acts" id="tka"><button class="btn calbtn" type="button" data-zh="＋ 加入日历">＋ Add to calendar</button><a class="ghost" id="wa" target="_blank" rel="noopener" data-zh="分享到 WhatsApp">Share on WhatsApp</a></div>
-      <button class="again" id="again" type="button" data-zh="重新填写">Send another reply</button>
+      <p class="again" id="again" data-zh="如需更改答复，请联系主办方。">Need to change your reply? Please contact the organiser.</p>
     </div>
     <div class="note" data-zh="音乐：“Slow Jam”，作者 Kevin MacLeod（<a href=&quot;https://incompetech.com&quot;>incompetech.com</a>）· 采用 <a href=&quot;https://creativecommons.org/licenses/by/4.0/&quot;>CC BY 4.0</a> 许可">Music: “Slow Jam” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>) · licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
   </div>
@@ -616,13 +617,18 @@ f.addEventListener('submit',async e=>{
   sending=false;go.disabled=false;go.innerHTML=label;
   if(!ok){err.textContent=L.fail;return}
   $('#tkn').textContent=data.name;$('#tkc').textContent=data.attending;setTicketText();
+  try{localStorage.setItem(RSVP_KEY,JSON.stringify({n:data.name,c:data.attending,a:answer}))}catch(e){}
   f.hidden=true;printer.hidden=false;printer.classList.remove('go','stamped');void printer.offsetWidth;
   printer.scrollIntoView({behavior:reduceM?'auto':'smooth',block:'center'});
   setTimeout(()=>{printer.classList.add('go');buzz([15,60,15,60,15])},reduceM?0:500);
   setTimeout(()=>{printer.classList.add('stamped');buzz(50);if(answer==='Yes'){const[x,y]=centre($('#tk'));burst(x,y-40,140)}},reduceM?0:2400);
   f.reset();$('#diet').hidden=true;$('#dt').hidden=true;
 });
-$('#again').addEventListener('click',()=>{printer.hidden=true;printer.classList.remove('go','stamped');f.hidden=false;$('#nm').focus()});
+/* one reply per guest: once sent, the form stays closed on this device and the ticket shows instead */
+const RSVP_KEY='synxhub-rsvp-2027';
+try{if(new URLSearchParams(location.search).has('reset'))localStorage.removeItem(RSVP_KEY)}catch(e){}
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(RSVP_KEY)||'null')}catch(e){return null}})();
+if(saved&&saved.n){answer=saved.a==='No'?'No':'Yes';$('#tkn').textContent=saved.n;$('#tkc').textContent=saved.c||'';f.hidden=true;printer.hidden=false;printer.classList.add('go','stamped','done')}
 
 /* music */
 const bgm=$('#bgm'),np=$('#np'),pp=$('#pp');let ac,gain,soundOn=false,userMuted=false;bgm.src='slow-jam.mp3';
