@@ -483,12 +483,16 @@ $$('.det .row').forEach(r=>sio.observe(r));
 /* add to calendar: Apple (hosted .ics) or Google (also the Android calendar app), fixed to 6:30 to 10:00 PM UTC+8 */
 const cal=$('#cal');let calBack=null;
 {
-  const enc=encodeURIComponent,ANDROID=/Android/i.test(navigator.userAgent);
-  const MOB=ANDROID||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const enc=encodeURIComponent,UA=navigator.userAgent,TOUCH=navigator.maxTouchPoints>0,ANDROID=/Android/i.test(UA);
+  const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&TOUCH);
+  const MAC=/Macintosh/.test(UA)&&!TOUCH&&!IOS;
   const ics=$('#calics'),g=$('#calg');
-  // phones show their add-event screen for the .ics; computers download it
+  // iPhone and iPad show their add-event screen for the .ics.
+  // Mac: a subscribe link opens Apple Calendar directly, and later venue updates reach it.
+  // Other computers download the file.
   if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
-  else if(!MOB){ics.setAttribute('download','Synxhub-Annual-Dinner-2027.ics')}
+  else if(MAC){ics.href='webcal://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics'}
+  else if(!IOS&&!ANDROID){ics.setAttribute('download','Synxhub-Annual-Dinner-2027.ics')}
   g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore&details='+enc('Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your lucky draw entry. https://annualdinner-alpha.vercel.app')+'&location='+enc('Venue to be confirmed');
   // Android phones see Google first
   if(ANDROID){ics.before(g);g.className='btn calopt';ics.className='ghost calopt'}
