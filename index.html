@@ -55,13 +55,13 @@ html[lang=zh-Hans] .tw,html[lang=zh-Hans] .btn,html[lang=zh-Hans] .ghost{letter-
 #lang{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:60;display:flex;border:1px solid rgba(79,240,220,.7);background:rgba(28,15,46,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 12px rgba(79,240,220,.25)}
 #lang button{all:unset;cursor:pointer;min-width:46px;min-height:38px;padding:0 10px;display:grid;place-items:center;font:13px var(--tw);letter-spacing:.12em;color:rgba(255,244,230,.8)}
 #lang button[aria-pressed=true]{background:var(--aqua);color:var(--plum)}
-#np{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;max-width:calc(100vw - 24px);padding-right:12px;font:12px var(--tw);letter-spacing:.1em;color:var(--cream);background:rgba(28,15,46,.8);border:1px solid rgba(79,240,220,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#np button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:14px;color:var(--aqua)}
+#np{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;max-width:calc(100vw - 20px);padding-right:9px;font:10px var(--tw);letter-spacing:.06em;color:var(--cream);background:rgba(28,15,46,.8);border:1px solid rgba(79,240,220,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#np button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;font-size:11px;color:var(--aqua)}
 #np .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#np .t b{font-weight:400;color:var(--aqua)}
 #np.on{border-color:var(--aqua);box-shadow:0 0 16px rgba(79,240,220,.4)}
-.eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px;margin-right:6px;vertical-align:-1px}.eq i{width:2px;height:3px;background:var(--aqua)}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:9px;margin-right:5px;vertical-align:-1px}.eq i{width:2px;height:3px;background:var(--aqua)}
 #np.on .eq i{animation:eq .9s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.3s!important}.eq i:nth-child(3){animation-delay:.6s!important}
-@keyframes eq{to{height:11px}}
+@keyframes eq{to{height:9px}}
 
 /* HERO: the sign switches on, then OPEN brings in the red packet */
 #hero .bg{--img:url(bg-street.jpg)}
@@ -84,7 +84,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #hero .open{margin-top:clamp(12px,2.6svh,26px)}
 .open{animation:pulse 2.8s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 26px rgba(79,240,220,.65),inset 0 0 18px rgba(79,240,220,.25)}}
-.cue{position:absolute;bottom:clamp(64px,10svh,84px);left:50%;translate:-50% 0;font:11px var(--tw);letter-spacing:.3em;color:rgba(255,244,230,.6);opacity:0;transition:opacity .8s;pointer-events:none}
+.cue{position:absolute;bottom:clamp(64px,10svh,84px);left:50%;translate:-50% 0;white-space:nowrap;font:14px var(--tw);letter-spacing:.26em;color:rgba(255,244,230,.85);text-shadow:0 0 10px rgba(0,0,0,.6);opacity:0;transition:opacity .8s;pointer-events:none}
 #hero.opened .cue{opacity:1;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 
