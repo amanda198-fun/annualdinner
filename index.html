@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -66,8 +66,9 @@ html[lang=zh-Hans] .tw,html[lang=zh-Hans] .btn,html[lang=zh-Hans] .ghost{letter-
 /* HERO: the sign switches on, then OPEN brings in the red packet */
 #hero .bg{--img:url(bg-street.jpg)}
 #hero .veil{background:radial-gradient(ellipse 90% 36% at 50% 50%,rgba(28,15,46,.82),transparent 75%),linear-gradient(180deg,rgba(28,15,46,.45),rgba(28,15,46,.3) 30%,rgba(28,15,46,.72) 62%,rgba(28,15,46,.97))}
-#hero{padding:clamp(72px,11svh,96px) 18px clamp(60px,9svh,90px)}
-#hero>.stage{grid-area:1/1;width:100%;display:grid;justify-items:center;text-align:center}
+html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
+#hero{height:100svh;min-height:0;padding:clamp(56px,9svh,96px) 18px clamp(44px,7svh,90px)}
+#hero>.stage{grid-area:1/1;width:100%;height:100%;display:grid;justify-items:center;align-content:center;text-align:center}
 .s-hero{gap:clamp(6px,1.6svh,14px);transition:opacity .7s ease,transform .8s ease,filter .7s ease}
 #hero.entered .s-hero{opacity:0;transform:scale(1.05);filter:blur(6px);pointer-events:none}
 .plq{--c:var(--pink);padding:clamp(10px,1.8svh,16px) clamp(16px,3svh,24px);border-radius:10px;background:rgba(28,15,46,.85);transition:box-shadow .3s,border-color .3s}
@@ -90,7 +91,7 @@ html[lang=zh-Hans] .tw,html[lang=zh-Hans] .btn,html[lang=zh-Hans] .ghost{letter-
 /* the red packet */
 .s-inv{opacity:0;pointer-events:none;transition:opacity .6s ease .25s}
 #hero.entered .s-inv{opacity:1;pointer-events:auto}
-.env{position:relative;width:min(290px,76vw);aspect-ratio:29/22;margin-top:clamp(112px,19svh,150px);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(-30px);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1) .3s,opacity .4s ease .3s}
+.env{position:relative;width:min(290px,76vw,38svh);aspect-ratio:29/22;margin-top:clamp(84px,18svh,150px);cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(-30px);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1) .3s,opacity .4s ease .3s}
 #hero.entered .env{transform:none;opacity:1}
 .env:not(.open){animation:wiggle 3.2s ease-in-out 1.6s infinite}
 @keyframes wiggle{0%,86%,100%{rotate:0deg}89%{rotate:-3deg}92%{rotate:3deg}95%{rotate:-2deg}}
@@ -106,10 +107,10 @@ html[lang=zh-Hans] .tw,html[lang=zh-Hans] .btn,html[lang=zh-Hans] .ghost{letter-
 .env.open .seal{transform:scale(1.5);opacity:0}
 .env.open .flap{transform:rotateX(180deg);z-index:1}
 .env.open .card{transform:translateY(-62%)}
-.hint{margin-top:22px;font:12px var(--tw);letter-spacing:.28em;color:var(--aqua);transition:opacity .3s}
+.hint{margin-top:clamp(12px,2.6svh,22px);font:12px var(--tw);letter-spacing:.28em;color:var(--aqua);transition:opacity .3s}
 .env.open+.hint{opacity:0}
 .body{max-width:32ch;margin:4px 0 0;font:italic 500 clamp(19px,4.8vw,23px)/1.45 var(--it);color:var(--cream);opacity:0;transform:translateY(14px);transition:opacity .7s ease 1.2s,transform .7s ease 1.2s}
-.rsvpbtn{margin-top:22px;opacity:0;transform:translateY(14px);transition:opacity .7s ease 1.45s,transform .7s ease 1.45s,background .25s,color .25s,box-shadow .25s;pointer-events:none}
+.rsvpbtn{margin-top:clamp(12px,2.6svh,22px);opacity:0;transform:translateY(14px);transition:opacity .7s ease 1.45s,transform .7s ease 1.45s,background .25s,color .25s,box-shadow .25s;pointer-events:none}
 #hero.opened .body,#hero.opened .rsvpbtn{opacity:1;transform:none;pointer-events:auto}
 
 /* DETAILS: neon signs in their own column, rows form one square-edged card */
@@ -421,23 +422,30 @@ setTimeout(()=>{if(!chs[0].classList.contains('lit'))lightUp()},2500);
 
 /* 2 · OPEN brings in the red packet; tapping it slides the invite out */
 const hero=$('#hero'),env=$('#env'),inv=$('#invite');let entered=false,opened=false;
-function enter(quick){
+function enter(){
   if(entered)return;entered=true;hero.classList.add('entered');inv.setAttribute('aria-hidden','false');
-  if(quick)openEnv(true);
+  setTimeout(()=>env.focus({preventScroll:true}),700);
 }
 function openEnv(quiet){
   if(opened)return;opened=true;env.classList.add('open');env.setAttribute('aria-label','Red packet, opened');hero.classList.add('opened');
+  setTimeout(()=>root.classList.remove('locked'),quiet||reduceM?0:1300);
   if(!quiet){buzz(30);setTimeout(()=>{const[x,y]=centre(env);burst(x,y-60,120)},450)}
 }
-$('.open').addEventListener('click',()=>enter(false));
+$('.open').addEventListener('click',()=>enter());
 env.addEventListener('click',()=>openEnv(false));
 env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv(false)}});
 $('#rsvpbtn').addEventListener('click',e=>{e.preventDefault();$('#rsvp').scrollIntoView({behavior:reduceM?'auto':'smooth'})});
 /* always start on the OPEN screen; a guest who scrolls instead of tapping still gets the invite */
-let acted=false;['wheel','touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{acted=true},{passive:true,capture:true}));
+/* the page stays on the opening screen until the guest taps OPEN and then the red packet */
+const root=document.documentElement,isLocked=()=>root.classList.contains('locked');
+root.classList.add('locked');
+const SCROLL_KEYS=['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Spacebar'];
+addEventListener('wheel',e=>{if(isLocked())e.preventDefault()},{passive:false});
+addEventListener('touchmove',e=>{if(isLocked())e.preventDefault()},{passive:false});
+addEventListener('keydown',e=>{if(isLocked()&&SCROLL_KEYS.includes(e.key)&&!(e.target.closest&&e.target.closest('button,[role=button],a,input')))e.preventDefault()});
 try{history.scrollRestoration='manual'}catch(e){}
-const toTop=()=>{if(!acted&&!entered)scrollTo(0,0)};toTop();addEventListener('load',()=>{toTop();setTimeout(toTop,300)});
-addEventListener('scroll',()=>{if(!opened&&acted&&scrollY>innerHeight*.35)enter(true)},{passive:true});
+const toTop=()=>{if(isLocked())scrollTo(0,0)};toTop();addEventListener('load',()=>{toTop();setTimeout(toTop,300)});
+addEventListener('scroll',toTop,{passive:true});
 
 /* 3 · live flip-board countdown: each digit is a split flap */
 const T=new Date('2027-01-28T18:30:00+08:00').getTime(),cells=$$('#cd b');
