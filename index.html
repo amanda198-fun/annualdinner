@@ -238,7 +238,7 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #cal .sheet{width:min(460px,100%);margin:0 auto;background:var(--plum2);border:1px solid rgba(255,79,163,.6);border-bottom:0;padding:22px 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px;text-align:center;animation:up .3s ease}
 @keyframes up{from{transform:translateY(100%)}}
 #cal h3{margin:0 0 6px;font:600 17px var(--hd);letter-spacing:.2em;color:var(--pink)}
-#cal .calnote{margin:4px 0 0;font:12px/1.6 var(--tw);letter-spacing:.06em;color:rgba(255,244,230,.62)}
+#cal .calopt{flex-direction:column;gap:3px;min-height:60px}#cal .calopt small{font:10.5px var(--tw);letter-spacing:.14em;opacity:.7;text-transform:none}
 #cal .x{all:unset;cursor:pointer;margin-top:4px;font:13px var(--tw);letter-spacing:.12em;color:rgba(255,244,230,.65);padding:10px}
 </style>
 </head>
@@ -374,11 +374,8 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 
 <div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calh"><div class="sheet">
   <h3 id="calh" data-zh="加入日历">ADD TO CALENDAR</h3>
-  <a class="btn" id="calics" href="https://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics" data-zh="Apple 日历">Apple Calendar</a>
-  <a class="ghost" id="calg" target="_blank" rel="noopener" data-zh="Google 日历">Google Calendar</a>
-  <a class="ghost" id="calo" target="_blank" rel="noopener" data-zh="Outlook.com 日历">Outlook.com</a>
-  <a class="ghost" id="calm" target="_blank" rel="noopener" data-zh="Outlook（公司 · Microsoft 365）">Outlook (work · Microsoft 365)</a>
-  <p class="calnote" data-zh="电脑上用 Outlook 软件？点 Apple 日历，下载的文件也能用 Outlook 打开。">Outlook app on a computer? Tap Apple Calendar. The file it downloads opens in Outlook too.</p>
+  <a class="btn calopt" id="calics" href="https://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics"><span data-zh="Apple 日历">Apple Calendar</span><small>iPhone · iPad · Mac</small></a>
+  <a class="ghost calopt" id="calg" target="_blank" rel="noopener"><span data-zh="Google 日历">Google Calendar</span><small data-zh="安卓 · Google">Android · Google</small></a>
   <button class="x" type="button" id="calx" data-zh="取消">Cancel</button>
 </div></div>
 
@@ -483,27 +480,24 @@ setInterval(tickCd,1000);
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const sg=e.target.previousElementSibling.querySelector('.sg');setTimeout(()=>sg.classList.add('lit'),250);sio.unobserve(e.target)}}),{threshold:.6});
 $$('.det .row').forEach(r=>sio.observe(r));
 
-/* add to calendar: one event, fixed to 6:30 to 10:00 PM UTC+8 (10:30 to 14:00 UTC) */
+/* add to calendar: Apple (hosted .ics) or Google (also the Android calendar app), fixed to 6:30 to 10:00 PM UTC+8 */
 const cal=$('#cal');let calBack=null;
 {
-  const EVT={title:'Synxhub Annual Dinner 2027',loc:'Venue to be confirmed',
-    body:'Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your lucky draw entry. https://annualdinner-alpha.vercel.app'};
-  const MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const enc=encodeURIComponent;
-  // Apple Calendar: the hosted .ics. Phones show their add-event screen; computers download it (it also opens in the Outlook app)
-  const ics=$('#calics');
+  const enc=encodeURIComponent,ANDROID=/Android/i.test(navigator.userAgent);
+  const MOB=ANDROID||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const ics=$('#calics'),g=$('#calg');
+  // phones show their add-event screen for the .ics; computers download it
   if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
   else if(!MOB){ics.setAttribute('download','Synxhub-Annual-Dinner-2027.ics')}
-  $('#calg').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc(EVT.title)+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore&details='+enc(EVT.body)+'&location='+enc(EVT.loc);
-  // Outlook web: UTC times, because "+08:00" offsets are ignored by work accounts
-  const ol=host=>'https://'+host+'/calendar/0/'+(MOB?'deeplink':'action')+'/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&allday=false&startdt=2027-01-28T10%3A30%3A00Z&enddt=2027-01-28T14%3A00%3A00Z&subject='+enc(EVT.title)+'&location='+enc(EVT.loc)+'&body='+enc(EVT.body);
-  $('#calo').href=ol('outlook.live.com');$('#calm').href=ol('outlook.office.com');
+  g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T183000/20270128T220000&ctz=Asia/Singapore&details='+enc('Retro Hong Kong 80s and 90s. Dress code: Wong Kar-wai Cinematic Universe. Dinner starts at 7:00 PM sharp. Be seated by then to keep your lucky draw entry. https://annualdinner-alpha.vercel.app')+'&location='+enc('Venue to be confirmed');
+  // Android phones see Google first
+  if(ANDROID){ics.before(g);g.className='btn calopt';ics.className='ghost calopt'}
 }
 const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
 $$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
 $('#calx').addEventListener('click',closeCal);cal.addEventListener('click',e=>{if(e.target===cal)closeCal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cal.hidden)closeCal()});
-['#calg','#calics','#calo','#calm'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(closeCal,400)));
+['#calg','#calics'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(closeCal,400)));
 
 /* 4 · lucky draw scratch card */
 {
