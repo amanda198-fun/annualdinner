@@ -246,9 +246,6 @@ section[hidden]{display:none!important}
 #cal h3{margin:0 0 6px;font:800 17px var(--hd);letter-spacing:.2em;color:var(--pink)}
 #cal .calopt[hidden]{display:none}
 #cal .calopt{flex-direction:column;gap:3px;min-height:60px}#cal .calopt small{font:10.5px var(--tw);letter-spacing:.14em;opacity:.7;text-transform:none}
-#calqr{display:grid;justify-items:center;gap:10px;padding:6px 0 4px}#calqr[hidden]{display:none}
-#calqr .qr{width:164px;height:164px;padding:12px;background:var(--cream);border:2px solid var(--pink)}
-#calqr p{margin:0;max-width:30ch;font:600 13px/1.5 var(--sans);color:var(--cream)}
 #cal .x{all:unset;cursor:pointer;margin-top:4px;font:13px var(--tw);letter-spacing:.12em;color:rgba(255,244,230,.65);padding:10px}
 </style>
 </head>
@@ -387,7 +384,6 @@ section[hidden]{display:none!important}
 <div id="cal" hidden role="dialog" aria-modal="true" aria-labelledby="calh"><div class="sheet">
   <h3 id="calh" data-zh="加入日历">ADD TO CALENDAR</h3>
   <a class="btn calopt" id="calics" href="https://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics"><span data-zh="Apple 日历">Apple Calendar</span><small data-zh="iPhone · iPad · Mac">iPhone · iPad · Mac</small></a>
-  <div id="calqr" hidden><svg viewBox="0 0 33 33" class="qr" role="img" aria-label="QR code to add the dinner to Apple Calendar" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path class="qrline" stroke="#1c0f2e" d="M0 0.5h7m2 0h2m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h7m-33 1h1m5 0h1m3 0h2m3 0h2m1 0h1m1 0h2m4 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m3 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h1m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m5 0h3m3 0h1m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h6m4 0h2m1 0h2m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m7 0h1m2 0h3m2 0h1m-25 1h1m1 0h5m2 0h2m2 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h5m-30 1h1m5 0h1m1 0h1m2 0h2m2 0h4m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h2m2 0h1m1 0h3m4 0h3m1 0h1m3 0h1m3 0h2m1 0h1m1 0h1m-31 1h2m2 0h1m4 0h1m1 0h1m1 0h1m2 0h4m1 0h1m3 0h2m1 0h3m-28 1h2m1 0h2m1 0h1m1 0h1m2 0h3m3 0h1m1 0h1m1 0h2m2 0h2m1 0h2m-33 1h1m3 0h2m2 0h1m2 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-31 1h1m2 0h4m6 0h2m3 0h3m2 0h2m1 0h1m2 0h1m-32 1h1m1 0h2m1 0h1m2 0h2m3 0h3m2 0h1m2 0h1m3 0h2m1 0h3m-30 1h1m4 0h1m1 0h1m4 0h1m1 0h3m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m-33 1h1m2 0h2m2 0h1m1 0h3m4 0h1m2 0h2m2 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m4 0h2m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h2m-32 1h1m1 0h2m3 0h1m3 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h7m-32 1h2m1 0h1m1 0h3m1 0h1m2 0h2m4 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-32 1h1m1 0h2m1 0h1m3 0h8m3 0h1m2 0h2m1 0h2m2 0h1m1 0h1m-33 1h1m1 0h1m3 0h1m3 0h2m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m1 0h3m-32 1h1m1 0h3m5 0h2m4 0h1m1 0h5m2 0h1m1 0h1m1 0h2m-31 1h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h8m-22 1h1m1 0h1m3 0h1m2 0h5m2 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m2 0h1m1 0h4m3 0h4m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h2m1 0h5m1 0h8m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h5m2 0h1m1 0h1m2 0h6m-30 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h2m6 0h1m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h4m1 0h1m3 0h2m2 0h2m2 0h1m-31 1h1m5 0h1m2 0h1m1 0h2m2 0h1m2 0h1m2 0h1m6 0h3m-31 1h7m1 0h4m1 0h3m1 0h1m4 0h4m1 0h1m1 0h1m1 0h1"/></svg><p data-zh="用 iPhone 相机扫码，再点 Apple 日历。">Scan with your iPhone camera, then tap Apple Calendar.</p></div>
   <a class="ghost calopt" id="calg" target="_blank" rel="noopener"><span data-zh="Google 日历">Google Calendar</span><small data-zh="安卓 · Google">Android · Google</small></a>
   <button class="x" type="button" id="calx" data-zh="取消">Cancel</button>
 </div></div>
@@ -497,31 +493,19 @@ $$('.det .row').forEach(r=>sio.observe(r));
 /* add to calendar: Apple (hosted .ics) or Google (also the Android calendar app), fixed to 6:00 to 10:00 PM UTC+8 */
 const cal=$('#cal');let calBack=null;
 {
-  const enc=encodeURIComponent,UA=navigator.userAgent,TOUCH=navigator.maxTouchPoints>0,ANDROID=/Android/i.test(UA);
-  const IOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&TOUCH);
-  const MAC=/Macintosh/.test(UA)&&!TOUCH&&!IOS;
+  const enc=encodeURIComponent;
   const ics=$('#calics'),g=$('#calg');
-  // Apple devices: a subscribe link opens the Calendar app straight away in any browser (no download),
-  // and later venue updates reach it. Other devices have no Apple Calendar, so they only see Google.
-  const APPLE=IOS||MAC;
-  if(!APPLE){
-    // no Apple Calendar on this device: the Apple option shows a QR that opens this sheet on the guest's iPhone
-    const sm=ics.querySelector('small');sm.dataset.en='Scan with your iPhone';sm.dataset.zh='用 iPhone 扫码';sm.textContent=lang==='zh'?sm.dataset.zh:sm.dataset.en;
-    ics.removeAttribute('href');ics.setAttribute('role','button');ics.tabIndex=0;ics.setAttribute('aria-expanded','false');
-    const tog=e=>{e.preventDefault();const q=$('#calqr');q.hidden=!q.hidden;ics.setAttribute('aria-expanded',String(!q.hidden))};
-    ics.addEventListener('click',tog);ics.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tog(e)});
-  }
-  else if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
+  // Apple Calendar on every device: the webcal subscription link opens the calendar app straight away (no download),
+  // and later venue updates reach it.
+  if(window.top!==window.self){ics.target='_blank';ics.rel='noopener'}
   else{ics.href='webcal://annualdinner-alpha.vercel.app/synxhub-annual-dinner-2027.ics'}
   g.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+enc('Synxhub Annual Dinner 2027')+'&dates=20270128T180000/20270128T220000&ctz=Asia/Singapore';
 }
-const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;$('#calqr').hidden=true;$('#calics').setAttribute('aria-expanded','false');calBack&&calBack.focus({preventScroll:true})};
+const openCal=b=>{calBack=b;cal.hidden=false;$('#calics').focus()},closeCal=()=>{cal.hidden=true;calBack&&calBack.focus({preventScroll:true})};
 $$('.calbtn').forEach(b=>b.addEventListener('click',()=>openCal(b)));
 $('#calx').addEventListener('click',closeCal);cal.addEventListener('click',e=>{if(e.target===cal)closeCal()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!cal.hidden)closeCal()});
-['#calg','#calics'].forEach(id=>$(id).addEventListener('click',()=>{if(id==='#calics'&&$('#calics').getAttribute('role')==='button')return;setTimeout(closeCal,400)}));
-// arriving from the QR code: open the calendar options straight away
-try{const q=new URLSearchParams(location.search);if(q.has('cal')){q.delete('cal');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);openCal(null)}}catch(e){}
+['#calg','#calics'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(closeCal,400)));
 
 /* 4 · lucky draw scratch card */
 {
